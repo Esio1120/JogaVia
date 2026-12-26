@@ -1016,6 +1016,7 @@
   .einladereihe{margin:16px 0}
   .btn + .muted-line{margin-top:12px}
   .msg .bubble .minibtn{display:block;margin:8px 0 4px}
+  .statusline{flex-wrap:wrap;row-gap:0}
 </style>
 </head>
 <body>
@@ -1141,7 +1142,7 @@
   var SUPABASE_KEY = "sb_publishable_NnIdoQ9sTsMkbRbuu_mYHw_T2bQ-iSZ";
   var APP_URL = "https://esio1120.github.io/JogaVia/";
   var BESTAETIGT_URL = "https://esio1120.github.io/JogaVia/bestaetigt.html";
-  var APP_VERSION = "2026-12-26 h";
+  var APP_VERSION = "2026-12-26 j";
   var FEHLER = [];
   function merkeFehler(e){
     var s = "";
@@ -1288,6 +1289,7 @@
       einladungen: "Einladungen", einladungVon: "von {n}",
       zusagen: "Zusagen", einladungWeg: "Ausblenden",
       anmeldenFuerFreunde: "Melde dich an, um Freunde hinzuzufügen.",
+      kartenLabel: "Kartenansicht", satBild: "Satellit", satKarte: "Normal",
       meldenBtn: "Platz fehlt?", meldenTitelFehlt: "Fehlenden Platz melden",
       meldenTitelFalsch: "Angaben korrigieren",
       meldenSheet: "Angaben stimmen nicht?",
@@ -1757,6 +1759,7 @@
       einladungen: "Invitations", einladungVon: "from {n}",
       zusagen: "Join", einladungWeg: "Hide",
       anmeldenFuerFreunde: "Sign in to add friends.",
+      kartenLabel: "Map view", satBild: "Satellite", satKarte: "Standard",
       meldenBtn: "Pitch missing?", meldenTitelFehlt: "Report a missing pitch",
       meldenTitelFalsch: "Correct the details",
       meldenSheet: "Something wrong here?",
@@ -2272,8 +2275,48 @@
   var neuesSpielWerte = null;
 
   // Die Karte kommt von OpenFreeMap: frei, ohne Schluessel und ohne Konto.
-  // "positron" ist der ruhige graue Stil, darauf fallen die Plaetze auf.
+  // "positron" ist ein ruhiger grauer Stil. Er bekommt hier eigene Farben:
+  // Parks gruen, Sportplaetze kraeftiger, Wasser blau. Zu bunt darf es nicht
+  // werden, sonst fallen die blauen V nicht mehr auf.
   var KARTEN_STIL = "https://tiles.openfreemap.org/styles/positron";
+  var KARTEN_FARBEN = {
+    background: { "background-color": "#F4F2EC" },
+    landuse_residential: { "fill-color": "#ECE8DE" },
+    park: { "fill-color": "#CBE6BC" },
+    landcover_wood: { "fill-color": "#B7DAA6" },
+    water: { "fill-color": "#A3D0F0" },
+    waterway: { "line-color": "#A3D0F0" },
+    building: { "fill-color": "#E1DBCE", "fill-outline-color": "#CFC7B6" },
+    highway_minor: { "line-color": "#FFFFFF" },
+    highway_path: { "line-color": "#FFFFFF" },
+    highway_major_casing: { "line-color": "#D9CFB8" },
+    highway_major_inner: { "line-color": "#FFF7E0" },
+    highway_motorway_casing: { "line-color": "#DDB052" },
+    highway_motorway_inner: { "line-color": "#FFDD94" },
+    highway_motorway_bridge_casing: { "line-color": "#DDB052" },
+    highway_motorway_bridge_inner: { "line-color": "#FFDD94" },
+    tunnel_motorway_casing: { "line-color": "#E6CD96" },
+    tunnel_motorway_inner: { "line-color": "#FFEFCC" },
+    waterway_line_label: { "text-color": "#235E94" },
+    water_name_point_label: { "text-color": "#235E94" },
+    water_name_line_label: { "text-color": "#235E94" }
+  };
+  // Flaechen, die der graue Stil weglaesst. Sportplaetze liegen zuoberst.
+  var KARTEN_FLAECHEN = [
+    ["wiese", "landcover", ["grass"], "#D8ECCB"],
+    ["friedhof", "landuse", ["cemetery"], "#D3E3C6"],
+    ["stadion", "landuse", ["stadium","track"], "#A9D996"],
+    ["sportplatz", "landuse", ["pitch"], "#7DC46B", "#4C9843"]
+  ];
+
+  var kartenStil = null;       // von OpenFreeMap geladen
+  var satellit = false;        // Luftbild statt Karte, gemerkt je Geraet
+  try { satellit = localStorage.getItem("jogavia-karte") === "satellit"; } catch(e){}
+
+  function leererStil(){
+    return { version: 8, sources: {},
+      layers: [{ id: "background", type: "background", paint: { "background-color": KARTEN_FARBEN.background["background-color"] } }] };
+  }
 
   // Laedt die Karte und schiebt sie unter die Plaetze. Klappt das nicht,
   // stehen die Plaetze trotzdem da, nur auf leerem Grund.
@@ -2283,21 +2326,32 @@
       if (!r.ok) throw new Error("Karte: " + r.status);
       return r.json();
     }).then(function(stil){
-      return bereit.then(function(){ grundkarteSetzen(stil); });
+      return bereit.then(function(){ kartenStil = stil; grundkarteZeichnen(); });
     }).catch(function(e){
       merkeFehler(e);
       if (versuch < 5) setTimeout(function(){ grundkarteLaden(versuch + 1); }, versuch * 4000);
     });
   }
 
-  function grundkarteSetzen(stil){
-    // Der Stil bevorzugt englische Namen. Hier zaehlt, was auf dem Schild steht.
+  function grundkarteZeichnen(){
+    var stil = kartenStil ? JSON.parse(JSON.stringify(kartenStil)) : leererStil();
     stil.layers.forEach(function(l){
+      // Der Stil bevorzugt englische Namen. Hier zaehlt, was auf dem Schild steht.
       var feld = l.layout && l.layout["text-field"];
       if (feld && JSON.stringify(feld).indexOf("name_en") >= 0) l.layout["text-field"] = ["get","name"];
+      // In der Innenstadt stuende sonst an jeder Ecke der Name eines Brunnens.
+      if (l.id === "water_name_point_label"){
+        l.filter = ["all", l.filter || true, ["!", ["in", "brunnen", ["downcase", ["coalesce", ["get","name"], ""]]]]];
+      }
+      if (KARTEN_FARBEN[l.id]) l.paint = Object.assign(l.paint || {}, KARTEN_FARBEN[l.id]);
     });
+    if (satellit) satellitStil(stil); else flaechenStil(stil);
+
     map.setStyle(stil, { transformStyle: function(vorher, neu){
-      var eigene = vorher.layers.filter(function(l){ return l.source === "venues"; });
+      var eigene = vorher.layers.filter(function(l){ return l.source === "venues"; }).map(function(l){
+        if (l.id !== "selected") return l;
+        return Object.assign({}, l, { paint: Object.assign({}, l.paint, { "circle-stroke-color": satellit ? "#FFFFFF" : "#0B1D33" }) });
+      });
       return Object.assign({}, neu, {
         sources: Object.assign({}, neu.sources, { venues: vorher.sources.venues }),
         layers: neu.layers.concat(eigene)
@@ -2305,14 +2359,44 @@
     } });
   }
 
+  function flaechenStil(stil){
+    if (!stil.sources.openmaptiles) return;
+    var stelle = stil.layers.map(function(l){ return l.id; }).indexOf("waterway");
+    if (stelle < 0) stelle = stil.layers.length;
+    var dazu = KARTEN_FLAECHEN.map(function(f){
+      var farbe = { "fill-color": f[3] };
+      if (f[4]) farbe["fill-outline-color"] = f[4];
+      return { id: "jv-" + f[0], type: "fill", source: "openmaptiles", "source-layer": f[1],
+        filter: ["in", ["get","class"], ["literal", f[2]]], paint: farbe };
+    });
+    stil.layers.splice.apply(stil.layers, [stelle, 0].concat(dazu));
+  }
+
+  // Luftbild von basemap.at, darueber nur die Beschriftung der Karte.
+  function satellitStil(stil){
+    stil.sources.luftbild = { type: "raster", tiles: [LUFT_AT + "{z}/{y}/{x}.jpeg"], tileSize: 256, maxzoom: 20,
+      attribution: 'Datenquelle: <a href="https://basemap.at" target="_blank">basemap.at</a>' };
+    var schrift = stil.layers.filter(function(l){ return l.type === "symbol"; });
+    schrift.forEach(function(l){
+      if (JSON.stringify(l.layout["text-field"] || "") !== '["get","name"]') return;
+      l.paint = Object.assign(l.paint || {}, { "text-color": "#FFFFFF", "text-halo-color": "rgba(11,29,51,.9)",
+        "text-halo-width": 1.6, "text-halo-blur": 0 });
+    });
+    stil.layers = [{ id: "background", type: "background", paint: { "background-color": "#33412F" } },
+      { id: "luftbild", type: "raster", source: "luftbild" }].concat(schrift);
+  }
+
+  // Umgeschaltet wird in den Einstellungen, siehe kartenZeile().
+  function satUmschalten(){
+    satellit = !satellit;
+    try { localStorage.setItem("jogavia-karte", satellit ? "satellit" : "karte"); } catch(e){}
+    if (mapReady) grundkarteZeichnen();
+  }
+
   function buildMap(){
     map = new maplibregl.Map({
       container: "map",
-      style: {
-        version: 8,
-        sources: {},
-        layers: [{ id: "grund", type: "background", paint: { "background-color": "#F2F3F0" } }]
-      },
+      style: leererStil(),
       center: [16.3738, 48.2082],
       zoom: 10.4,
       minZoom: 9,
@@ -2481,6 +2565,8 @@
 
       mapReady = true;
       pushToMap();
+      // Das Luftbild braucht OpenFreeMap nicht, also nicht darauf warten.
+      if (satellit && !kartenStil) grundkarteZeichnen();
       if (ansicht === "karte") standortAutomatisch();
     });
   }
@@ -3295,6 +3381,7 @@
       box.appendChild(anmelden);
       spracheZeile(box);
       darstellungZeile(box);
+      kartenZeile(box);
       schriftgroesseZeile(box);
       return;
     }
@@ -3315,6 +3402,16 @@
       el("themeBtn").click();
       var jetztDunkel = document.documentElement.getAttribute("data-theme") === "dark";
       knopf.querySelector(".wert").textContent = t(jetztDunkel ? "darstellungDunkel" : "darstellungHell");
+    });
+    box.appendChild(knopf);
+  }
+
+  // Karte oder Luftbild, auch das gilt je Geraet.
+  function kartenZeile(box){
+    var knopf = einstellZeile(t("kartenLabel"), t(satellit ? "satBild" : "satKarte"));
+    knopf.addEventListener("click", function(){
+      satUmschalten();
+      knopf.querySelector(".wert").textContent = t(satellit ? "satBild" : "satKarte");
     });
     box.appendChild(knopf);
   }
@@ -3764,6 +3861,7 @@
       seite.appendChild(make("h3","tagkopf", t("setAnzeige")));
       spracheZeile(seite);
       darstellungZeile(seite);
+      kartenZeile(seite);
       schriftgroesseZeile(seite);
       return;
     }
@@ -7305,6 +7403,7 @@
       // Die Sprache aendert auch dieses Fenster, deshalb neu zeichnen.
       box.lastChild.addEventListener("click", neuZeigen);
       darstellungZeile(box);
+      kartenZeile(box);
       schriftgroesseZeile(box);
 
       var blockKeys = Object.keys(blockedSet);
