@@ -1017,6 +1017,17 @@
   .btn + .muted-line{margin-top:12px}
   .msg .bubble .minibtn{display:block;margin:8px 0 4px}
   .statusline{flex-wrap:wrap;row-gap:0}
+  /* ---------- Standort an einem Beitrag ---------- */
+  .ortknopf{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:44px;margin:8px 0 0;padding:8px 12px;background:var(--sand);border:0;border-radius:var(--r);font-size:var(--t2);font-weight:700;line-height:1.25;color:var(--ink);text-align:left}
+  .ortknopf:hover{background:var(--accent-soft)}
+  .ortknopf > span:last-child{min-width:0;overflow-wrap:anywhere}
+  .ortknopf .nadel{flex:0 0 auto}
+  .ortknopf .nadel svg{display:block;width:20px;height:20px}
+  .ortknopf + .btn,.ortknopf + .quiet-link{margin-top:12px}
+  .ortwahl{margin:16px 0}
+  .ortwahl > .label{margin:0 0 8px}
+  .ortwahl .platzzeile{margin:0 0 8px}
+  .ortwahl .field{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -1142,7 +1153,7 @@
   var SUPABASE_KEY = "sb_publishable_NnIdoQ9sTsMkbRbuu_mYHw_T2bQ-iSZ";
   var APP_URL = "https://esio1120.github.io/JogaVia/";
   var BESTAETIGT_URL = "https://esio1120.github.io/JogaVia/bestaetigt.html";
-  var APP_VERSION = "2026-12-26 j";
+  var APP_VERSION = "2026-12-26 k";
   var FEHLER = [];
   function merkeFehler(e){
     var s = "";
@@ -1384,6 +1395,9 @@
       postDabei: "nimmt am {tag} um {zeit} in \u201e{ort}\u201c an einem Spiel teil.",
       postGespielt: "hat am {tag} in \u201e{ort}\u201c gespielt.", postGespieltViele: "haben am {tag} in \u201e{ort}\u201c gespielt.",
       postSpielAuf: "Spiel ansehen",
+      ortTitel: "Standort", ortLabel: "Standort (freiwillig)", ortSuchen: "Platz oder Bezirk suchen", ortKeiner: "Kein Platz gefunden.",
+      ortWeg: "Entfernen", ortDazu: "Standort hinzuf\u00fcgen", ortAendern: "Standort \u00e4ndern", ortZeigen: "{n} auf der Karte zeigen",
+      ortHinweis: "Wer das Foto sieht, sieht auch diesen Platz.",
       frFehler: "Die Spiele konnten nicht geladen werden.",
       fsLabel: "Schriftgr\u00f6\u00dfe", fsKleiner: "Schrift kleiner", fsGroesser: "Schrift gr\u00f6\u00dfer",
       fsMini: "Winzig", fsSehrKlein: "Sehr klein", fsKlein: "Klein", fsStandard: "Standard", fsGross: "Gro\u00df", fsSehrGross: "Sehr gro\u00df",
@@ -1854,6 +1868,9 @@
       postDabei: "is playing on {tag} at {zeit} at \u201c{ort}\u201d.",
       postGespielt: "played on {tag} at \u201c{ort}\u201d.", postGespieltViele: "played on {tag} at \u201c{ort}\u201d.",
       postSpielAuf: "View game",
+      ortTitel: "Location", ortLabel: "Location (optional)", ortSuchen: "Search pitch or district", ortKeiner: "No pitch found.",
+      ortWeg: "Remove", ortDazu: "Add location", ortAendern: "Change location", ortZeigen: "Show {n} on the map",
+      ortHinweis: "Anyone who sees the photo also sees this pitch.",
       frFehler: "The games could not be loaded.",
       fsLabel: "Text size", fsKleiner: "Smaller text", fsGroesser: "Larger text",
       fsMini: "Tiny", fsSehrKlein: "Very small", fsKlein: "Small", fsStandard: "Standard", fsGross: "Large", fsSehrGross: "Very large",
@@ -3735,7 +3752,7 @@
         for (var i = 0; i < matchIds.length; i += 200) pakete.push(matchIds.slice(i, i + 200));
         return Promise.all(pakete.map(function(paket){
           return sb.from("matches_public")
-            .select("id,modus,platz,bezirk,beginn,dauer_min,format,status,heim_team,gast_team")
+            .select("id,modus,venue_id,platz,bezirk,beginn,dauer_min,format,status,heim_team,gast_team")
             .in("id", paket);
         })).then(function(antworten){
             var spiele = {};
@@ -3948,7 +3965,7 @@
   function neuesAbdruck(n){
     return [n.fehler ? 1 : 0].concat(
       n.kommend.map(function(k){ return k.spiel.id + k.spiel.beginn + k.spiel.platz + k.wer.map(function(f){ return f.partner_id; }).join(); }),
-      n.posts.map(function(p){ return p.art + p.id + p.zeit + (p.stand ? p.stand.join(":") : ""); })
+      n.posts.map(function(p){ return p.art + p.id + p.zeit + (p.stand ? p.stand.join(":") : "") + (p.foto ? "@" + (p.foto.venue_id || "") : ""); })
     ).join("|");
   }
 
@@ -3960,8 +3977,9 @@
     function schief(e){ aus.fehler = true; merkeFehler(e); }
     function pruefe(res){ if (res && res.error) throw res.error; return (res && res.data) || []; }
 
-    var fotos = Promise.resolve(sb.from("profil_fotos").select("id,pfad,user_id,erstellt_am")
-      .in("user_id", ids).order("erstellt_am", { ascending: false }).limit(60))
+    var fotos = fotosHolen(function(spalten){
+      return sb.from("profil_fotos").select(spalten).in("user_id", ids).order("erstellt_am", { ascending: false }).limit(60);
+    })
       .then(pruefe).then(function(reihen){
         var fehlt = reihen.map(function(r){ return r.pfad; }).filter(function(p){
           return !neuesUrls[p] || neuesUrls[p].bis < Date.now();
@@ -4098,6 +4116,8 @@
     satz.appendChild(document.createTextNode(" " + rest));
     text.appendChild(satz);
     text.appendChild(make("span","postzeit", neuesWann(p.zeit)));
+    var ort = ortKnopf(p.art === "foto" ? p.foto.venue_id : p.spiel.venue_id);
+    if (ort) text.appendChild(ort);
     kopf.appendChild(text);
     post.appendChild(kopf);
 
@@ -6344,6 +6364,142 @@
     };
   }
 
+  // ---------- Standort an einem Beitrag ----------
+  // Ein Foto kann einen Platz nennen, nie eine freie Adresse: So steht dort
+  // ein Fussballplatz und nicht aus Versehen jemandes Wohnung.
+  // Das Feld venue_id kam im Dezember 2026 dazu. Fehlt es in der Datenbank
+  // noch, laufen die Fotos ohne Standort weiter.
+  var fotoOrte = null;         // null: noch nicht gefragt
+
+  function fotosHolen(frage){
+    var ohne = "id,pfad,user_id,erstellt_am";
+    return Promise.resolve(frage(ohne + (fotoOrte === false ? "" : ",venue_id"))).then(function(res){
+      if (fotoOrte !== false && res && res.error && res.error.code === "42703"){
+        fotoOrte = false;
+        return frage(ohne);
+      }
+      if (res && !res.error && fotoOrte === null) fotoOrte = true;
+      return res;
+    });
+  }
+
+  function ortKnopf(venueId){
+    var v = platzAusId(venueId);
+    if (!v) return null;
+    var k = make("button","ortknopf");
+    k.type = "button";
+    k.appendChild(nadelZeichen());
+    k.appendChild(make("span", null, schildText(v.name, v.bezirk)));
+    k.setAttribute("aria-label", t("ortZeigen", schildText(v.name, v.bezirk)));
+    k.addEventListener("click", function(){ aufKarteZeigen(v.id); });
+    return k;
+  }
+
+  // Oeffnet die Karte genau an diesem Platz, egal was dort zuletzt gefiltert war.
+  function aufKarteZeigen(id){
+    forceCloseModal();
+    // Sonst springt die Karte gleich danach zum eigenen Standort.
+    standortSchonGeholt = true;
+    if (listMode) el("viewToggle").click();
+    zeigeAnsicht("karte");
+    if (!filtered.some(function(v){ return v.id === id; })) el("resetBtn").click();
+    openSheet(id);
+    if (!mapReady && map) map.once("load", function(){ if (selectedId === id) openSheet(id); });
+  }
+
+  // Feld zum Suchen und Auswaehlen. "geaendert" bekommt die Nummer oder null.
+  function ortWahl(start, geaendert){
+    var box = make("div","ortwahl");
+    function waehle(v){
+      geaendert(v ? v.id : null);
+      malen(v);
+    }
+    function malen(v){
+      clear(box);
+      if (v){
+        box.appendChild(make("p","label", t("ortLabel")));
+        var da = make("button","platzzeile");
+        da.type = "button";
+        da.appendChild(nadelZeichen());
+        var wo = make("span","wo");
+        wo.appendChild(make("strong", null, v.name));
+        wo.appendChild(make("span", null, districtName(v.bezirk)));
+        da.appendChild(wo);
+        da.appendChild(make("span","wechsel", t("ortWeg")));
+        da.addEventListener("click", function(){ waehle(null); box.querySelector("input").focus(); });
+        box.appendChild(da);
+        box.appendChild(make("p","muted-line", t("ortHinweis")));
+        return;
+      }
+      var feld = input("ort-suche","search", t("ortSuchen"));
+      feld.autocomplete = "off";
+      box.appendChild(field(t("ortLabel"), feld));
+      var liste = make("div","ortliste");
+      box.appendChild(liste);
+      function zeigen(){
+        clear(liste);
+        var q = feld.value.trim().toLowerCase();
+        var treffer;
+        if (q){
+          treffer = venues.filter(function(x){ return (x.name + " " + districtName(x.bezirk)).toLowerCase().indexOf(q) >= 0; });
+          // Was mit dem Gesuchten beginnt, steht oben.
+          treffer.sort(function(a, b){
+            return (a.name.toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b.name.toLowerCase().indexOf(q) === 0 ? 0 : 1) ||
+              a.name.localeCompare(b.name, "de");
+          });
+        } else {
+          treffer = letztePlaetze().map(platzAusId).filter(Boolean);
+        }
+        if (q && !treffer.length) liste.appendChild(make("p","muted-line", t("ortKeiner")));
+        treffer.slice(0, 6).forEach(function(x){
+          var z = make("button","wahlzeile");
+          z.type = "button";
+          var wer = make("span","wer");
+          wer.appendChild(make("strong", null, x.name));
+          wer.appendChild(make("span", null, districtName(x.bezirk)));
+          z.appendChild(wer);
+          z.addEventListener("click", function(){
+            waehle(x);
+            box.querySelector(".platzzeile").focus({ preventScroll: true });
+          });
+          liste.appendChild(z);
+        });
+      }
+      feld.addEventListener("input", zeigen);
+      zeigen();
+    }
+    malen(start ? platzAusId(start) : null);
+    return box;
+  }
+
+  // Standort eines eigenen Fotos nachtragen, aendern oder entfernen.
+  function fotoOrtPanel(foto, zurueck){
+    return function(panel){
+      clear(panel);
+      panel.appendChild(make("h2", null, t("ortTitel")));
+      var msg = make("div","err"); msg.hidden = true; panel.appendChild(msg);
+      var neu = foto.venue_id || null;
+      panel.appendChild(ortWahl(neu, function(id){ neu = id; }));
+      var go = make("button","btn", t("save"));
+      go.type = "button";
+      go.addEventListener("click", function(){
+        go.disabled = true;
+        sb.from("profil_fotos").update({ venue_id: neu }).eq("id", foto.id).then(function(res){
+          go.disabled = false;
+          if (res && res.error){ msg.textContent = res.error.message; msg.hidden = false; return; }
+          foto.venue_id = neu;
+          toast(t("saved"));
+          openModal(zurueck);
+        });
+      });
+      panel.appendChild(go);
+      var zu = make("button","quiet-link", t("profilZurueck"));
+      zu.type = "button";
+      zu.addEventListener("click", function(){ openModal(zurueck); });
+      panel.appendChild(zu);
+    };
+  }
+
   // Zwei getrennte Haekchen vor jedem Hochladen. Sie werden nie gemerkt.
   function profilFotoFreigabePanel(zurueck){
     return function(panel){
@@ -6371,6 +6527,9 @@
       bauZeile("minder", t("profilFreigabe2"));
 
       panel.appendChild(make("p","hint", t("profilFreigabeFolgen")));
+
+      var ort = null;
+      if (fotoOrte) panel.appendChild(ortWahl(null, function(id){ ort = id; }));
 
       var weiter = make("button","btn", t("profilFreigabeWeiter"));
       weiter.type = "button";
@@ -6401,7 +6560,7 @@
         var f = fileInput.files && fileInput.files[0];
         if (!f) return;
         if (!(zusagen.personen && zusagen.minder)) return;
-        profilFotoHochladen(f, zurueck);
+        profilFotoHochladen(f, zurueck, ort);
       });
 
       var quit = make("button","quiet-link", t("cancel"));
@@ -6411,7 +6570,7 @@
     };
   }
 
-  function profilFotoHochladen(datei, ziel){
+  function profilFotoHochladen(datei, ziel, ort){
     ziel = ziel || profilePanel(false);
     if (!session) return;
     if (datei.size > 5 * 1024 * 1024){ toast(t("fotoZuGross")); return; }
@@ -6433,12 +6592,14 @@
 
     sb.storage.from("profil").upload(pfad, datei).then(function(res){
       if (res && res.error){ fertig(res.error.message); return; }
-      sb.from("profil_fotos").insert({
+      var zeile = {
         user_id: session.user.id,
         pfad: pfad,
         zusage_personen: true,
         zusage_minderjaehrige: true
-      }).then(function(r2){
+      };
+      if (ort) zeile.venue_id = ort;
+      sb.from("profil_fotos").insert(zeile).then(function(r2){
         if (r2 && r2.error){
           try { sb.storage.from("profil").remove([pfad]); } catch(e){}
           fertig(r2.error.code === "42501" ? t("profilFotoZuViele") : r2.error.message);
@@ -7117,9 +7278,9 @@
   var PROFIL_URL_DAUER = 3600;
 
   function profilFotosLaden(userId){
-    return sb.from("profil_fotos").select("id,pfad,user_id")
-      .eq("user_id", userId).order("sortierung")
-      .then(function(res){
+    return fotosHolen(function(spalten){
+      return sb.from("profil_fotos").select(spalten).eq("user_id", userId).order("sortierung");
+    }).then(function(res){
         var reihen = (res && res.data) || [];
         if (!reihen.length) return [];
         var pfade = reihen.map(function(r){ return r.pfad; });
@@ -7231,8 +7392,19 @@
         img.alt = ""; img.src = f.url;
         rahmen.appendChild(img);
 
+        var ort = ortKnopf(f.venue_id);
+        if (ort) fuss.appendChild(ort);
+
         var eigenes = !!(session && f.user_id === session.user.id);
         if (eigenes){
+          if (fotoOrte){
+            var ortKn = make("button","btn secondary", t(ort ? "ortAendern" : "ortDazu"));
+            ortKn.type = "button";
+            ortKn.addEventListener("click", function(){
+              openModal(fotoOrtPanel(f, profilGaleriePanel(daten, fotos, pos, zurueck)));
+            });
+            fuss.appendChild(ortKn);
+          }
           var weg = make("button","danger-link", t("profilFotoWeg"));
           weg.type = "button";
           weg.addEventListener("click", async function(){
