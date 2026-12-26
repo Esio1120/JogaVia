@@ -140,7 +140,10 @@
   .row .count-badge{margin-left:auto;flex:0 0 auto}
   .empty{text-align:center;color:var(--muted);padding:32px 16px}
 
-  .maplibregl-ctrl-attrib{font-size:max(10px,calc(10px * var(--fs)));background:rgba(255,255,255,.8)}
+  .maplibregl-ctrl-attrib{font-size:10px;line-height:1.4;color:#0B1D33;max-width:calc(100vw - 200px)}
+  .maplibregl-ctrl.maplibregl-ctrl-attrib{background:rgba(255,255,255,.8);margin:0;padding:2px 8px}
+  /* Ueber der Navi-Leiste, sonst liegen Zoom und Quelle dahinter. */
+  .maplibregl-ctrl-bottom-left{bottom:calc(64px + env(safe-area-inset-bottom))}
 
   #sheet{position:fixed;left:0;right:0;z-index:40;background:var(--surface);padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(110%);max-height:76vh;overflow-y:auto}
   #sheet.open{transform:translateY(0)}
@@ -1138,7 +1141,7 @@
   var SUPABASE_KEY = "sb_publishable_NnIdoQ9sTsMkbRbuu_mYHw_T2bQ-iSZ";
   var APP_URL = "https://esio1120.github.io/JogaVia/";
   var BESTAETIGT_URL = "https://esio1120.github.io/JogaVia/bestaetigt.html";
-  var APP_VERSION = "2026-12-26 g";
+  var APP_VERSION = "2026-12-26 h";
   var FEHLER = [];
   function merkeFehler(e){
     var s = "";
@@ -2268,29 +2271,60 @@
   var teamsStand = "leer";
   var neuesSpielWerte = null;
 
+  // Die Karte kommt von OpenFreeMap: frei, ohne Schluessel und ohne Konto.
+  // "positron" ist der ruhige graue Stil, darauf fallen die Plaetze auf.
+  var KARTEN_STIL = "https://tiles.openfreemap.org/styles/positron";
+
+  // Laedt die Karte und schiebt sie unter die Plaetze. Klappt das nicht,
+  // stehen die Plaetze trotzdem da, nur auf leerem Grund.
+  function grundkarteLaden(versuch){
+    var bereit = mapReady ? Promise.resolve() : new Promise(function(weiter){ map.once("load", weiter); });
+    fetch(KARTEN_STIL).then(function(r){
+      if (!r.ok) throw new Error("Karte: " + r.status);
+      return r.json();
+    }).then(function(stil){
+      return bereit.then(function(){ grundkarteSetzen(stil); });
+    }).catch(function(e){
+      merkeFehler(e);
+      if (versuch < 5) setTimeout(function(){ grundkarteLaden(versuch + 1); }, versuch * 4000);
+    });
+  }
+
+  function grundkarteSetzen(stil){
+    // Der Stil bevorzugt englische Namen. Hier zaehlt, was auf dem Schild steht.
+    stil.layers.forEach(function(l){
+      var feld = l.layout && l.layout["text-field"];
+      if (feld && JSON.stringify(feld).indexOf("name_en") >= 0) l.layout["text-field"] = ["get","name"];
+    });
+    map.setStyle(stil, { transformStyle: function(vorher, neu){
+      var eigene = vorher.layers.filter(function(l){ return l.source === "venues"; });
+      return Object.assign({}, neu, {
+        sources: Object.assign({}, neu.sources, { venues: vorher.sources.venues }),
+        layers: neu.layers.concat(eigene)
+      });
+    } });
+  }
+
   function buildMap(){
     map = new maplibregl.Map({
       container: "map",
       style: {
         version: 8,
-        sources: {
-          basemap: {
-            type: "raster",
-            tiles: ["https://mapsneu.wien.gv.at/basemap/bmapgrau/normal/google3857/{z}/{y}/{x}.png"],
-            tileSize: 256,
-            maxzoom: 19,
-            bounds: [8.782379, 46.35877, 17.5, 49.037872],
-            attribution: 'Datenquelle: <a href="https://basemap.at">basemap.at</a>, Plätze: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
-          }
-        },
-        layers: [{ id: "basemap", type: "raster", source: "basemap" }]
+        sources: {},
+        layers: [{ id: "grund", type: "background", paint: { "background-color": "#F2F3F0" } }]
       },
       center: [16.3738, 48.2082],
       zoom: 10.4,
       minZoom: 9,
       maxZoom: 19,
-      attributionControl: true
+      attributionControl: false
     });
+    // Die Quelle muss sichtbar sein, das verlangt OpenFreeMap. Den ganzen Satz
+    // liefert die Karte selbst mit. Von hier kommt nur sein letzter Teil, damit
+    // die Herkunft der Plaetze auch dasteht, wenn die Karte einmal fehlt.
+    map.addControl(new maplibregl.AttributionControl({ compact: false,
+      customAttribution: 'Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>' }), "bottom-left");
+    grundkarteLaden(1);
     map.on("error", function(e){ merkeFehler(e && e.error ? e.error : e); });
     // Unten rechts steht jetzt der Knopf "Spiel anlegen".
     map.addControl(new maplibregl.NavigationControl({ showCompass:false }), "bottom-left");
@@ -2326,6 +2360,10 @@
       });
       var vBild = logoVBild();
       map.addImage("logo-v", vBild.bild, { pixelRatio: vBild.dichte });
+      // Falls die Karte beim Wechsel des Stils ganz neu aufgebaut wird.
+      map.on("styleimagemissing", function(e){
+        if (e.id === "logo-v" && !map.hasImage("logo-v")) map.addImage("logo-v", vBild.bild, { pixelRatio: vBild.dichte });
+      });
       map.addLayer({
         id: "clusters", type: "symbol", source: "venues", filter: ["has","point_count"],
         layout: {
