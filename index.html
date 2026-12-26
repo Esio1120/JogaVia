@@ -33,109 +33,51 @@
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;
   }
   /* --schild ist das Emailblau der Tafeln und bleibt hell wie dunkel gleich. */
-  :root{
-    color-scheme: light;
-    --schild:#0B4DA2;
-    --paper:#E3E7EA;
-    --surface:#FFFFFF;
-    --sand:#EEF1F3;
-    --sand-deep:#CFD7DD;
-    --ink:#0B1D33;
-    --muted:#4A5A6B;
-    --line:#C3CCD4;
-    --line-strong:#8C9AA8;
-    --accent:#0B4DA2;
-    --accent-deep:#0B4DA2;
-    --accent-soft:#DCE8F7;
-    --accent-soft-line:#0B4DA2;
-    --clay:#B3261E;
-    --clay-soft:#FBE9E7;
-    --shadow-s:none;
-    --shadow-m:0 3px 10px rgba(11,29,51,.18);
-    --display:"Figtree","Helvetica Neue",Arial,sans-serif;
-    --ui:"Figtree","Helvetica Neue",Arial,sans-serif;
-    --r:3px;
-    --r-sm:3px;
-    --top:58px;
-    --fs:.9;
-    --fmin:11px;
-  }
-  :root[data-theme="dark"]{
-    color-scheme: dark;
-    --paper:#0B141F;
-    --surface:#15212F;
-    --sand:#1E2C3C;
-    --sand-deep:#33465A;
-    --ink:#F2F5F8;
-    --muted:#A9B7C6;
-    --line:#2C3D50;
-    --line-strong:#5A6F85;
-    --accent:#1D62BE;
-    --accent-deep:#93BFF5;
-    --accent-soft:#16355C;
-    --accent-soft-line:#93BFF5;
-    --clay:#FF9A8F;
-    --clay-soft:#43201F;
-    --shadow-m:0 3px 10px rgba(0,0,0,.45);
-  }
+  :root{color-scheme:light;--schild:#0B4DA2;--surface:#FFFFFF;--sand-deep:#CFD7DD;--ink:#0B1D33;--muted:#4A5A6B;--line:#C3CCD4;--line-strong:#8C9AA8;--accent-soft:#DCE8F7;--accent-soft-line:#0B4DA2;--clay:#B3261E;--clay-soft:#FBE9E7;--shadow-s:none;--display:"Figtree","Helvetica Neue",Arial,sans-serif;--ui:"Figtree","Helvetica Neue",Arial,sans-serif;--r:10px;--r-sm:6px;--top:58px;--fs:.9;--fmin:11px;
+    /* Rot fuer Gefahr, Fehler und Punkte. */
+    --rot:#C8102E;
+    /* Sieben Schriftgroessen. Andere gibt es nicht. */
+    --t1:max(var(--fmin),calc(12px * var(--fs)));
+    --t2:max(var(--fmin),calc(14px * var(--fs)));
+    --t3:max(var(--fmin),calc(16px * var(--fs)));
+    --t4:max(var(--fmin),calc(18px * var(--fs)));
+    --t5:max(var(--fmin),calc(22px * var(--fs)));
+    --t6:max(var(--fmin),calc(28px * var(--fs)));
+    --t7:max(var(--fmin),calc(36px * var(--fs)))
+    /* Abstaende: 4, 8, 12, 16, 24, 32. Ecken: --r fuer Flaechen, Knoepfe und
+       Felder, --r-sm fuer Tafeln, Bilder und Kleines. */}
+  :root[data-theme="dark"]{color-scheme:dark;--sand:#1E2C3C;--sand-deep:#33465A;--ink:#F2F5F8;--muted:#A9B7C6;--line:#2C3D50;--line-strong:#5A6F85;--accent-soft-line:#93BFF5;--clay:#FF9A8F;--clay-soft:#43201F}
   *{box-sizing:border-box}
   html,body{height:100%}
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:var(--ui);font-size:max(var(--fmin),calc(15.5px * var(--fs)));line-height:1.5;
-    -webkit-font-smoothing:antialiased;overscroll-behavior:none;
-  }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);line-height:1.5;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
   button{font-family:inherit;font-size:inherit;cursor:pointer;color:inherit}
-  input,select{font-family:inherit;font-size:max(var(--fmin),calc(16px * var(--fs)));color:inherit}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .label{font-size:max(var(--fmin),calc(12.5px * var(--fs)));font-weight:600;letter-spacing:.04em;color:var(--muted)}
+  input,select{font-family:inherit;font-size:var(--t3);color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .label{font-size:var(--t1);font-weight:600;letter-spacing:.04em;color:var(--muted)}
 
-  header{
-    position:fixed;top:0;left:0;right:0;height:var(--top);z-index:30;
-    display:flex;align-items:center;gap:10px;padding:0 14px;
-    background:var(--surface);border-bottom:1px solid var(--line);
-  }
-  .brand{
-    display:flex;align-items:center;
-    font-family:var(--display);font-weight:700;font-size:max(var(--fmin),calc(22px * var(--fs)));line-height:1;letter-spacing:-.01em;user-select:none;
-    background:var(--accent);color:#FFFFFF;
-    padding:7px 13px;border-radius:var(--r-sm);
-  }
-  .brand span{color:#FFFFFF}
+  header{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:30;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;user-select:none}
+
   .grow{flex:1}
-  .ghost{
-    background:var(--sand);border:1px solid var(--line-strong);color:var(--ink);
-    border-radius:var(--r-sm);padding:7px 14px;font-weight:600;font-size:max(var(--fmin),calc(13.5px * var(--fs)));white-space:nowrap;
-  }
+  .ghost{font-weight:600;font-size:var(--t2);white-space:nowrap}
   .ghost:hover{border-color:var(--accent);color:var(--accent-deep)}
-  .avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-soft);display:block}
-  .avatar-fallback{
-    width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);
-    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:max(var(--fmin),calc(13.5px * var(--fs)));flex:0 0 auto;
-  }
+  .avatar{width:34px;height:34px;object-fit:cover;border:2px solid var(--accent-soft);display:block}
+  .avatar-fallback{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:var(--t2);flex:0 0 auto}
   #accountBtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0}
   /* Glocke mit Zaehler. Der Zaehler sitzt am Rand des Symbols, damit er auch
      bei zweistelligen Zahlen nicht ueber die Kopfzeile hinauslaeuft. */
-  .glocke{position:relative;display:block;width:26px;height:26px;color:var(--ink)}
-  .glocke svg{display:block;width:26px;height:26px}
-  .glockenzahl{
-    position:absolute;top:-4px;right:-5px;min-width:17px;height:17px;padding:0 4px;
-    border-radius:9px;background:var(--accent);color:#FFFFFF;
-    font-size:11px;font-weight:800;line-height:17px;text-align:center;
-  }
+  .glocke{position:relative;display:block}
+  .glocke svg{display:block}
+  .glockenzahl{position:absolute;min-width:17px;height:17px;padding:0 4px;border-radius:9px;font-size:11px;font-weight:800;line-height:17px;text-align:center}
   /* Keine Kaesten: eine Liste aus Zeilen mit Haarlinie dazwischen. Ein
      Kasten je Meldung macht aus zwanzig Meldungen zwanzig Flaechen, und die
      Liste wird unruhiger, je mehr drinsteht. */
   .bnkopf{display:flex;justify-content:flex-end;margin:0 0 2px}
   .bnkopf .quiet-link{width:auto;margin:0;padding:4px 0}
   .bnliste{display:block}
-  .benachr{
-    display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
-    padding:13px 2px;margin:0;border:0;border-bottom:1px solid var(--line);
-    border-radius:0;background:none;color:var(--ink);
-  }
+  .benachr{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;color:var(--ink)}
   .benachr:last-child{border-bottom:0}
-  .bnmitte{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 auto}
+  .bnmitte{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 auto}
   /* Bild und Symbol teilen sich dieselbe Flaeche, damit der Text in jeder
      Zeile an derselben Kante beginnt. */
   .benachr .avatar,
@@ -148,150 +90,113 @@
     background:var(--paper);border:1px solid var(--line);color:var(--muted);
   }
   .bnsymbol svg{width:20px;height:20px;display:block}
-  .benachr .bntext{font-size:max(var(--fmin),calc(14.5px * var(--fs)));line-height:1.35}
-  .benachr .bnzeit{font-size:max(var(--fmin),calc(12px * var(--fs)));color:var(--muted)}
+  .benachr .bntext{font-size:var(--t2);line-height:1.35}
+  .benachr .bnzeit{font-size:var(--t1);color:var(--muted)}
   /* Ungelesenes markiert ein Punkt am Anfang der Zeile. Gelesenes behaelt
      denselben Platz, damit die Liste beim Lesen nicht verrutscht. */
   .bnpunkt{
     flex:0 0 auto;width:8px;height:8px;border-radius:50%;
-    background:transparent;margin-top:15px;
+    background:transparent;margin-top:16px;
   }
   .benachr.neu .bnpunkt{background:var(--accent)}
   .benachr.neu .bntext{font-weight:700}
 
   #controls{
     position:fixed;top:var(--top);left:0;right:0;z-index:20;
-    padding:11px 14px 9px;display:flex;flex-direction:column;gap:9px;
+    padding:12px 16px 8px;display:flex;flex-direction:column;gap:8px;
     pointer-events:none;
   }
   #controls > *{pointer-events:auto}
-  #search{
-    width:100%;padding:10px 13px;border:1px solid var(--line-strong);border-radius:var(--r);
-    background:color-mix(in srgb, var(--paper) 88%, transparent);color:var(--ink);
-    box-shadow:var(--shadow-m);
-  }
+  #search{width:100%;padding:12px 12px;color:var(--ink);box-shadow:var(--shadow-m)}
   #search::placeholder{color:var(--muted)}
-  .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .chips::-webkit-scrollbar{display:none}
-  .filterrow{display:flex;gap:7px;overflow-x:visible;padding-bottom:2px;flex-wrap:nowrap}
-  .filterrow select.chip{max-width:118px;overflow:hidden;text-overflow:ellipsis}
-  .chip{
-    flex:0 0 auto;border:1px solid var(--line-strong);
-    background:color-mix(in srgb, var(--surface) 88%, transparent);color:var(--muted);
-    border-radius:var(--r-sm);padding:7px 13px;font-size:max(var(--fmin),calc(13.5px * var(--fs)));font-weight:600;white-space:nowrap;
-    display:flex;align-items:center;gap:7px;box-shadow:var(--shadow-s);
-  }
-  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+  .filterrow{display:flex;gap:8px;overflow-x:visible;padding-bottom:2px;flex-wrap:nowrap}
+  .filterrow select.chip{overflow:hidden;text-overflow:ellipsis}
+  .chip{flex:0 0 auto;background:color-mix(in srgb, var(--surface) 88%, transparent);padding:8px 12px;font-size:var(--t2);white-space:nowrap;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow-s)}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
   .chip .dot{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.9}
-  select.chip{background:var(--surface);padding-right:10px}
+  select.chip{background:var(--surface);padding-right:12px}
   .dropdown{position:relative;flex:0 0 auto}
-  .dropdown-panel{
-    position:absolute;top:calc(100% + 6px);left:0;z-index:25;min-width:210px;
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-    box-shadow:var(--shadow-m);padding:6px;display:flex;flex-direction:column;gap:1px;
-  }
+  .dropdown-panel{position:absolute;top:calc(100% + 6px);z-index:25;min-width:210px;background:var(--surface);border-radius:var(--r);padding:8px;display:flex;flex-direction:column;gap:1px}
   .dropdown-item{
-    display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;
-    font-size:max(var(--fmin),calc(14px * var(--fs)));color:var(--ink);cursor:pointer;
+    display:flex;align-items:center;gap:12px;padding:8px 8px;border-radius:var(--r-sm);
+    font-size:var(--t2);color:var(--ink);cursor:pointer;
   }
   .dropdown-item:hover{background:var(--sand)}
   .dropdown-item input{accent-color:var(--accent);width:17px;height:17px;flex:0 0 auto}
-  .statusline{display:flex;align-items:center;gap:12px;font-size:max(var(--fmin),calc(13px * var(--fs)));color:var(--muted)}
-  .linkish{background:none;border:0;color:var(--accent-deep);font-size:max(var(--fmin),calc(13px * var(--fs)));font-weight:600;padding:0}
+  .statusline{display:flex;align-items:center;font-size:var(--t2)}
+  .linkish{background:none;border:0;font-size:var(--t2);padding:0}
   .linkish:hover{text-decoration:underline;text-underline-offset:3px}
 
   main{position:absolute;top:0;bottom:0;left:0;right:0}
   #map{position:absolute;inset:0}
-  #list{position:absolute;inset:0;overflow-y:auto;background:var(--paper);padding:12px 14px calc(150px + env(safe-area-inset-bottom))}
-  .row{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-    padding:13px 15px;margin-bottom:9px;display:flex;gap:12px;align-items:flex-start;width:100%;
-    text-align:left;box-shadow:var(--shadow-s);
-  }
+  #list{position:absolute;inset:0;overflow-y:auto;background:var(--paper);padding:12px 16px calc(150px + env(safe-area-inset-bottom))}
+  .row{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left}
   .row:hover{border-color:var(--accent);box-shadow:var(--shadow-m)}
-  .row .marker{width:11px;height:11px;border-radius:50%;flex:0 0 auto;margin-top:6px}
-  .row h3{margin:0 0 2px;font-size:max(var(--fmin),calc(15.5px * var(--fs)));font-weight:700;font-family:var(--display);letter-spacing:-.01em}
-  .row p{margin:0;font-size:max(var(--fmin),calc(13.5px * var(--fs)));color:var(--muted)}
+  .row .marker{flex:0 0 auto}
+  .row h3{margin:0 0 2px;font-family:var(--display);letter-spacing:-.01em}
+  .row p{margin:0;font-size:var(--t2);color:var(--muted)}
   .row .count-badge{margin-left:auto;flex:0 0 auto}
-  .empty{text-align:center;color:var(--muted);padding:36px 20px}
+  .empty{text-align:center;color:var(--muted);padding:32px 16px}
 
   .maplibregl-ctrl-attrib{font-size:max(10px,calc(10px * var(--fs)));background:rgba(255,255,255,.8)}
 
-  #sheet{
-    position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:40;
-    background:var(--surface);border-top:1px solid var(--line);
-    border-radius:6px 6px 0 0;box-shadow:var(--shadow-m);
-    padding:16px 18px calc(18px + env(safe-area-inset-bottom));
-    transform:translateY(110%);transition:transform .22s ease;max-height:76vh;overflow-y:auto;
-  }
+  #sheet{position:fixed;left:0;right:0;z-index:40;background:var(--surface);padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(110%);max-height:76vh;overflow-y:auto}
   #sheet.open{transform:translateY(0)}
-  @media (prefers-reduced-motion:reduce){#sheet{transition:none}}
+
   @media (min-width:760px){
-    #sheet{left:auto;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));width:400px;border-radius:var(--r);border:1px solid var(--line)}
+    #sheet{left:auto;right:18px;width:400px}
   }
-  .sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px}
-  .sheet-head h2{margin:0;font-family:var(--display);font-size:max(var(--fmin),calc(22px * var(--fs)));font-weight:600;line-height:1.2;flex:1;letter-spacing:-.01em}
-  .closebtn{background:none;border:0;color:var(--muted);font-size:max(var(--fmin),calc(24px * var(--fs)));line-height:1;padding:0 4px}
-  .badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
-  .badge{
-    font-size:max(var(--fmin),calc(12px * var(--fs)));font-weight:600;letter-spacing:.02em;
-    padding:4px 10px;border-radius:var(--r-sm);background:var(--sand);color:var(--muted);border:1px solid var(--line);
-  }
-  .badge.on{background:var(--accent-soft);color:var(--accent-deep);border-color:var(--accent-soft-line)}
+  .sheet-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .sheet-head h2{margin:0;font-family:var(--display);font-size:var(--t5);font-weight:600;line-height:1.2;flex:1;letter-spacing:-.01em}
+  .closebtn{background:none;border:0;color:var(--muted);font-size:var(--t5);line-height:1;padding:0 4px}
+  .badges{display:flex;flex-wrap:wrap;margin-bottom:12px}
+  .badge{letter-spacing:.02em;border-radius:var(--r-sm)}
+
   .badge.warn{background:var(--clay-soft);color:var(--clay);border-color:var(--clay)}
-  .facts{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:max(var(--fmin),calc(14.5px * var(--fs)))}
-  .facts th{text-align:left;font-weight:400;color:var(--muted);padding:6px 0}
-  .facts td{text-align:right;padding:6px 0;font-weight:600}
-  .section-label{
-    font-family:var(--display);font-size:max(var(--fmin),calc(16px * var(--fs)));font-weight:600;margin:4px 0 9px;letter-spacing:-.01em;
-  }
-  .muted-line{color:var(--muted);font-size:max(var(--fmin),calc(14px * var(--fs)));margin:0 0 14px}
-  .actions{display:flex;flex-direction:column;gap:9px}
-  .btn{
-    display:block;width:100%;text-align:center;text-decoration:none;
-    background:var(--accent);color:#FFFFFF;border:0;border-radius:var(--r);
-    padding:13px;font-weight:700;font-size:max(var(--fmin),calc(15.5px * var(--fs)));
-  }
+  .facts{width:100%;margin-bottom:16px;font-size:var(--t2)}
+  .facts th{text-align:left;font-weight:400}
+
+  .section-label{font-family:var(--display);margin:4px 0 8px}
+  .muted-line{color:var(--muted);font-size:var(--t2);margin:0 0 16px}
+  .actions{display:flex;flex-direction:column;gap:8px}
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--accent);color:#FFFFFF;border:0}
   .btn:hover{background:var(--accent-deep)}
-  .btn.secondary{background:var(--sand);color:var(--ink);border:1px solid var(--line-strong)}
-  .btn.secondary:hover{background:var(--sand-deep)}
+
   .btn[disabled]{opacity:.55;cursor:not-allowed}
-  .hint{font-size:max(var(--fmin),calc(12.5px * var(--fs)));color:var(--muted);margin:10px 0 0;text-align:center}
+  .hint{font-size:var(--t1);color:var(--muted);margin:12px 0 0;text-align:center}
 
   #pinbanner{
     position:fixed;left:50%;transform:translateX(-50%);
     bottom:calc(74px + env(safe-area-inset-bottom));z-index:46;
     background:var(--ink);color:var(--paper);border-radius:var(--r);
-    padding:11px 14px;display:flex;align-items:center;gap:12px;
+    padding:12px 16px;display:flex;align-items:center;gap:12px;
     box-shadow:0 12px 28px -12px rgba(11,29,51,.65);
     max-width:min(460px, calc(100vw - 24px));
   }
-  #pinbanner span{font-size:max(var(--fmin),calc(13.5px * var(--fs)));font-weight:600;line-height:1.35}
+  #pinbanner span{font-size:var(--t2);font-weight:600;line-height:1.35}
   #pinbanner button{
     flex:0 0 auto;background:none;border:0;color:var(--paper);
-    font-size:max(var(--fmin),calc(13px * var(--fs)));font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0;
+    font-size:var(--t2);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0;
   }
   .sterne{display:flex;gap:2px;flex:0 0 auto}
-  .sterne button{
-    background:none;border:0;padding:0;font-size:max(var(--fmin),calc(19px * var(--fs)));line-height:1;
-    color:var(--line-strong);
-    min-width:40px;min-height:40px;display:flex;align-items:center;justify-content:center;
-  }
-  .sterne button.an{color:#DFA132}
-  .sterne span{font-size:max(var(--fmin),calc(17px * var(--fs)));line-height:1;color:var(--line-strong)}
-  .sterne span.an{color:#DFA132}
-  .sternzeile{display:flex;align-items:center;gap:10px;margin:0 0 9px}
-  .sternzeile .was{flex:1;min-width:0;font-size:max(var(--fmin),calc(14px * var(--fs)))}
-  .sternzeile .wert{font-size:max(var(--fmin),calc(12.5px * var(--fs)));color:var(--muted);min-width:26px;text-align:right}
+  .sterne button{background:none;border:0;padding:0;font-size:var(--t4);line-height:1;min-width:40px;min-height:40px;display:flex;align-items:center;justify-content:center}
+
+  .sterne span{font-size:var(--t4);line-height:1}
+
+  .sternzeile{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+  .sternzeile .was{flex:1;min-width:0;font-size:var(--t2)}
+  .sternzeile .wert{font-size:var(--t1);color:var(--muted);min-width:26px;text-align:right}
   .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 16px}
-  .statbox{background:var(--sand);border-radius:var(--r);padding:10px 12px}
-  .statbox b{display:block;font-family:var(--display);font-size:max(var(--fmin),calc(21px * var(--fs)));font-weight:600;line-height:1.15}
-  .statbox span{font-size:max(var(--fmin),calc(12px * var(--fs)));color:var(--muted)}
-  .profilkopf{display:flex;align-items:center;gap:12px;margin:0 0 14px}
-  .profilkopf img.avatar,.profilkopf .avatar-fallback{width:58px;height:58px;font-size:max(var(--fmin),calc(19px * var(--fs)));flex:0 0 auto}
+  .statbox{background:var(--sand);border-radius:var(--r);padding:12px 12px}
+  .statbox b{display:block;font-family:var(--display);font-size:var(--t5);font-weight:600;line-height:1.15}
+  .statbox span{font-size:var(--t1);color:var(--muted)}
+  .profilkopf{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+  .profilkopf img.avatar,.profilkopf .avatar-fallback{width:58px;height:58px;font-size:var(--t4);flex:0 0 auto}
   .profilkopf .wer{min-width:0}
-  .profilkopf .wer strong{display:block;font-family:var(--display);font-size:max(var(--fmin),calc(21px * var(--fs)));font-weight:600}
-  .profilkopf .wer span{display:block;font-size:max(var(--fmin),calc(13px * var(--fs)));color:var(--muted)}
+  .profilkopf .wer strong{display:block;font-family:var(--display);font-size:var(--t5);font-weight:600}
+  .profilkopf .wer span{display:block;font-size:var(--t2);color:var(--muted)}
   .namebtn{
     background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;
     flex:1 1 auto;min-width:104px;font-weight:600;
@@ -300,19 +205,19 @@
   .namebtn:hover{text-decoration:underline;text-underline-offset:3px}
   .person button.wer{background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
   .bilder{
-    display:flex;gap:8px;overflow-x:auto;margin:12px 0 6px;padding-bottom:2px;
+    display:flex;gap:8px;overflow-x:auto;margin:12px 0 8px;padding-bottom:2px;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
   }
   .bilder::-webkit-scrollbar{height:0}
   .bilder{scroll-snap-type:x proximity}
   .bild{scroll-snap-align:start}
-  .galleiste{display:flex;align-items:center;justify-content:center;gap:14px;margin:-4px 0 14px}
+  .galleiste{display:flex;align-items:center;justify-content:center;gap:16px;margin:-4px 0 16px}
   .galleiste .pfeil{
     background:var(--sand);border:1px solid var(--line-strong);border-radius:50%;
-    width:40px;height:40px;font-size:max(var(--fmin),calc(22px * var(--fs)));line-height:1;color:var(--ink);
+    width:40px;height:40px;font-size:var(--t5);line-height:1;color:var(--ink);
   }
   .galleiste .pfeil:disabled{opacity:.32}
-  .galleiste .zaehler{font-size:max(var(--fmin),calc(13px * var(--fs)));color:var(--muted);min-width:56px;text-align:center}
+  .galleiste .zaehler{font-size:var(--t2);color:var(--muted);min-width:56px;text-align:center}
   .bild{
     position:relative;flex:0 0 auto;width:220px;height:140px;padding:0;
     border-radius:var(--r);overflow:hidden;background:var(--sand);border:1px solid var(--line);
@@ -322,60 +227,52 @@
   .bild .marke{
     position:absolute;left:0;right:0;bottom:0;text-align:left;
     background:linear-gradient(rgba(11,29,51,0), rgba(11,29,51,.7));
-    color:#FFFFFF;font-size:max(var(--fmin),calc(11px * var(--fs)));font-weight:600;padding:16px 9px 6px;
+    color:#FFFFFF;font-size:var(--t1);font-weight:600;padding:16px 8px 8px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .bildzeile{display:flex;align-items:center;gap:10px;margin:0 0 4px}
-  .bildzeile .quelle{font-size:max(var(--fmin),calc(11px * var(--fs)));color:var(--muted);flex:1;min-width:0}
+  .bildzeile{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+  .bildzeile .quelle{font-size:var(--t1);color:var(--muted);flex:1;min-width:0}
   .grossbild{
     position:relative;width:100%;height:240px;border-radius:var(--r);overflow:hidden;
-    background:var(--sand);border:1px solid var(--line);margin:0 0 14px;
+    background:var(--sand);border:1px solid var(--line);margin:0 0 16px;
   }
   .grossbild img{position:absolute;width:256px;height:256px;max-width:none;display:block}
   .grossbild.foto img{inset:0;width:100%;height:100%;object-fit:contain;background:var(--ink)}
   .koordzeile{
-    font-size:max(var(--fmin),calc(12.5px * var(--fs)));color:var(--muted);background:var(--sand);
-    border-radius:var(--r);padding:9px 11px;margin:0 0 14px;
+    font-size:var(--t1);color:var(--muted);background:var(--sand);
+    border-radius:var(--r);padding:8px 12px;margin:0 0 16px;
   }
 
-  .game{
-    width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;
-    background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-    padding:11px 13px;margin-bottom:8px;
-  }
-  .game:hover{border-color:var(--accent);background:var(--surface)}
+  .game{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left}
+
   .game .when{flex:1 1 auto;min-width:0}
-  .game .when strong{display:block;font-size:max(var(--fmin),calc(14.5px * var(--fs)));font-weight:700}
+  .game .when strong{display:block}
   /* Die Angabenzeile darf umbrechen, statt am Rand abgeschnitten zu werden -
      sonst endet sie bei mehreren Pillen rechts als "90 Min · 3,...". */
-  .game .when span{display:block;font-size:max(var(--fmin),calc(13px * var(--fs)));color:var(--muted);overflow-wrap:anywhere}
+  .game .when span{display:block;color:var(--muted);overflow-wrap:anywhere}
   .game .right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}
-  .pill{font-size:max(var(--fmin),calc(11.5px * var(--fs)));font-weight:700;padding:3px 9px;border-radius:var(--r-sm);background:var(--sand);color:var(--muted);white-space:nowrap}
-  .pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
+  .pill{border-radius:var(--r-sm);white-space:nowrap}
+
   .pill.warn{background:var(--clay-soft);color:var(--clay)}
 
-  .squad{display:flex;flex-direction:column;gap:8px;margin:4px 0 16px}
-  .player{display:flex;align-items:center;gap:10px;font-size:max(var(--fmin),calc(14.5px * var(--fs)));flex-wrap:wrap}
-  .player .avatar,.player .avatar-fallback{width:30px;height:30px;font-size:max(var(--fmin),calc(12px * var(--fs)))}
+  .squad{display:flex;flex-direction:column;margin:4px 0 16px}
+  .player{display:flex;align-items:center;gap:12px;font-size:var(--t2);flex-wrap:wrap}
+  .player .avatar,.player .avatar-fallback{width:30px;height:30px;font-size:var(--t1)}
   .player .who{flex:1;font-weight:600}
   /* Endstand: liest sich wie eine Anzeigetafel - Mannschaft, Tore, Tore,
      Mannschaft. Die Zahlen bleiben gross genug, um sie im Vorbeigehen zu lesen. */
-  .endstand{
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-    padding:14px 10px;margin:0 0 6px;
-  }
+  .endstand{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 12px;margin:0 0 8px}
   .endstand .zahl{
-    font-family:var(--display);font-size:max(var(--fmin),calc(34px * var(--fs)));font-weight:800;line-height:1;
+    font-family:var(--display);font-size:var(--t7);font-weight:800;line-height:1;
     letter-spacing:-.02em;min-width:36px;text-align:center;flex:0 0 auto;
   }
-  .endstand .doppel{font-size:max(var(--fmin),calc(24px * var(--fs)));color:var(--muted);font-weight:600;flex:0 0 auto}
+  .endstand .doppel{font-size:var(--t5);color:var(--muted);font-weight:600;flex:0 0 auto}
   .endstand .seite{
     flex:1 1 0;min-width:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:flex-end;gap:5px;
+    align-items:center;justify-content:flex-end;gap:4px;
   }
   .endstand .seite .nam{
-    display:block;max-width:100%;font-size:max(var(--fmin),calc(12.5px * var(--fs)));color:var(--muted);
+    display:block;max-width:100%;font-size:var(--t1);color:var(--muted);
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
   .endstand .seite.sieger .nam{color:var(--ink);font-weight:700}
@@ -387,218 +284,138 @@
   .ergeingabe{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 12px}
 
   /* Check-in und Frist */
-  .cibox{margin:0 0 14px}
-  .cibox .hint{margin:6px 0 0}
-  .ci-da{
-    margin:0;font-weight:700;color:var(--accent);
-    display:flex;align-items:center;gap:8px;
-  }
+  .cibox{margin:0 0 16px}
+  .cibox .hint{margin:8px 0 0}
+  .ci-da{margin:0;font-weight:700;display:flex;align-items:center;gap:8px}
   .ci-da::before{content:"✓";font-weight:800}
   /* Die Frist gehoert zu den Zahlen, die man im Vorbeigehen liest. */
   .ergfrist{
-    margin:0 0 10px;text-align:center;font-family:var(--display);
+    margin:0 0 12px;text-align:center;font-family:var(--display);
     font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);
   }
-  .pill.da{background:transparent;border:1px solid var(--accent);color:var(--accent)}
-  .ergeingabe input{
-    width:74px;text-align:center;font-size:max(var(--fmin),calc(22px * var(--fs)));font-weight:700;
-    padding:10px 6px;border:1px solid var(--line-strong);border-radius:var(--r);
-    background:var(--paper);color:var(--ink);
-  }
-  .ergeingabe .doppel{font-size:max(var(--fmin),calc(22px * var(--fs)));color:var(--muted);font-weight:700}
-  .slotbar{height:8px;border-radius:3px;background:var(--sand-deep);overflow:hidden;margin:2px 0 14px}
+  .pill.da{background:transparent;border:1px solid var(--accent)}
+  .ergeingabe input{width:74px;text-align:center;font-size:var(--t5);font-weight:700;padding:12px 8px;color:var(--ink)}
+  .ergeingabe .doppel{font-size:var(--t5);color:var(--muted);font-weight:700}
+  .slotbar{height:8px;border-radius:var(--r-sm);overflow:hidden;margin:2px 0 16px}
   .slotbar span{display:block;height:100%;background:var(--accent)}
-  .tinylink{background:none;border:0;color:var(--muted);font-size:max(var(--fmin),calc(12px * var(--fs)));font-weight:600;padding:2px 4px;text-decoration:underline;text-underline-offset:2px}
+  .tinylink{background:none;border:0;color:var(--muted);font-size:var(--t1);font-weight:600;text-decoration:underline;text-underline-offset:2px}
   .tinylink:hover{color:var(--clay)}
-  .chat{
-    max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;
-    margin:0 0 11px;padding:11px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-  }
+  .chat{max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:0 0 12px;padding:12px;border-radius:var(--r)}
   .msg{display:flex;flex-direction:column;max-width:85%}
-  .msg .meta{font-size:max(var(--fmin),calc(11.5px * var(--fs)));color:var(--muted);margin-bottom:3px}
-  .msg .bubble{background:var(--sand);border-radius:var(--r);padding:8px 12px;font-size:max(var(--fmin),calc(14.5px * var(--fs)));line-height:1.4;word-break:break-word}
+  .msg .meta{font-size:var(--t1);color:var(--muted);margin-bottom:4px}
+  .msg .bubble{background:var(--sand);border-radius:var(--r);padding:8px 12px;font-size:var(--t2);line-height:1.4;word-break:break-word}
   .msg.own{align-self:flex-end;align-items:flex-end}
   .msg.own .bubble{background:var(--accent-soft)}
   .msg.wartet .bubble{opacity:.55}
-  .chatform{display:flex;gap:8px;margin-bottom:14px}
-  .chatform input{
-    flex:1;padding:11px 13px;border:1px solid var(--line-strong);border-radius:var(--r);
-    background:var(--paper);color:var(--ink);min-width:0;
-  }
-  .chatform button{
-    flex:0 0 auto;background:var(--accent);color:#FFFFFF;border:0;border-radius:var(--r);
-    padding:11px 16px;font-weight:700;font-size:max(var(--fmin),calc(14.5px * var(--fs)));
-  }
+  .chatform{display:flex;gap:8px;margin-bottom:16px}
+  .chatform input{flex:1;padding:12px 12px;color:var(--ink);min-width:0}
+  .chatform button{flex:0 0 auto;background:var(--accent);border:0;border-radius:var(--r);padding:12px 16px;font-weight:700;font-size:var(--t2)}
 
-  .pinmark{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .pinmark{display:flex;align-items:center;gap:8px;cursor:pointer}
   .pinmark img{width:30px;height:30px;display:block;flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(11,29,51,.4))}
-  .pinname{
-    background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-sm);
-    padding:3px 10px;font-size:max(var(--fmin),calc(12.5px * var(--fs)));font-weight:700;color:var(--ink);white-space:nowrap;
-    box-shadow:var(--shadow-s);max-width:180px;overflow:hidden;text-overflow:ellipsis;
-  }
-  .pinmark.mit-spiel .pinname{background:var(--accent);color:#FFFFFF;border-color:var(--accent)}
+  .pinname{border:1px solid var(--line-strong);font-size:var(--t1);font-weight:700;white-space:nowrap;box-shadow:var(--shadow-s);max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .pinmark.mit-spiel .pinname{color:#FFFFFF}
 
-  #tabbar{
-    position:fixed;left:0;right:0;bottom:0;z-index:45;
-    background:var(--surface);border-top:1px solid var(--line);
-    display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));
-  }
-  .tab{
-    flex:1 1 0;min-width:0;position:relative;
-    background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;
-    padding:6px 1px;color:var(--muted);font-size:max(var(--fmin),calc(11px * min(var(--fs),1)));font-weight:600;letter-spacing:0;
-  }
+  #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex}
+  .tab{min-width:0;position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;letter-spacing:0}
   .tab svg{width:23px;height:23px;display:block}
   .tab > span:not(.punkt){
     display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .tab[aria-current="true"]{color:var(--accent-deep)}
+
   .tab[aria-current="true"] svg{stroke:var(--accent-deep)}
-  .tab .punkt{
-    position:absolute;top:4px;left:50%;margin-left:8px;
-    width:8px;height:8px;border-radius:50%;background:var(--clay);
-  }
+  .tab .punkt{position:absolute;border-radius:50%}
   @media (max-width:340px){
-    .tab{font-size:max(10px,calc(10.5px * min(var(--fs),1)))}
+
     .tab svg{width:21px;height:21px}
   }
 
   /* Schwebender Knopf "Spiel anlegen" */
-  #fabNeu{
-    position:fixed;right:14px;z-index:44;
-    bottom:calc(74px + env(safe-area-inset-bottom));
-    height:52px;padding:0 18px;border:0;border-radius:var(--r);
-    background:var(--accent);color:#FFFFFF;
-    display:flex;align-items:center;gap:8px;
-    font-family:var(--ui);font-size:max(var(--fmin),calc(15px * var(--fs)));font-weight:700;white-space:nowrap;
-    box-shadow:0 10px 24px -10px rgba(11,29,51,.55);
-  }
-  #fabNeu:hover{background:var(--accent-deep)}
+  #fabNeu{position:fixed;z-index:44;padding:0 16px;border:0;background:var(--accent);display:flex;align-items:center;gap:8px;font-family:var(--ui);white-space:nowrap}
+
   #fabNeu svg{width:20px;height:20px;display:block;flex:0 0 auto}
 
   #feed{
     position:absolute;inset:0;overflow-y:auto;background:var(--paper);
-    padding:14px 14px calc(150px + env(safe-area-inset-bottom));
+    padding:16px 16px calc(150px + env(safe-area-inset-bottom));
   }
-  .feedkopf{
-    font-family:var(--display);font-size:max(var(--fmin),calc(24px * var(--fs)));font-weight:600;letter-spacing:-.015em;
-    margin:2px 0 4px;
-  }
-  .feedsub{color:var(--muted);font-size:max(var(--fmin),calc(14px * var(--fs)));margin:0 0 16px}
-  .tagkopf{
-    font-family:var(--display);font-size:max(var(--fmin),calc(16px * var(--fs)));font-weight:600;color:var(--accent-deep);
-    margin:20px 0 9px;padding-bottom:5px;border-bottom:1px solid var(--line);
-  }
+  .feedkopf{font-family:var(--display)}
+  .feedsub{font-size:var(--t2);margin:0 0 16px}
+  .tagkopf{font-family:var(--display)}
   .tagkopf:first-of-type{margin-top:4px}
-  .feedcard{
-    display:block;width:100%;text-align:left;background:var(--surface);
-    border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;
-    box-shadow:var(--shadow-s);
-  }
-  .feedcard:hover{border-color:var(--accent);box-shadow:var(--shadow-m)}
-  .feedcard .zeit{font-size:max(var(--fmin),calc(13px * var(--fs)));font-weight:700;color:var(--accent-deep);margin-bottom:3px}
-  .feedcard h3{font-family:var(--display);font-size:max(var(--fmin),calc(18px * var(--fs)));font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
-  .feedcard .details{font-size:max(var(--fmin),calc(13.5px * var(--fs)));color:var(--muted);margin:0 0 10px}
-  .feedcard .reihe{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .feedcard{width:100%;text-align:left;border-radius:var(--r)}
+  .feedcard:hover{border-color:var(--accent)}
+
+  .feedcard h3{font-family:var(--display);font-size:var(--t4);margin:0 0 4px;letter-spacing:-.01em}
+  .feedcard .details{margin:0 0 12px}
+  .feedcard .reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 
   .suchzeile{display:flex;gap:8px;margin:0 0 16px}
-  .suchzeile input{
-    flex:1;padding:11px 13px;border:1px solid var(--line-strong);border-radius:var(--r);
-    background:var(--surface);color:var(--ink);min-width:0;
-  }
-  .suchzeile button{
-    flex:0 0 auto;background:var(--accent);color:#FFFFFF;border:0;border-radius:var(--r);
-    padding:11px 16px;font-weight:700;font-size:max(var(--fmin),calc(14.5px * var(--fs)));
-  }
-  .person{
-    display:flex;align-items:center;gap:11px;background:var(--surface);
-    border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;margin-bottom:8px;
-  }
-  .person .wer{flex:1;min-width:0}
-  .person .wer strong{display:block;font-size:max(var(--fmin),calc(15px * var(--fs)));font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .person .wer span{display:block;font-size:max(var(--fmin),calc(12.5px * var(--fs)));color:var(--muted)}
-  .person .tuen{display:flex;gap:6px;flex:0 0 auto}
-  .minibtn{
-    background:var(--accent);color:#FFFFFF;border:0;border-radius:var(--r);
-    padding:7px 12px;font-weight:700;font-size:max(var(--fmin),calc(12.5px * var(--fs)));white-space:nowrap;
-  }
-  .minibtn.leise{background:var(--sand);color:var(--ink);border:1px solid var(--line-strong)}
+  .suchzeile input{flex:1;padding:12px 12px;color:var(--ink);min-width:0}
+  .suchzeile button{flex:0 0 auto;background:var(--accent);border:0;border-radius:var(--r);padding:12px 16px;font-weight:700;font-size:var(--t2)}
+  .person{display:flex;align-items:center;gap:12px}
+  .person .wer{min-width:0}
+  .person .wer strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .person .wer span{display:block;color:var(--muted)}
+  .person .tuen{display:flex;gap:8px}
+  .minibtn{background:var(--accent);color:#FFFFFF;border:0;white-space:nowrap}
 
   #modal{position:fixed;inset:0;z-index:50;background:rgba(11,29,51,.42);display:flex;align-items:flex-end;justify-content:center}
   @media (min-width:760px){#modal{align-items:center}}
-  .panel{
-    background:var(--surface);width:100%;max-width:460px;border-radius:6px 6px 0 0;
-    padding:20px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;box-shadow:var(--shadow-m);
-  }
-  @media (min-width:760px){.panel{border-radius:var(--r);padding-bottom:22px}}
-  .panel h2{font-family:var(--display);font-weight:600;font-size:max(var(--fmin),calc(25px * var(--fs)));margin:0 0 5px;letter-spacing:-.015em;line-height:1.15}
-  .panel .lead{margin:0 0 18px;color:var(--muted);font-size:max(var(--fmin),calc(14.5px * var(--fs)))}
-  .field{margin-bottom:13px}
-  .field label{display:block;font-size:max(var(--fmin),calc(12.5px * var(--fs)));font-weight:600;color:var(--muted);margin-bottom:5px;letter-spacing:.02em}
-  .field input,.field select{
-    width:100%;padding:11px 13px;border:1px solid var(--line-strong);border-radius:var(--r);
-    background:var(--paper);color:var(--ink);
-  }
-  .two{display:flex;gap:10px;align-items:flex-end}
-  .two > *{flex:1}
-  .switcher{display:flex;gap:9px;margin-top:11px}
-  .switcher button{flex:1}
-  .err{background:var(--clay-soft);color:var(--clay);border:1px solid var(--clay);border-radius:var(--r);padding:10px 13px;font-size:max(var(--fmin),calc(14px * var(--fs)));margin-bottom:13px}
-  .danger-link{background:none;border:0;color:var(--clay);font-size:max(var(--fmin),calc(13.5px * var(--fs)));font-weight:600;padding:10px 0;width:100%}
-  .quiet-link{background:none;border:0;color:var(--muted);font-size:max(var(--fmin),calc(13.5px * var(--fs)));font-weight:600;padding:10px 0;width:100%}
+  .panel{background:var(--surface);width:100%;max-width:460px;padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;box-shadow:var(--shadow-m)}
+  @media (min-width:760px){.panel{padding-bottom:24px}}
+  .panel h2{font-family:var(--display);margin:0 0 4px;line-height:1.15}
+  .panel .lead{margin:0 0 16px;color:var(--muted);font-size:var(--t2)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:var(--t1);font-weight:600;color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
+  .field input,.field select{width:100%;padding:12px 12px;color:var(--ink)}
+  .two{display:flex;gap:12px;align-items:flex-end}
 
-  #toast{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:60;
-    background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:var(--r-sm);
-    font-size:max(var(--fmin),calc(13.5px * var(--fs)));font-weight:600;box-shadow:var(--shadow-m);max-width:90vw;text-align:center;
-  }
+  .switcher{display:flex;gap:8px;margin-top:12px}
+  .switcher button{flex:1}
+  .err{background:var(--clay-soft);color:var(--clay);border:1px solid var(--clay);border-radius:var(--r);padding:12px 12px;font-size:var(--t2);margin-bottom:12px}
+  .danger-link{background:none;border:0;color:var(--clay);font-size:var(--t2);font-weight:600;padding:12px 0;width:100%}
+  .quiet-link{background:none;border:0;color:var(--muted);font-size:var(--t2);font-weight:600;padding:12px 0;width:100%}
+
+  #toast{position:fixed;left:50%;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--paper);padding:12px 16px;border-radius:var(--r-sm);font-size:var(--t2);font-weight:600;box-shadow:var(--shadow-m);max-width:90vw;text-align:center}
   [hidden]{display:none !important}
-  .avatar-edit{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-  .avatar-edit img,.avatar-edit .avatar-fallback{width:60px;height:60px;font-size:max(var(--fmin),calc(21px * var(--fs)))}
+  .avatar-edit{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+  .avatar-edit img,.avatar-edit .avatar-fallback{width:60px;height:60px;font-size:var(--t5)}
 
   /* Team gegen Team */
-  .tafel{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:0 0 15px}
+  .tafel{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:0 0 16px}
   .tafel .seite{
-    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;
-    min-height:96px;width:100%;padding:11px 8px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;
+    min-height:96px;width:100%;padding:12px 8px;text-align:center;
     background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
     font:inherit;color:inherit;
   }
   .tafel button.seite:hover{border-color:var(--accent);background:var(--surface)}
   .tafel .seite h4{
-    margin:0;font-family:var(--display);font-size:max(var(--fmin),calc(16px * var(--fs)));font-weight:600;line-height:1.2;
+    margin:0;font-family:var(--display);font-size:var(--t3);font-weight:600;line-height:1.2;
     overflow-wrap:anywhere;hyphens:auto;
   }
-  .tafel .seite .zahl{font-size:max(var(--fmin),calc(12.5px * var(--fs)));color:var(--muted);line-height:1.3}
+  .tafel .seite .zahl{font-size:var(--t1);color:var(--muted);line-height:1.3}
   .tafel .seite.offen{border-style:dashed;border-color:var(--line-strong)}
   .tafel .vs{
     display:flex;align-items:center;justify-content:center;
-    font-family:var(--display);font-size:max(var(--fmin),calc(15px * var(--fs)));color:var(--muted);padding:0 1px;
+    font-family:var(--display);font-size:var(--t3);color:var(--muted);padding:0 1px;
   }
   .tafel.gedaempft{opacity:.5}
-  .zeichen{
-    width:44px;height:44px;border-radius:var(--r);flex:0 0 auto;
-    display:flex;align-items:center;justify-content:center;
-    background:var(--accent);color:#FFFFFF;
-    font-family:var(--display);font-weight:600;font-size:max(var(--fmin),calc(16px * var(--fs)));line-height:1;letter-spacing:.01em;
-  }
+  .zeichen{width:44px;height:44px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:var(--t3);line-height:1;letter-spacing:.01em}
   .zeichen.gast{background:var(--clay)}
   .zeichen.leer{background:var(--sand);color:var(--muted);border:2px dashed var(--line-strong)}
-  .zeichen.klein{width:30px;height:30px;border-radius:var(--r);font-size:max(var(--fmin),calc(12px * var(--fs)))}
-  .zeichen img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);display:block}
+  .zeichen.klein{width:30px;height:30px;font-size:var(--t1)}
+  .zeichen img{width:100%;height:100%;object-fit:cover;display:block}
   .zeichen.wappen{border:2px solid var(--accent);background:var(--surface);padding:0}
   .zeichen.wappen.gast{border-color:var(--clay)}
 
   /* Wappen in der Team-Ansicht: gross genug, um zu erkennen, was man
      hochgeladen hat, klein genug, um den Rest nicht wegzudruecken. */
-  .wappenbox{margin:0 0 14px}
-  .wappenschau{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+  .wappenbox{margin:0 0 16px}
+  .wappenschau{display:flex;align-items:center;gap:12px;margin:0 0 12px}
   .wappenschau .hint{margin:0}
-  .wappenbild{
-    width:64px;height:64px;border-radius:var(--r);object-fit:cover;display:block;
-    border:2px solid var(--accent);background:var(--surface);
-  }
+  .wappenbild{width:64px;height:64px;object-fit:cover;display:block;border:2px solid var(--accent);background:var(--surface)}
 
   .msg{--seite:var(--accent)}
   .msg.gastseite{--seite:var(--clay)}
@@ -608,64 +425,46 @@
   .msg.andere .bubble{background:var(--sand)}
   .msg.tvt.rechts .bubble{border-left:3px solid var(--seite)}
   .msg.tvt.links .bubble{border-right:3px solid var(--seite)}
-  .msg .meta .kappille{
-    display:inline-block;margin-left:5px;padding:0 6px;border-radius:var(--r);
-    background:var(--sand-deep);color:var(--muted);font-size:max(10px,calc(10.5px * var(--fs)));font-weight:700;
-  }
+  .msg .meta .kappille{display:inline-block;margin-left:4px;padding:0 8px;background:var(--sand-deep);color:var(--muted);font-weight:700}
 
-  .wahlzeile{
-    display:flex;align-items:center;gap:11px;width:100%;min-height:52px;text-align:left;
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-    padding:9px 12px;margin-bottom:8px;font:inherit;color:inherit;
-  }
+  .wahlzeile{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;padding:8px 12px;margin-bottom:8px;font:inherit;color:inherit}
   .wahlzeile .wer{flex:1;min-width:0}
-  .wahlzeile .wer strong{display:block;font-size:max(var(--fmin),calc(14.5px * var(--fs)));font-weight:700;overflow-wrap:anywhere}
-  .wahlzeile .wer span{display:block;font-size:max(var(--fmin),calc(12.5px * var(--fs)));color:var(--muted)}
-  .wahlzeile .haken{
-    width:28px;height:28px;border-radius:var(--r);flex:0 0 auto;
-    border:2px solid var(--line-strong);background:var(--surface);
-    display:flex;align-items:center;justify-content:center;font-size:max(var(--fmin),calc(15px * var(--fs)));line-height:1;color:transparent;
-  }
+  .wahlzeile .wer strong{display:block;font-size:var(--t2);font-weight:700;overflow-wrap:anywhere}
+  .wahlzeile .wer span{display:block;font-size:var(--t1);color:var(--muted)}
+  .wahlzeile .haken{width:28px;height:28px;flex:0 0 auto;border:2px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:var(--t3);line-height:1;color:transparent}
   .wahlzeile[aria-pressed="true"]{border-color:var(--accent)}
-  .wahlzeile[aria-pressed="true"] .haken{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+  .wahlzeile[aria-pressed="true"] .haken{background:var(--accent);border-color:var(--accent)}
   .wahlzeile.blass{opacity:.45}
   .wahlzeile.gesperrt{opacity:.45;cursor:default}
   .wahlzeile.gesperrt .haken{color:var(--muted)}
 
   .info{
     background:var(--sand);color:var(--ink);border:1px solid var(--line-strong);
-    border-radius:var(--r);padding:10px 13px;font-size:max(var(--fmin),calc(14px * var(--fs)));margin-bottom:13px;
+    border-radius:var(--r);padding:12px 12px;font-size:var(--t2);margin-bottom:12px;
   }
-  .skelett{
-    background:var(--sand);border:1px solid var(--line);border-radius:var(--r);
-    height:92px;margin-bottom:10px;opacity:.65;
-  }
+  .skelett{background:var(--sand);height:92px;margin-bottom:12px}
   .game .when .paar{
-    display:block;font-size:max(var(--fmin),calc(13.5px * var(--fs)));font-weight:600;color:var(--ink);
+    display:block;font-size:var(--t2);font-weight:600;color:var(--ink);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .aufklapp{
-    display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left;
-    background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-    padding:10px 13px;margin:0 0 13px;font:inherit;color:inherit;
-  }
+  .aufklapp{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;text-align:left;padding:12px 12px;margin:0 0 12px;font:inherit;color:inherit}
   .aufklapp:hover{border-color:var(--accent);background:var(--surface)}
-  .aufklapp .pfeil{flex:0 0 auto;color:var(--muted);font-size:max(var(--fmin),calc(12px * var(--fs)))}
+  .aufklapp .pfeil{flex:0 0 auto;color:var(--muted);font-size:var(--t1)}
   .aufklapp .titel{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tvtkarte .kopf{display:flex;align-items:center;gap:10px;margin-bottom:3px}
-  .tvtkarte .kopf .nam{flex:1;min-width:0;font-family:var(--display);font-size:max(var(--fmin),calc(17px * var(--fs)));font-weight:600;
+  .tvtkarte .kopf{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .tvtkarte .kopf .nam{flex:1;min-width:0;font-family:var(--display);font-size:var(--t4);font-weight:600;
     letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tvtkarte .kopf .note{flex:0 0 auto;font-size:max(var(--fmin),calc(12.5px * var(--fs)));color:var(--muted);white-space:nowrap}
-  .tvtkarte .trenner{height:1px;background:var(--line);margin:10px 0}
+  .tvtkarte .kopf .note{flex:0 0 auto;font-size:var(--t1);color:var(--muted);white-space:nowrap}
+  .tvtkarte .trenner{height:1px;background:var(--line);margin:12px 0}
   .chips.gruende{flex-wrap:wrap;overflow:visible}
-  .chips.filterzeile{display:flex;gap:8px;margin:0 0 14px;overflow:visible}
+  .chips.filterzeile{display:flex;gap:8px;margin:0 0 16px;overflow:visible}
   .chips.filterzeile select{flex:1 1 0;min-width:0}
 
   /* Platzzeile im Formular "Spiel anlegen" */
   .platzzeile{
-    display:flex;align-items:center;gap:11px;width:100%;min-height:56px;text-align:left;
+    display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;
     background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
-    padding:9px 13px;margin:0 0 14px;font:inherit;color:inherit;
+    padding:8px 12px;margin:0 0 16px;font:inherit;color:inherit;
   }
   .platzzeile:hover{border-color:var(--accent)}
   .platzzeile.leer{border-style:dashed;border-color:var(--clay)}
@@ -674,89 +473,59 @@
   .platzzeile.leer .nadel{color:var(--clay)}
   .platzzeile .wo{flex:1;min-width:0}
   .platzzeile .wo strong{
-    display:block;font-family:var(--display);font-size:max(var(--fmin),calc(17px * var(--fs)));font-weight:600;
+    display:block;font-family:var(--display);font-size:var(--t4);font-weight:600;
     letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhere;
   }
-  .platzzeile .wo span{display:block;font-size:max(var(--fmin),calc(12.5px * var(--fs)));color:var(--muted);margin-top:2px}
-  .platzzeile .wechsel{
-    flex:0 0 auto;font-size:max(var(--fmin),calc(13px * var(--fs)));font-weight:700;color:var(--accent-deep);
-    text-decoration:underline;text-underline-offset:3px;
-  }
+  .platzzeile .wo span{display:block;font-size:var(--t1);color:var(--muted);margin-top:2px}
+  .platzzeile .wechsel{flex:0 0 auto;font-size:var(--t2)}
 
   /* Erklaerkarte "Teams" ohne Team */
-  .erklaer{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-    padding:16px 17px;margin:0 0 14px;box-shadow:var(--shadow-s);
-  }
-  .erklaer h3{font-family:var(--display);font-size:max(var(--fmin),calc(19px * var(--fs)));font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
-  .erklaer > p{margin:0 0 14px;font-size:max(var(--fmin),calc(14px * var(--fs)));color:var(--muted)}
-  .schritt{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
-  .schritt .nr{
-    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
-    background:var(--accent-soft);color:var(--accent-deep);
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--display);font-weight:600;font-size:max(var(--fmin),calc(14px * var(--fs)));line-height:1;
-  }
+  .erklaer{border-radius:var(--r);margin:0 0 16px;box-shadow:var(--shadow-s)}
+  .erklaer h3{font-family:var(--display);font-size:var(--t4);font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+  .erklaer > p{margin:0 0 16px;font-size:var(--t2);color:var(--muted)}
+  .schritt{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .schritt .nr{flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:var(--display);line-height:1}
   .schritt .was{flex:1;min-width:0}
-  .schritt .was strong{display:block;font-size:max(var(--fmin),calc(15px * var(--fs)));font-weight:700}
-  .schritt .was span{display:block;font-size:max(var(--fmin),calc(13px * var(--fs)));color:var(--muted)}
+  .schritt .was strong{display:block;font-size:var(--t3);font-weight:700}
+  .schritt .was span{display:block;font-size:var(--t2);color:var(--muted)}
 
   /* Profilkarte im Reiter "Profil" */
-  .profilkarte{
-    display:flex;align-items:center;gap:13px;background:var(--surface);
-    border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;
-    margin:0 0 14px;box-shadow:var(--shadow-s);
-  }
-  .profilkarte .avatar,.profilkarte .avatar-fallback{width:52px;height:52px;font-size:max(var(--fmin),calc(19px * var(--fs)))}
-  .profilkarte .wer{flex:1;min-width:0}
-  .profilkarte .wer strong{
-    display:block;font-family:var(--display);font-size:max(var(--fmin),calc(19px * var(--fs)));font-weight:600;
-    letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  }
-  .profilkarte .wer span{display:block;font-size:max(var(--fmin),calc(13px * var(--fs)));color:var(--muted)}
+  .profilkarte{display:flex;align-items:center;gap:12px;border-radius:var(--r);box-shadow:var(--shadow-s)}
+
+  .profilkarte .wer{min-width:0}
+  .profilkarte .wer strong{display:block;font-family:var(--display);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .profilkarte .wer span{display:block;color:var(--muted)}
 
   /* ---------- Profil: erweiterte Ansicht ---------- */
 
   /* Faktenchips im Profilkopf: dunkle Schrift auf Weiss, damit sie
      in der Sonne lesbar bleiben - die graue Punktzeile war es nicht. */
   .badge.fakt{
-    font-size:max(var(--fmin),calc(13px * var(--fs)));padding:5px 11px;
+    font-size:var(--t2);padding:4px 12px;
     background:var(--surface);color:var(--ink);border-color:var(--line-strong);
   }
 
   /* Freitext "Ueber mich". Wird ausschliesslich per textContent gefuellt,
      nie per innerHTML - daher keine Links, kein HTML. */
-  .freitext{
-    background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-    padding:11px 13px;margin:0 0 15px;
-    font-size:max(var(--fmin),calc(14.5px * var(--fs)));line-height:1.45;
-    white-space:pre-wrap;overflow-wrap:anywhere;
-  }
+  .freitext{padding:12px 12px;margin:0 0 16px;font-size:var(--t2);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 
   /* Feste Kachelhoehe, damit das Statistikraster nicht springt,
      wenn statt der Quote "Noch zu wenige Spiele" darin steht. */
   .statbox{min-height:74px;display:flex;flex-direction:column;justify-content:center}
   .statbox .wenig{
-    display:block;font-family:var(--display);font-size:max(var(--fmin),calc(14px * var(--fs)));font-weight:600;
+    display:block;font-family:var(--display);font-size:var(--t2);font-weight:600;
     line-height:1.2;color:var(--muted);margin-bottom:2px;
   }
 
   /* Melden und Blockieren nebeneinander, je 44 px hoch. */
-  .fussaktionen{
-    display:flex;gap:10px;margin:6px 0 0;padding-top:8px;border-top:1px solid var(--line);
-  }
+  .fussaktionen{display:flex;gap:12px;margin:8px 0 0;padding-top:8px}
   .fussaktionen > *{flex:1 1 0;min-width:0;min-height:44px}
   .quiet-link,.danger-link{min-height:44px}
 
   /* Textfeld "Ueber mich". 16 px, sonst zoomt iOS beim Antippen hinein. */
-  .field textarea{
-    width:100%;min-height:96px;resize:vertical;
-    padding:11px 13px;border:1px solid var(--line-strong);border-radius:var(--r);
-    background:var(--paper);color:var(--ink);
-    font-family:inherit;font-size:max(var(--fmin),calc(16px * var(--fs)));line-height:1.45;
-  }
+  .field textarea{width:100%;min-height:96px;resize:vertical;padding:12px 12px;color:var(--ink);font-family:inherit;font-size:var(--t3);line-height:1.45}
   .zeichenzaehler{
-    display:block;text-align:right;font-size:max(var(--fmin),calc(12.5px * var(--fs)));color:var(--muted);margin:4px 0 0;
+    display:block;text-align:right;font-size:var(--t1);color:var(--muted);margin:4px 0 0;
   }
   .zeichenzaehler.knapp{color:var(--clay)}
 
@@ -768,18 +537,18 @@
   }
   .meinfoto img{width:100%;height:100%;object-fit:cover;display:block}
   .meinfoto .weg{
-    position:absolute;top:0;right:0;width:44px;height:44px;padding:5px;
+    position:absolute;top:0;right:0;width:44px;height:44px;padding:4px;
     background:none;border:0;display:flex;align-items:flex-start;justify-content:flex-end;
   }
   .meinfoto .weg span{
     width:26px;height:26px;border-radius:50%;background:rgba(11,29,51,.72);color:#FFFFFF;
-    display:flex;align-items:center;justify-content:center;font-size:max(var(--fmin),calc(17px * var(--fs)));line-height:1;
+    display:flex;align-items:center;justify-content:center;font-size:var(--t4);line-height:1;
   }
   .fotoplus{
     width:96px;height:96px;flex:0 0 auto;
     border:2px dashed var(--line-strong);border-radius:var(--r);
     background:var(--paper);color:var(--accent-deep);
-    font-size:max(var(--fmin),calc(28px * var(--fs)));font-weight:600;line-height:1;
+    font-size:var(--t6);font-weight:600;line-height:1;
     display:flex;align-items:center;justify-content:center;
   }
   .fotoplus:hover{border-color:var(--accent)}
@@ -788,89 +557,69 @@
   .bilder.quadrat .bild{width:96px;height:96px}
 
   /* Ruhiger Hinweiskasten mit fetter erster Zeile */
-  .info b{display:block;font-weight:700;margin-bottom:3px}
+  .info b{display:block;font-weight:700;margin-bottom:4px}
   .info.warn{background:var(--clay-soft);border-color:var(--clay);color:var(--clay)}
 
   /* Speichern klebt am unteren Rand des Panels, damit es bei
      langem Formular immer erreichbar bleibt. */
-  .panelfuss{
-    position:sticky;bottom:0;z-index:1;
-    background:var(--surface);padding:10px 0 8px;margin-top:6px;
-    box-shadow:0 -10px 14px -12px rgba(11,29,51,.5);
-  }
+  .panelfuss{position:sticky;bottom:0;z-index:1;padding:12px 0 8px;margin-top:8px}
   /* ---------- Ueberarbeitung Dezember 2026 ----------
      Regeln: Tippflaechen ab 44 px. Blau heisst "antippbar" - Ueberschriften
      und Uhrzeiten stehen deshalb in Textfarbe. */
-  .suchreihe{display:flex;gap:7px}
+  .suchreihe{display:flex;gap:8px}
   .suchreihe #search{flex:1;min-width:0;min-height:46px}
   .suchreihe .chip{color:var(--accent-deep);font-weight:700;box-shadow:var(--shadow-m)}
   .chip{min-height:44px;color:var(--ink)}
   #controls .chip{background:var(--surface)}
-  #controls .chip[aria-pressed="true"]{background:var(--accent);color:#FFFFFF}
+  #controls .chip[aria-pressed="true"]{background:var(--accent)}
   .filterrow > *{flex:1 1 0;min-width:0}
   .filterrow select.chip{max-width:none;width:100%}
   .filterrow .dropdown .chip{width:100%;justify-content:center}
   .dropdown-panel{left:auto;right:0}
   .dropdown-item{min-height:44px}
-  .statusline{
-    align-self:flex-start;max-width:100%;gap:14px;padding:0 12px;white-space:nowrap;
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);
-    box-shadow:var(--shadow-s);color:var(--ink);font-weight:600;
-  }
+  .statusline{align-self:flex-start;max-width:100%;gap:16px;padding:0 12px;white-space:nowrap;border-radius:var(--r-sm);box-shadow:var(--shadow-s);font-weight:600}
   .statusline .grow{display:none}
   .linkish{min-height:44px}
-  .closebtn{min-width:44px;min-height:44px;margin:-8px -10px 0 0}
-  .minibtn{min-height:44px;padding:7px 14px;font-size:max(var(--fmin),calc(13.5px * var(--fs)))}
-  .tinylink{min-height:44px;padding:2px 6px}
+  .closebtn{min-width:44px;min-height:44px;margin:-8px -12px 0 0}
+  .minibtn{min-height:44px;padding:8px 16px;font-size:var(--t2)}
+  .tinylink{min-height:44px;padding:2px 8px}
   #accountBtn{min-width:44px;min-height:44px;justify-content:center}
-  .ghost{padding:11px 14px}
+  .ghost{padding:12px 16px}
 
-  .feedkopf{font-weight:700;font-size:max(var(--fmin),calc(26px * var(--fs)))}
-  .tagkopf{color:var(--ink);font-weight:700;border-bottom:0;padding-bottom:0;margin:24px 0 10px}
-  .feedcard .zeit{color:var(--ink);font-size:max(var(--fmin),calc(15px * var(--fs)));font-weight:800;margin:0}
-  .feedcard > .zeit{margin-bottom:3px}
+  .tagkopf{color:var(--ink);border-bottom:0;padding-bottom:0}
+  .feedcard .zeit{font-weight:800;margin:0}
+  .feedcard > .zeit{margin-bottom:4px}
   .feedcard h3{font-weight:700}
-  .kartenkopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
-  .kartenkopf .pill{font-size:max(var(--fmin),calc(13px * var(--fs)));padding:4px 10px}
-  .feedcard .slotbar{height:5px;margin:0 0 9px}
+  .kartenkopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+
+  .feedcard .slotbar{margin:0 0 8px}
   .feedcard .reihe{justify-content:space-between}
-  .kartenfuss{font-size:max(var(--fmin),calc(13px * var(--fs)));color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .tab .punkt{background:var(--accent-deep)}
+  .kartenfuss{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis}
 
-  .teamaktionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .teamaktionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
   .teamaktionen .minibtn{flex:1 1 auto}
-  .einstellzeile{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    width:100%;min-height:54px;padding:0 16px;margin:0 0 8px;text-align:left;
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-    color:var(--ink);font-weight:600;
-  }
+  .einstellzeile{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;color:var(--ink)}
   .einstellzeile:hover{border-color:var(--accent)}
-  .einstellzeile .wert{color:var(--accent-deep)}
 
-  .facts th{white-space:nowrap;padding-right:14px}
+  .facts th{white-space:nowrap}
   .squad{gap:4px}
   .player{min-height:44px}
   .namebtn{min-height:44px}
   .mehrbtn{
     flex:0 0 auto;width:44px;height:44px;margin-right:-8px;padding:0;
-    background:none;border:0;border-radius:var(--r-sm);color:var(--muted);font-size:max(var(--fmin),calc(22px * var(--fs)));line-height:1;
+    background:none;border:0;border-radius:var(--r-sm);color:var(--muted);font-size:var(--t5);line-height:1;
   }
   .mehrbtn[aria-expanded="true"]{background:var(--sand);color:var(--ink)}
   .spielermenue{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 8px}
-  .section-label.verwalten{margin-top:20px}
-  .btn + .btn{margin-top:9px}
-  .spielfuss{
-    display:flex;align-items:center;gap:10px;margin:14px -20px 0;
-    padding:10px 20px calc(10px + env(safe-area-inset-bottom));
-    border-top:1px solid var(--line);box-shadow:none;
-  }
+  .section-label.verwalten{margin-top:16px}
+  .btn + .btn{margin-top:8px}
+  .spielfuss{display:flex;align-items:center;gap:12px;margin:16px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:none}
   .panel:has(.spielfuss){padding-bottom:0}
-  .spielfuss .quiet-link{flex:0 0 auto;width:auto;padding:0 10px 0 0}
+  .spielfuss .quiet-link{flex:0 0 auto;width:auto;padding:0 12px 0 0}
   .spielfuss .btn{flex:1;margin:0}
 
   @media (min-width:760px){
-    #feed,#list{padding-left:max(14px, calc(50% - 320px));padding-right:max(14px, calc(50% - 320px))}
+    #feed,#list{padding-left:max(16px, calc(50% - 320px));padding-right:max(16px, calc(50% - 320px))}
     #controls{right:auto;width:460px}
   }
 
@@ -878,47 +627,44 @@
      Plaetze und Teams tragen eine Wiener Emailtafel: blau, weisse Schrift,
      weisse Innenlinie. Alles andere bleibt ruhig, damit die Tafeln fuehren. */
   .schild,.brand{
-    background:var(--schild)!important;color:#FFFFFF;border-radius:5px!important;
+    background:var(--schild)!important;color:#FFFFFF;border-radius:var(--r-sm)!important;
     box-shadow:inset 0 0 0 2px var(--schild),inset 0 0 0 4px #FFFFFF;
     font-family:var(--display);font-weight:700;letter-spacing:.005em;line-height:1.2;
     overflow-wrap:anywhere;
   }
-  h2.schild,h3.schild{display:block;padding:11px 15px!important}
-  .panel h2.schild{font-size:max(var(--fmin),calc(23px * var(--fs)));font-weight:700;letter-spacing:.005em;line-height:1.2;margin:0 0 11px}
-  .sheet-head h2.schild{font-size:max(var(--fmin),calc(20px * var(--fs)));font-weight:700}
-  .brand{padding:9px 13px;font-size:max(var(--fmin),calc(20px * var(--fs)))}
-  body{font-size:max(var(--fmin),calc(16px * var(--fs)))}
-  .feedkopf{font-size:max(var(--fmin),calc(30px * var(--fs)));font-weight:800;letter-spacing:-.01em}
-  .panel h2{font-weight:800}
-  .tagkopf,.section-label{font-size:max(var(--fmin),calc(17px * var(--fs)));font-weight:800;letter-spacing:0}
+  h2.schild,h3.schild{display:block;padding:12px 16px!important}
+  .panel h2.schild{font-size:var(--t5);font-weight:700;letter-spacing:.005em;line-height:1.2;margin:0 0 12px}
+  .sheet-head h2.schild{font-size:var(--t5);font-weight:700}
 
-  .feedcard{
-    display:flex;flex-direction:column;align-items:stretch;
-    background:var(--surface);border:0;padding:0 0 13px;margin-bottom:16px;
-  }
-  .feedcard > *{margin-left:15px!important;margin-right:15px!important}
-  .feedcard > .schild{order:-1;margin:0 0 10px!important;font-size:max(var(--fmin),calc(19px * var(--fs)))}
+  body{font-size:var(--t3)}
+
+  .panel h2{font-weight:800}
+  .tagkopf,.section-label{font-weight:800}
+
+  .feedcard{display:flex;flex-direction:column;align-items:stretch;border:0}
+
+  .feedcard > .schild{order:-1;margin:0 0 12px!important}
   .feedcard > .zeit:first-child{margin-top:0}
   .feedcard h3:not(.schild){margin-top:0}
-  .feedcard:not(:has(.schild)){padding-top:14px}
-  .feedcard .zeit{font-size:max(var(--fmin),calc(17px * var(--fs)));color:var(--ink)}
-  .feedcard .kartenkopf .zeit{font-size:max(var(--fmin),calc(23px * var(--fs)));font-weight:800}
-  .feedcard .details{color:var(--ink);font-size:max(var(--fmin),calc(14.5px * var(--fs)));margin-top:0;margin-bottom:9px}
+  .feedcard:not(:has(.schild)){padding-top:16px}
+  .feedcard .zeit{font-size:var(--t4);color:var(--ink)}
+  .feedcard .kartenkopf .zeit{font-weight:800}
+  .feedcard .details{color:var(--ink);margin-top:0;margin-bottom:8px}
   .feedcard > :last-child{margin-bottom:0!important}
   .feedcard .slotbar{height:6px;flex:0 0 auto}
-  .feedcard:hover{box-shadow:var(--shadow-m)}
+
   /* Gegner gesucht: erst der Platz auf der Tafel, dann wer dort wartet. */
   .tvtkarte .kopf{order:0}.tvtkarte .trenner{display:none}
-  .tvtkarte .zeit{order:-1;font-size:max(var(--fmin),calc(23px * var(--fs)))!important;margin-bottom:8px}
+  .tvtkarte .zeit{order:-1;font-size:var(--t5)!important;margin-bottom:8px}
   .tvtkarte .schild{order:-2}
 
-  .pill,.badge{font-size:max(var(--fmin),calc(12.5px * var(--fs)));line-height:1.3}
-  .pill.ok,.badge.on{background:transparent;border:2px solid var(--accent-deep);color:var(--accent-deep);font-weight:800}
-  .kartenkopf .pill:not(.ok){border:2px solid transparent}
+  .pill,.badge{line-height:1.3}
+  .pill.ok,.badge.on{background:transparent;font-weight:800}
+
   .btn,.minibtn,#fabNeu{font-weight:700}
   .btn.secondary,.minibtn.leise,.ghost{background:var(--surface);border:2px solid var(--accent-deep);color:var(--accent-deep)}
   .btn.secondary:hover,.minibtn.leise:hover{background:var(--accent-soft)}
-  :root[data-theme="dark"] .btn:not(.secondary):hover,:root[data-theme="dark"] #fabNeu:hover{background:#2A73D3}
+
   #fabNeu{box-shadow:var(--shadow-m)}
   .avatar-fallback{background:var(--schild);color:#FFFFFF}
   .avatar{border-color:var(--surface)}
@@ -926,14 +672,13 @@
   :root[data-theme="dark"] .slotbar span{background:var(--accent-deep)}
   .ci-da,.pill.da{color:var(--accent-deep);border-color:var(--accent-deep)}
   .statgrid .statbox{border-radius:var(--r)}
-  .chat,.game,.aufklapp,.endstand,.freitext{background:var(--sand)}
+
   .chat .msg .bubble{background:var(--surface)}
-  .chat .msg.own .bubble{background:var(--accent-soft)}
 
   /* Kartennadel: Name als kleine Tafel. Mit Spiel blau, ohne Spiel weiss. */
-  .pinname{padding:5px 10px;border-radius:4px;line-height:1.2;background:#FFFFFF;color:#0B1D33;border-color:#8C9AA8}
+  .pinname{padding:4px 12px;border-radius:var(--r-sm);line-height:1.2;background:#FFFFFF;color:#0B1D33;border-color:#8C9AA8}
   .pinmark.mit-spiel .pinname{
-    background:var(--schild);border:0;padding:6px 11px;
+    background:var(--schild);border:0;padding:8px 12px;
     box-shadow:inset 0 0 0 1px var(--schild),inset 0 0 0 2.5px #FFFFFF;
   }
 
@@ -950,103 +695,102 @@
   .linkish,.platzzeile .wechsel,.einstellzeile .wert{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:700}
 
   /* Kopf: die ganze Zeile ist die Tafel */
-  header{background:var(--schild);border:0;box-shadow:inset 0 0 0 3px var(--schild),inset 0 0 0 5px #FFFFFF;padding:0 18px}
-  .brand,.brand span{font-size:max(var(--fmin),calc(27px * var(--fs)));font-weight:800;letter-spacing:-.01em;color:#FFFFFF}
+  header{background:var(--schild);border:0;box-shadow:inset 0 0 0 3px var(--schild),inset 0 0 0 5px #FFFFFF;padding:0 16px}
+  .brand,.brand span{font-size:var(--t6);font-weight:800;letter-spacing:-.01em;color:#FFFFFF}
   .brand{padding:0;box-shadow:none;background:none!important}
   .glocke{color:#FFFFFF}
   .glockenzahl{background:#FFFFFF;color:var(--schild)}
-  header .ghost{background:#FFFFFF;border:0;color:var(--schild);padding:9px 14px}
+  header .ghost{background:#FFFFFF;border:0;color:var(--schild);padding:8px 16px}
 
   /* Reiter: nur Woerter. Der aktive steht auf einer Tafel. */
-  #tabbar{background:var(--paper);border-top:3px solid var(--ink);padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:2px}
-  .tab{justify-content:center;min-height:44px;padding:0;font-size:max(var(--fmin),calc(14.5px * min(var(--fs),1)));font-weight:700;color:var(--ink);border-radius:4px}
+  #tabbar{gap:2px}
+  .tab{justify-content:center;min-height:44px;padding:0;font-size:max(var(--fmin),calc(14.5px * min(var(--fs),1)));font-weight:700;color:var(--ink);border-radius:var(--r-sm)}
   .tab[aria-current="true"]{background:var(--schild);color:#FFFFFF;box-shadow:inset 0 0 0 1.5px var(--schild),inset 0 0 0 3px #FFFFFF}
-  .tab .punkt{top:3px;left:auto;right:3px;margin:0;width:9px;height:9px;background:#C8102E;box-shadow:0 0 0 2px var(--paper)}
+  .tab .punkt{top:3px;left:auto;right:3px;margin:0;width:9px;height:9px;background:var(--rot)}
   @media (max-width:360px){.tab{font-size:max(var(--fmin),calc(12.5px * min(var(--fs),1)));letter-spacing:-.02em}}
 
   .tab{flex:1 1 auto}
-  #feed .tagkopf{margin-top:30px}
-  .feedkopf{font-size:max(var(--fmin),calc(38px * var(--fs)));font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:6px 0 6px}
-  .panel h2{font-size:max(var(--fmin),calc(30px * var(--fs)));letter-spacing:-.02em}
-  .tagkopf{font-size:max(var(--fmin),calc(24px * var(--fs)));letter-spacing:-.02em;margin:34px 0 12px}
-  .section-label{font-size:max(var(--fmin),calc(20px * var(--fs)));letter-spacing:-.01em;margin-top:22px}
+  #feed .tagkopf{margin-top:32px}
+  .feedkopf{font-size:var(--t7);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:8px 0 8px}
+  .panel h2{font-size:var(--t6);letter-spacing:-.02em}
+  .tagkopf{font-size:var(--t5);letter-spacing:-.02em;margin:32px 0 12px}
+  .section-label{font-size:var(--t5);letter-spacing:-.01em;margin-top:24px}
   .feedsub{color:var(--ink)}
 
-  .feedcard,.feedcard:hover{background:none;box-shadow:none;padding:0;margin-bottom:30px}
+  .feedcard,.feedcard:hover{background:none;box-shadow:none;padding:0;margin-bottom:32px}
   .feedcard > *{margin-left:0!important;margin-right:0!important}
-  .feedcard > .schild,h2.schild{font-size:max(var(--fmin),calc(21px * var(--fs)))!important;padding:14px 16px 13px!important}
+  .feedcard > .schild,h2.schild{font-size:var(--t5)!important;padding:16px 16px 12px!important}
   .feedcard > .schild{margin-bottom:12px!important}
   .feedcard:hover .schild{filter:brightness(1.15)}
   .feedcard .kartenkopf{align-items:baseline;margin-bottom:2px}
-  .feedcard .kartenkopf .zeit{font-size:max(var(--fmin),calc(34px * var(--fs)));letter-spacing:-.03em;line-height:1.1}
-  .feedcard .details{font-size:max(var(--fmin),calc(16px * var(--fs)))}
-  .kartenfuss{font-size:max(var(--fmin),calc(14.5px * var(--fs)))}
-  .kartenkopf .pill,.kartenkopf .pill.ok{border:0;background:none;padding:0;font-size:max(var(--fmin),calc(18px * var(--fs)));font-weight:800;color:var(--ink)}
+  .feedcard .kartenkopf .zeit{font-size:var(--t7);letter-spacing:-.03em;line-height:1.1}
+  .feedcard .details{font-size:var(--t3)}
+  .kartenfuss{font-size:var(--t2)}
+  .kartenkopf .pill,.kartenkopf .pill.ok{border:0;background:none;padding:0;font-size:var(--t4);font-weight:800;color:var(--ink)}
   .kartenkopf .pill:not(.ok){border:0;color:var(--muted)}
-  .pill,.badge{background:none;border:0;padding:0;color:var(--muted);font-weight:700;font-size:max(var(--fmin),calc(14px * var(--fs)))}
+  .pill,.badge{background:none;border:0;padding:0;color:var(--muted);font-weight:700;font-size:var(--t2)}
   .pill.ok,.badge.on{border:0;color:var(--ink)}
   .badges{gap:4px 16px}
-  #sheetBadges .badge:first-child{padding-left:10px;border-left:6px solid}
+  #sheetBadges .badge:first-child{padding-left:12px;border-left:6px solid}
 
-  .kader{display:flex;gap:5px;margin:4px 0 12px}
+  .kader{display:flex;gap:4px;margin:4px 0 12px}
   .kader span{flex:0 1 19px;aspect-ratio:1;border-radius:50%;border:2px solid var(--line-strong)}
   .kader span.da{background:var(--ink);border-color:var(--ink)}
-  .kader span.mitte{margin-left:14px}
+  .kader span.mitte{margin-left:16px}
 
-  .teamkarte{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;border-top:2px solid var(--ink)!important;padding:14px 0!important;margin:0}
-  .feedcard.teamkarte{margin-bottom:0}
-  .teamkarte .zeichen{grid-row:1/span 3;width:56px;height:56px;font-size:max(var(--fmin),calc(20px * var(--fs)));align-self:start}
-  .teamkarte h3{font-size:max(var(--fmin),calc(21px * var(--fs)));font-weight:800;margin:0}
-  .teamkarte .details{margin:0!important;font-size:max(var(--fmin),calc(15px * var(--fs)))}
-  .teamkarte + .btn{margin-top:10px}
-  .zeichen{background:var(--ink);color:var(--paper);border-radius:var(--r)}
+  .teamkarte{display:grid;grid-template-columns:auto 1fr;align-items:center;border-top:2px solid var(--ink)!important;padding:16px 0!important;margin:0}
+
+  .teamkarte .zeichen{grid-row:1/span 3;width:56px;height:56px;font-size:var(--t5);align-self:start}
+  .teamkarte h3{font-size:var(--t5);font-weight:800;margin:0}
+  .teamkarte .details{margin:0!important;font-size:var(--t3)}
+  .teamkarte + .btn{margin-top:12px}
+  .zeichen{background:var(--ink);color:var(--paper)}
 
   /* Personen: Initialen wie Hausnummerntafeln */
-  .avatar,.avatar-fallback{border-radius:4px!important}
+  .avatar,.avatar-fallback{border-radius:var(--r-sm)!important}
   .avatar-fallback{box-shadow:inset 0 0 0 1px var(--schild),inset 0 0 0 2.5px #FFFFFF;font-weight:800}
-  .bnsymbol{border-radius:4px!important}
-  .person{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:13px 0;margin:0;flex-wrap:wrap}
+  .bnsymbol{border-radius:var(--r-sm)!important}
+  .person{flex-wrap:wrap}
   .person .wer{flex:1 1 60%}
-  .person .wer strong{font-size:max(var(--fmin),calc(18px * var(--fs)));font-weight:800}
-  .person .wer span{font-size:max(var(--fmin),calc(14.5px * var(--fs)))}
-  .person .avatar,.person .avatar-fallback{width:44px;height:44px;font-size:max(var(--fmin),calc(16px * var(--fs)))}
-  .person .tuen{flex:1 0 100%;padding-left:55px}
+  .person .wer strong{font-size:var(--t4);font-weight:800}
+  .person .wer span{font-size:var(--t2)}
+  .person .avatar,.person .avatar-fallback{width:44px;height:44px;font-size:var(--t3)}
+  .person .tuen{flex:1 0 100%;padding-left:56px}
   .person .tuen .minibtn{flex:1}
-  .profilkarte{background:none;border:0;padding:0;margin:10px 0 0;flex-wrap:wrap}
-  .profilkarte .avatar,.profilkarte .avatar-fallback{width:72px;height:72px;font-size:max(var(--fmin),calc(27px * var(--fs)))}
-  .profilkarte .wer strong{font-size:max(var(--fmin),calc(24px * var(--fs)));font-weight:800}
-  .profilkarte .wer span{font-size:max(var(--fmin),calc(15px * var(--fs)))}
-  .profilkarte .minibtn{flex:1 0 100%;margin-top:4px;min-height:50px;font-size:max(var(--fmin),calc(16px * var(--fs)))}
-  .einstellzeile{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;margin:0;padding:0;min-height:58px;font-size:max(var(--fmin),calc(17px * var(--fs)));font-weight:700}
-  .row{background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;margin:0;padding:14px 0;box-shadow:none}
+  .profilkarte{background:none;border:0;padding:0;margin:12px 0 0;flex-wrap:wrap}
+  .profilkarte .avatar,.profilkarte .avatar-fallback{width:72px;height:72px;font-size:var(--t6)}
+  .profilkarte .wer strong{font-size:var(--t5);font-weight:800}
+  .profilkarte .wer span{font-size:var(--t3)}
+  .profilkarte .minibtn{margin-top:4px;min-height:50px;font-size:var(--t3)}
+  .einstellzeile{min-height:58px;font-size:var(--t4);font-weight:700}
+  .row{box-shadow:none}
   .row .marker{width:8px;height:38px;border-radius:0;margin-top:2px}
-  .row h3{font-size:max(var(--fmin),calc(18px * var(--fs)));font-weight:800}
+  .row h3{font-size:var(--t4);font-weight:800}
 
-  .facts th,.facts td{padding:9px 0;border-top:1px solid var(--line-strong);vertical-align:top}
+  .facts th,.facts td{vertical-align:top}
   .facts th{color:var(--ink);width:44%}
   .facts td{text-align:left;font-weight:800}
-  .game,.game:hover{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:12px 0}
-  .game .when strong{font-size:max(var(--fmin),calc(17px * var(--fs)));font-weight:800}
-  .game .when span{font-size:max(var(--fmin),calc(14.5px * var(--fs)))}
+
+  .game .when strong{font-size:var(--t4);font-weight:800}
+  .game .when span{font-size:var(--t2)}
   .chat{background:var(--sand);border:0}
   .chat .msg.own .bubble{background:var(--ink);color:var(--paper)}
   .btn,.minibtn,.chip,.ghost{border-radius:var(--r)}
-  .btn{padding:16px;font-size:max(var(--fmin),calc(17px * var(--fs)))}
+  .btn{padding:16px;font-size:var(--t4)}
   .btn.secondary,.minibtn.leise{background:none}
   .chip{border:2px solid var(--ink);font-weight:700}
   #search,.field input,.field select,.field textarea,.suchzeile input,.chatform input,.ergeingabe input{border:2px solid var(--ink);background:var(--paper);border-radius:var(--r)}
   .statusline{border:0;background:var(--ink);color:var(--paper)}
   .statusline .linkish{color:var(--paper)}
-  #fabNeu{right:0;border-radius:4px 0 0 4px;height:56px;font-size:max(var(--fmin),calc(17px * var(--fs)));bottom:calc(76px + env(safe-area-inset-bottom))}
-  #sheet{border-top:3px solid var(--ink);border-radius:0;bottom:calc(61px + env(safe-area-inset-bottom))}
-  .panel{border-radius:0}
+  #fabNeu{right:0;border-radius:var(--r) 0 0 var(--r);height:56px;font-size:var(--t4);bottom:calc(76px + env(safe-area-inset-bottom))}
+
   .dropdown-panel{border:2px solid var(--ink);box-shadow:none}
-  .spielfuss{border-top:3px solid var(--ink)}
+
   .erklaer{background:none;border:0;padding:0}
-  .schritt .nr{border-radius:4px;background:var(--schild);color:#FFFFFF;width:34px;height:34px;font-weight:800;font-size:max(var(--fmin),calc(17px * var(--fs)))}
+  .schritt .nr{border-radius:var(--r-sm);background:var(--schild);color:#FFFFFF;width:34px;height:34px;font-weight:800;font-size:var(--t4)}
   .panel:has(.panelfuss){padding-bottom:0}
-  .panelfuss{box-shadow:none;border-top:3px solid var(--ink);margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
-  .panel:has(.panelfuss) > :last-child:not(.panelfuss){margin-bottom:22px}
+  .panelfuss{box-shadow:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .panel:has(.panelfuss) > :last-child:not(.panelfuss){margin-bottom:24px}
 
   /* ---------- Schriftgroesse ----------
      Alle Groessen haengen an --fs. Gesetzt wird der Wert im Profil. */
@@ -1066,24 +810,21 @@
   @media (min-width:760px){.panel:has(.chatvoll){height:min(92vh,720px)}}
   .chatvoll{display:flex;flex-direction:column;height:100%}
   .chatkopf{
-    flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;
+    flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;
     background:var(--schild);color:#FFFFFF;box-shadow:inset 0 0 0 3px var(--schild),inset 0 0 0 5px #FFFFFF;
   }
-  .chatkopf button{flex:0 0 auto;width:44px;height:44px;padding:10px;background:none;border:0;color:#FFFFFF}
+  .chatkopf button{flex:0 0 auto;width:44px;height:44px;padding:12px;background:none;border:0;color:#FFFFFF}
   .chatkopf button svg{display:block;width:24px;height:24px}
   .chatkopf button:focus-visible{outline-color:#FFFFFF;outline-offset:-4px}
   .chatkopf .wo{min-width:0}
-  .panel .chatkopf h2{margin:0;font-size:max(var(--fmin),calc(20px * var(--fs)));letter-spacing:-.01em;overflow-wrap:anywhere}
-  .chatkopf .wo span{display:block;font-size:max(var(--fmin),calc(14px * var(--fs)))}
-  .chatvoll > .hint{flex:0 0 auto;margin:0;padding:9px 16px}
+  .panel .chatkopf h2{margin:0;font-size:var(--t5);letter-spacing:-.01em;overflow-wrap:anywhere}
+  .chatkopf .wo span{display:block;font-size:var(--t2)}
+  .chatvoll > .hint{flex:0 0 auto;margin:0;padding:8px 16px}
   .chatvoll .chat{flex:1 1 auto;min-height:0;max-height:none;margin:0;padding:16px;border-radius:0}
-  .chatvoll .chatform{
-    flex:0 0 auto;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-    border-top:3px solid var(--ink);
-  }
-  .chatauf{margin-top:18px}
+  .chatvoll .chatform{flex:0 0 auto;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .chatauf{margin-top:16px}
   /* ---------- Spiele von Freunden ---------- */
-  .person .fspiele{flex:1 0 100%;order:1;padding-left:55px;font-size:max(var(--fmin),calc(14.5px * var(--fs)));line-height:1.45}
+  .person .fspiele{flex:1 0 100%;order:1;padding-left:56px;font-size:var(--t2);line-height:1.45}
   .person .fspiele:empty{display:none}
   .person .fspiele p{margin:0;overflow-wrap:anywhere}
   .person .fspiele b{font-weight:800}
@@ -1093,37 +834,31 @@
   .panel:has(.profilvoll){height:100%;max-height:none;padding:0;overflow:hidden}
   @media (min-width:760px){.panel:has(.profilvoll){height:min(92vh,820px)}}
   .profilvoll{display:flex;flex-direction:column;height:100%}
-  .profilinhalt{flex:1 1 auto;min-height:0;overflow-y:auto;padding:20px 20px calc(26px + env(safe-area-inset-bottom))}
+  .profilinhalt{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
   :is(.profilvoll,.profilseite) .profilkopf{gap:16px;margin-bottom:16px}
   :is(.profilvoll,.profilseite) .profilkopf .avatar,:is(.profilvoll,.profilseite) .profilkopf .avatar-fallback{
-    width:92px!important;height:92px!important;font-size:max(var(--fmin),calc(34px * var(--fs)))!important;
+    width:92px!important;height:92px!important;font-size:var(--t7)!important;
   }
-  :is(.profilvoll,.profilseite) .profilkopf .wer strong{font-size:max(var(--fmin),calc(28px * var(--fs)));font-weight:800;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
-  :is(.profilvoll,.profilseite) .profilkopf .wer span{font-size:max(var(--fmin),calc(15px * var(--fs)));margin-top:4px}
-  :is(.profilvoll,.profilseite) .badge.fakt{padding:0;font-size:max(var(--fmin),calc(15px * var(--fs)))}
-  .profilaktionen{display:flex;gap:10px;margin:4px 0 8px}
-  .profilaktionen .btn{flex:1 1 0;min-width:0;margin:0;padding:14px 8px}
-  :is(.profilvoll,.profilseite) .statgrid{margin-top:22px}
+  :is(.profilvoll,.profilseite) .profilkopf .wer strong{font-size:var(--t6);font-weight:800;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
+  :is(.profilvoll,.profilseite) .profilkopf .wer span{font-size:var(--t3);margin-top:4px}
+  :is(.profilvoll,.profilseite) .badge.fakt{padding:0;font-size:var(--t3)}
+  .profilaktionen{gap:12px;margin:4px 0 8px}
+  .profilaktionen .btn{margin:0;padding:16px 8px}
+  :is(.profilvoll,.profilseite) .statgrid{margin-top:24px}
   .profilkarte .minibtn{flex:1 1 40%}
   .profilkarte .wer{flex:1 1 60%}
   .fussaktionen .btn{margin:0}
   .person .tuen{flex-wrap:wrap}
   /* ---------- Umschalter in "Spiele" und "Jogador" ---------- */
-  .unter{
-    position:sticky;top:-14px;z-index:5;display:flex;margin:-14px -14px 18px;padding:0 14px;
-    background:var(--paper);border-bottom:3px solid var(--ink);
-  }
-  .unter button{
-    position:relative;flex:1 1 0;min-width:0;min-height:52px;padding:0 6px;background:none;border:0;
-    font-size:max(var(--fmin),calc(17px * var(--fs)));font-weight:700;color:var(--muted);
-  }
-  .unter button[aria-current="true"]{color:var(--ink);font-weight:800;box-shadow:inset 0 -6px 0 var(--schild)}
-  :root[data-theme="dark"] .unter button[aria-current="true"]{box-shadow:inset 0 -6px 0 #FFFFFF}
-  .unter .punkt{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#C8102E;vertical-align:middle}
+  .unter{position:sticky;z-index:5;display:flex;margin:-16px -16px 16px;padding:0 16px;background:var(--paper)}
+  .unter button{position:relative;flex:1 1 0;min-width:0;padding:0 8px;border:0;font-size:var(--t4);font-weight:700;color:var(--muted)}
+  .unter button[aria-current="true"]{font-weight:800}
+
+  .unter .punkt{display:inline-block;width:9px;height:9px;margin-left:8px;border-radius:50%;background:var(--rot);vertical-align:middle}
   .unter .punkt[hidden]{display:none}
   @media (min-width:760px){.unter{margin-left:0;margin-right:0;padding:0}}
   /* ---------- Fotos im Profil ---------- */
-  .fotoraster{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+  .fotoraster{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
   .fotoraster > *{
     position:relative;display:block;width:100%;aspect-ratio:1;padding:0;overflow:hidden;
     border:0;border-radius:var(--r);background:var(--sand);
@@ -1139,7 +874,7 @@
   }
   .fotoraster.eins .neu{aspect-ratio:auto;min-height:84px}
   .fotoraster .laedt{opacity:.6}
-  .suchzeile + #suchergebnis:not(:empty){margin-bottom:26px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+  .suchzeile + #suchergebnis:not(:empty){margin-bottom:24px}
   .profilseite .profilkopf{margin-top:4px}
   .einstellungen > .section-label:first-of-type{margin-top:4px}
   .einstellungen .danger-link{display:block;margin:16px auto 0}
@@ -1147,32 +882,86 @@
   /* ---------- Flaechen statt Linien ----------
      Eintraege liegen auf ruhigen Flaechen mit Abstand dazwischen. Keine Trennstriche. */
   .person,.game,.game:hover,.einstellzeile,.row,.feedcard.teamkarte,.feedcard.teamkarte:hover,.benachr{
-    background:var(--sand);border:0!important;border-radius:10px;margin:0 0 8px;
+    background:var(--sand);border:0!important;border-radius:var(--r);margin:0 0 8px;
   }
-  .person,.game,.game:hover,.row,.benachr{padding:13px 14px}
-  .feedcard.teamkarte{padding:14px!important}
-  .einstellzeile{padding:7px 8px 7px 14px}
+  .person,.game,.game:hover,.row,.benachr{padding:12px 16px}
+  .feedcard.teamkarte{padding:16px!important}
+  .einstellzeile{padding:8px 8px 8px 16px}
   button.einstellzeile:hover,button.game:hover,.row:hover,.feedcard.teamkarte:hover{background:var(--accent-soft)}
-  .einstellzeile .wert{text-decoration:none;background:var(--paper);border-radius:7px;padding:8px 12px}
-  .einstellzeile .groesse button{background:var(--paper);border:0;border-radius:7px}
-  .facts{border-collapse:separate;border-spacing:0;background:var(--sand);border-radius:10px;padding:7px 14px}
-  .facts th,.facts td{border:0;padding:6px 0}
-  .facts th{padding-right:14px}
-  .unter{gap:8px;border:0;padding-top:10px;padding-bottom:10px}
-  .unter button{min-height:46px;background:var(--sand);border-radius:10px}
+  .einstellzeile .wert{text-decoration:none;background:var(--paper);border-radius:var(--r-sm);padding:8px 12px}
+  .einstellzeile .groesse button{background:var(--paper);border:0;border-radius:var(--r-sm)}
+  .facts{border-collapse:separate;border-spacing:0;background:var(--sand);border-radius:var(--r);padding:8px 16px}
+  .facts th,.facts td{border:0;padding:8px 0}
+  .facts th{padding-right:16px}
+  .unter{gap:8px;border:0;padding-top:12px;padding-bottom:12px}
+  .unter button{min-height:46px;background:var(--sand);border-radius:var(--r)}
   .unter button[aria-current="true"],:root[data-theme="dark"] .unter button[aria-current="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
-  #tabbar{border:0;padding-top:10px;background:var(--sand)}
+  #tabbar{border:0;background:var(--sand)}
   .tab .punkt{box-shadow:0 0 0 2px var(--sand)}
-  #sheet{border:0;border-radius:16px 16px 0 0;box-shadow:0 -4px 20px rgba(11,29,51,.22)}
-  @media (min-width:760px){#sheet{border-radius:16px}}
+  #sheet{border:0;border-radius:var(--r) var(--r) 0 0;box-shadow:0 -4px 20px rgba(11,29,51,.22)}
+  @media (min-width:760px){#sheet{border-radius:var(--r)}}
   .spielfuss,.panelfuss{border:0;background:var(--sand)}
   .chatvoll .chatform{border:0}
   .fussaktionen{border:0}
-  .wahlzeile,.freitext,.aufklapp,.endstand{background:var(--sand);border:0;border-radius:10px}
+  /* ---------- Fokus, Laden, Meldungen ---------- */
+  header :focus-visible,.chatkopf :focus-visible{outline-color:#FFFFFF}
+  .statusline :focus-visible,#pinbanner :focus-visible{outline-color:var(--paper)}
+  #panel:focus,#sheetName:focus{outline:none}
+  .nurton{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  :root{--stern:#B07200;--stern-leer:#75838F}
+  :root[data-theme="dark"]{--stern:#DFA132;--stern-leer:#6F859C}
+  .sterne button,.sterne span{color:var(--stern-leer)}
+  .sterne button.an,.sterne span.an{color:var(--stern)}
+  /* Rueckfrage */
+  #frage{position:fixed;inset:0;z-index:55;background:rgba(11,29,51,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+  .fragebox{width:100%;max-width:360px;background:var(--surface);border-radius:var(--r);padding:24px 16px 16px}
+  .fragebox p{margin:0 0 24px;text-align:center;font-weight:700;font-size:var(--t4);line-height:1.35;overflow-wrap:anywhere}
+  .btn.gefahr,.btn.gefahr:hover,:root[data-theme="dark"] .btn.gefahr:not(.secondary):hover{background:var(--rot);color:#FFFFFF}
+  .btn.gefahr:not(.secondary){color:#FFFFFF}
+  .tinylink.gefahr,.minibtn.leise.gefahr{color:var(--clay)}
+  .minibtn.leise.gefahr{border-color:var(--clay)}
+  .skelett{border:0;border-radius:var(--r);opacity:1}
+  @media (prefers-reduced-motion:no-preference){
+    .skelett{animation:puls 1.4s ease-in-out infinite alternate}
+    @keyframes puls{from{opacity:1}to{opacity:.45}}
+  }
+  .ladefehler{margin:0 0 16px}
+  .ladefehler .btn{margin:0}
+  /* Geschlossen ist das Blatt wirklich weg, auch fuer Tastatur und Vorlesen. */
+  #sheet{visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+  #sheet.open{visibility:visible;transition:transform .22s ease,visibility 0s}
+  @media (prefers-reduced-motion:reduce){#sheet,#sheet.open{transition:none}}
+  #toast{bottom:calc(88px + env(safe-area-inset-bottom));cursor:pointer}
+  #fabNeu:not([hidden]) ~ #toast{bottom:calc(146px + env(safe-area-inset-bottom))}
+  #toast.fehler{background:var(--rot);color:#FFFFFF}
+  .wahlzeile,.freitext,.aufklapp,.endstand{background:var(--sand);border:0;border-radius:var(--r)}
   .wahlzeile .haken{background:var(--paper)}
   div.einstellzeile{flex-wrap:wrap}
   .einstellzeile .groesse{margin-left:auto}
   .suchzeile + #suchergebnis:not(:empty){border:0;padding-bottom:0}
+  .wahlzeile .haken,.zeichen,.zeichen.klein,.zeichen img,.wappenbild,.msg .meta .kappille{border-radius:var(--r-sm)}
+  .panel{border-radius:var(--r) var(--r) 0 0}
+  .panel:has(.chatvoll),.panel:has(.profilvoll){border-radius:0}
+  @media (min-width:760px){.panel,.panel:has(.chatvoll),.panel:has(.profilvoll){border-radius:var(--r)}}
+  .unter{top:-16px}
+  #sheet{bottom:calc(64px + env(safe-area-inset-bottom))}
+  #tabbar{padding:12px 8px calc(8px + env(safe-area-inset-bottom))}
+  .btn.secondary,.minibtn.leise,.chip,.field input,.field select,.field textarea{border-width:2px}
+  .btn,.minibtn,.chip{line-height:1.25}
+  .btn{min-height:48px}
+  #sheetBadges .badge:first-child{border-radius:0}
+  .panel .platzzeile{margin-top:12px}
+  .hint + .btn,.hint + .minibtn{margin-top:12px}
+  #suchergebnis + .feedkopf{margin-top:24px}
+  button.wer{min-height:44px}
+  .msg .meta .kappille{font-size:var(--t1)}
+  /* Zwei Felder nebeneinander; wird es zu schmal, untereinander. */
+  .two{flex-wrap:wrap;column-gap:12px;row-gap:0}
+  .two > *{flex:1 1 140px;min-width:0}
+  .field input,.field select{min-width:0;max-width:100%}
+  .teamkarte{column-gap:16px}
+  .profilaktionen{display:flex;flex-wrap:wrap}
+  .profilaktionen .btn{flex:1 1 140px;min-width:0}
 </style>
 </head>
 <body>
@@ -1243,9 +1032,9 @@
   </button>
 </nav>
 
-<aside id="sheet" aria-live="polite">
+<aside id="sheet" aria-labelledby="sheetName">
   <div class="sheet-head">
-    <h2 id="sheetName" class="schild"></h2>
+    <h2 id="sheetName" class="schild" tabindex="-1"></h2>
     <button class="closebtn" id="sheetClose" type="button" aria-label="Schliessen">&times;</button>
   </div>
   <div class="badges" id="sheetBadges"></div>
@@ -1272,10 +1061,20 @@
 </div>
 
 <div id="modal" hidden>
-  <div class="panel" id="panel" role="dialog" aria-modal="true"></div>
+  <div class="panel" id="panel" role="dialog" aria-modal="true" tabindex="-1"></div>
+</div>
+
+<div id="frage" hidden>
+  <div class="fragebox" role="alertdialog" aria-modal="true" aria-labelledby="frageText">
+    <p id="frageText"></p>
+    <button class="btn" id="frageJa" type="button"></button>
+    <button class="btn secondary" id="frageNein" type="button"></button>
+  </div>
 </div>
 
 <div id="toast" hidden></div>
+<div id="ansage" class="nurton" role="status"></div>
+<div id="ansageEilig" class="nurton" role="alert"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -1502,6 +1301,12 @@
       darstellungDunkel: "Dunkel",
       frNaechste: "N\u00e4chste Spiele", frLetzte: "Letzte Spiele", frNaechstes: "N\u00e4chstes Spiel", frLetztes: "Letztes Spiel",
       frKeineNaechsten: "Kein Spiel geplant.", frKeineLetzten: "Noch kein Spiel gespielt.",
+      spieleAnmelden: "Melde dich an, um die Spiele zu sehen.", keinNetz: "Keine Verbindung. Versuch es gleich nochmal.",
+      frageNein: "Nein, zur\u00fcck", jaBeenden: "Freundschaft beenden", jaVerwerfen: "Verwerfen",
+      wirdGeladen: "Wird geladen \u2026", ladeAlt: "Das Neueste konnte nicht geladen werden. Angezeigt wird der letzte Stand.",
+      ladeFehlerOrte: "Die Pl\u00e4tze konnten nicht geladen werden.", ladeFehlerFreunde: "Deine Freunde konnten nicht geladen werden.",
+      ladeFehlerKader: "Die Teilnehmer konnten nicht geladen werden.", ladeFehlerMeldungen: "Die Benachrichtigungen konnten nicht geladen werden.",
+      ladeFehlerSpiel: "Das Spiel konnte nicht geladen werden.", ladeFehlerProfil: "Das Profil konnte nicht geladen werden.", ladeFehlerSchalter: "Die Einstellung konnte nicht geladen werden.",
       frFehler: "Die Spiele konnten nicht geladen werden.",
       fsLabel: "Schriftgr\u00f6\u00dfe", fsKleiner: "Schrift kleiner", fsGroesser: "Schrift gr\u00f6\u00dfer",
       fsMini: "Winzig", fsSehrKlein: "Sehr klein", fsKlein: "Klein", fsStandard: "Standard", fsGross: "Gro\u00df", fsSehrGross: "Sehr gro\u00df",
@@ -1945,6 +1750,12 @@
       darstellungDunkel: "Dark",
       frNaechste: "Upcoming games", frLetzte: "Recent games", frNaechstes: "Next game", frLetztes: "Last game",
       frKeineNaechsten: "No games planned.", frKeineLetzten: "No games played yet.",
+      spieleAnmelden: "Sign in to see the games.", keinNetz: "No connection. Please try again in a moment.",
+      frageNein: "No, go back", jaBeenden: "End friendship", jaVerwerfen: "Discard",
+      wirdGeladen: "Loading \u2026", ladeAlt: "Could not load the latest. Showing the last known state.",
+      ladeFehlerOrte: "The pitches could not be loaded.", ladeFehlerFreunde: "Your friends could not be loaded.",
+      ladeFehlerKader: "The players could not be loaded.", ladeFehlerMeldungen: "The notifications could not be loaded.",
+      ladeFehlerSpiel: "The game could not be loaded.", ladeFehlerProfil: "The profile could not be loaded.", ladeFehlerSchalter: "This setting could not be loaded.",
       frFehler: "The games could not be loaded.",
       fsLabel: "Text size", fsKleiner: "Smaller text", fsGroesser: "Larger text",
       fsMini: "Tiny", fsSehrKlein: "Very small", fsKlein: "Small", fsStandard: "Standard", fsGross: "Large", fsSehrGross: "Very large",
@@ -2227,15 +2038,62 @@
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text !== undefined && text !== null) n.textContent = String(text);
+    // Fehlerkaesten werden vorgelesen, sobald sie erscheinen.
+    if (cls === "err") n.setAttribute("role", "alert");
     return n;
   }
+  // Fehler bleiben laenger stehen. Antippen schliesst die Meldung sofort.
+  // Vorgelesen wird ueber eigene Felder, die nie ausgeblendet sind.
   var toastTimer = null;
-  function toast(msg){
+  function toast(msg, fehler){
     var box = el("toast");
-    box.textContent = msg;
+    var text = String(msg || "");
+    // So melden Chrome, Firefox und Safari ein fehlendes Netz.
+    if (/Failed to fetch|NetworkError|Load failed/i.test(text)) text = t("keinNetz");
+    box.textContent = text;
+    box.className = fehler ? "fehler" : "";
     box.hidden = false;
+    box.onclick = function(){ box.hidden = true; };
+    var ton = el(fehler ? "ansageEilig" : "ansage");
+    ton.textContent = "";
+    setTimeout(function(){ ton.textContent = text; }, 60);
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ box.hidden = true; }, 2800);
+    toastTimer = setTimeout(function(){ box.hidden = true; },
+      Math.min(12000, Math.max(fehler ? 7000 : 3000, text.length * 70)));
+  }
+  // Graue Platzhalter, solange etwas laedt.
+  function skelette(anzahl){
+    var huelle = make("div");
+    huelle.setAttribute("aria-busy", "true");
+    huelle.appendChild(make("span","nurton", t("wirdGeladen")));
+    for (var i = 0; i < anzahl; i++) huelle.appendChild(make("div","skelett"));
+    return huelle;
+  }
+  // Ohne Konto gibt die Datenbank keine Spiele heraus (42501). Dann hilft
+  // kein "Nochmal versuchen", sondern nur Anmelden.
+  function spieleKasten(nochmal, etwasDa){
+    if (session || !stand.nurMitKonto) return ladeKasten(t(etwasDa ? "ladeAlt" : "frFehler"), nochmal);
+    var huelle = make("div","ladefehler");
+    huelle.appendChild(make("p","muted-line", t("spieleAnmelden")));
+    var k = make("button","btn", t("signIn"));
+    k.type = "button";
+    k.addEventListener("click", function(){ openModal(authPanel("login")); });
+    huelle.appendChild(k);
+    return huelle;
+  }
+  // Fehlertext mit "Nochmal versuchen".
+  function ladeKasten(text, nochmal){
+    var huelle = make("div","ladefehler");
+    huelle.appendChild(make("div","err", text));
+    var k = make("button","btn secondary", t("teamsNochmal"));
+    k.type = "button";
+    k.addEventListener("click", function(){
+      k.disabled = true;
+      k.textContent = t("wirdGeladen");
+      nochmal();
+    });
+    huelle.appendChild(k);
+    return huelle;
   }
   function initials(name){
     var parts = String(name || "?").trim().split(" ").filter(Boolean);
@@ -2268,6 +2126,10 @@
   var filtered = [];
   var games = [];
   var venuesWithGames = {};
+  // Je Datenart: "laedt", "fertig" oder "fehler". Ohne das sieht ein
+  // Ladefehler genauso aus wie "nichts da".
+  var stand = { orte:"laedt", spiele:"laedt", teil:"laedt", vergangene:"laedt", freunde:"laedt", einladungen:"laedt" };
+  var datenVon = null;
   var myPart = {};
   var filterArt = null;
   var filterLit = false;
@@ -2598,6 +2460,11 @@
   function renderList(){
     var box = el("list");
     clear(box);
+    if (!venues.length && stand.orte === "laedt"){ box.appendChild(skelette(4)); return; }
+    if (!venues.length && stand.orte === "fehler"){
+      box.appendChild(ladeKasten(t("ladeFehlerOrte"), function(){ loadVenues().then(loadGames); }));
+      return;
+    }
     if (!filtered.length){ box.appendChild(make("p","empty", t("countNone"))); return; }
     filtered.slice(0, 300).forEach(function(v){
       var row = make("button","row");
@@ -2750,11 +2617,16 @@
     });
 
     box.appendChild(make("h2","feedkopf", t("feedTitel")));
+    if (!games.length && stand.spiele === "laedt"){ box.appendChild(skelette(3)); return; }
+    if (stand.spiele === "fehler"){
+      box.appendChild(spieleKasten(spieleNeuLaden, games.length));
+      if (!games.length) return;
+    }
     box.appendChild(make("p","feedsub",
       liste.length === 0 ? t("keineSpiele") : (liste.length === 1 ? t("spielAnzahl") : t("spieleAnzahl", liste.length))));
 
     var chips = make("div","chips");
-    chips.style.marginBottom = "6px";
+    chips.style.marginBottom = "8px";
     var alle = make("button","chip", t("alleSpiele"));
     alle.type = "button";
     alle.setAttribute("aria-pressed", nurFreiePlaetze ? "false" : "true");
@@ -2785,7 +2657,7 @@
     liste.forEach(function(g){
       var kopf = tagKopf(g.beginn);
       if (kopf !== letzterTag){
-        box.appendChild(make("p","tagkopf", kopf));
+        box.appendChild(make("h3","tagkopf", kopf));
         letzterTag = kopf;
       }
       box.appendChild(feedKarte(g));
@@ -2809,7 +2681,7 @@
       // bekommt erst das Spiel gezeigt - der naechste Tipp sagt zu.
       if (absageHinweisNoetig()){ openModal(gamePanel(e.match_id)); return; }
       sb.rpc("spiel_beitreten", { p_match: e.match_id }).then(function(res){
-        if (res.error){ toast(res.error.message); return; }
+        if (res.error){ toast(res.error.message, true); return; }
         sb.from("einladungen").delete().eq("id", e.id).then(function(){
           loadMyPart().then(loadEinladungen).then(loadGames).then(function(){
             toast(res.data === "warteliste" ? t("youAreWaiting") : t("youAreIn"));
@@ -2845,9 +2717,20 @@
     });
 
     box.appendChild(make("h2","feedkopf", t("myGames")));
+    if (session){
+      var staende = [stand.spiele, stand.teil, stand.einladungen, stand.vergangene];
+      if (staende.indexOf("fehler") >= 0){
+        var etwasDa = liste.length || einladungen.length || vergangene.length;
+        box.appendChild(ladeKasten(t(etwasDa ? "ladeAlt" : "frFehler"), spieleNeuLaden));
+        if (!etwasDa) return;
+      } else if (staende.indexOf("laedt") >= 0){
+        box.appendChild(skelette(3));
+        return;
+      }
+    }
 
     if (einladungen.length){
-      box.appendChild(make("p","tagkopf", t("einladungen")));
+      box.appendChild(make("h3","tagkopf", t("einladungen")));
       einladungen.forEach(function(e){ box.appendChild(einladungsKarte(e)); });
     }
 
@@ -2870,8 +2753,8 @@
 
     if (!session) return;
 
-    box.appendChild(make("p","tagkopf", t("vergangene")));
-    if (!vergangene.length){
+    box.appendChild(make("h3","tagkopf", t("vergangene")));
+    if (!vergangene.length && stand.vergangene === "fertig"){
       box.appendChild(make("p","muted-line", t("vergangeneLeer")));
     }
     vergangene.forEach(function(v){
@@ -2937,7 +2820,7 @@
   }
 
   function gegnerBlock(box){
-    box.appendChild(make("p","tagkopf", t("tvtGegnerGesucht")));
+    box.appendChild(make("h3","tagkopf", t("tvtGegnerGesucht")));
     if (!gegnerListe.length){
       gegnerLeerZustand(box, true);
       return;
@@ -3046,7 +2929,7 @@
 
     var kap = kapitaenTeams();
 
-    box.appendChild(make("p","tagkopf", t("teams")));
+    box.appendChild(make("h3","tagkopf", t("teams")));
     meineTeams.forEach(function(tm){ box.appendChild(teamKarte(tm)); });
 
     // Beim Kapitaen steht "Spiel ausschreiben" direkt unter der Teamkarte.
@@ -3057,7 +2940,7 @@
       box.appendChild(ausschreiben);
     }
 
-    box.appendChild(make("p","tagkopf", t("tvtUnsereSpiele")));
+    box.appendChild(make("h3","tagkopf", t("tvtUnsereSpiele")));
     var unsere = teamSpiele.filter(function(x){
       return x.status === "geplant" &&
              new Date(x.beginn).getTime() > Date.now() - 2 * 3600 * 1000;
@@ -3173,9 +3056,10 @@
     box.appendChild(kopfzeile);
     var liste = make("div","bnliste");
     box.appendChild(liste);
-    liste.appendChild(make("p","muted-line", "…"));
+    liste.appendChild(skelette(3));
 
     sb.rpc("benachrichtigungen_liste", { p_limit: 40 }).then(function(res){
+      if (res && res.error) throw res.error;
       clear(liste);
       var rows = (res && res.data) || [];
       if (!rows.length){
@@ -3225,9 +3109,12 @@
         });
         liste.appendChild(zeile);
       });
-    }).catch(function(){
+    }).catch(function(e){
+      merkeFehler(e);
       clear(liste);
-      liste.appendChild(make("p","muted-line", t("bnKeine")));
+      liste.appendChild(ladeKasten(t("ladeFehlerMeldungen"), function(){
+        if (ansicht === "benachrichtigungen") renderBenachrichtigungen();
+      }));
     });
   }
 
@@ -3354,7 +3241,7 @@
 
   function anfrageSenden(zielId, danach){
     sb.from("friendships").insert({ von_id: session.user.id, an_id: zielId }).then(function(res){
-      if (res.error){ toast(res.error.message); return; }
+      if (res.error){ toast(res.error.message, true); return; }
       toast(t("anfrageGesendet"));
       loadFreunde().then(function(){
         renderFreunde();
@@ -3368,13 +3255,13 @@
       .update({ status: angenommen ? "bestaetigt" : "abgelehnt", beantwortet_am: new Date().toISOString() })
       .eq("id", id)
       .then(function(res){
-        if (res.error){ toast(res.error.message); return; }
+        if (res.error){ toast(res.error.message, true); return; }
         loadFreunde().then(function(){ renderFreunde(); if (danach) danach(); });
       });
   }
 
-  function freundEntfernen(id){
-    if (!window.confirm(t("freundEntfernenAsk"))) return;
+  async function freundEntfernen(id){
+    if (!(await fragen(t("freundEntfernenAsk"), t("jaBeenden"), true))) return;
     sb.from("friendships").delete().eq("id", id).then(function(){
       loadFreunde().then(renderFreunde);
     });
@@ -3545,10 +3432,10 @@
       }
       anker.appendChild(z);
     }
-    anker.appendChild(make("p","section-label", t("frNaechste")));
+    anker.appendChild(make("h3","section-label", t("frNaechste")));
     if (s.kommend.length) s.kommend.forEach(function(x){ zeile(x, true); });
     else anker.appendChild(make("p","muted-line", t(s.verborgen ? "frVerborgen" : "frKeineNaechsten")));
-    anker.appendChild(make("p","section-label", t("frLetzte")));
+    anker.appendChild(make("h3","section-label", t("frLetzte")));
     if (s.vorbei.length) s.vorbei.slice(0, 5).forEach(function(x){ zeile(x, false); });
     else anker.appendChild(make("p","muted-line", t(s.verborgen ? "frVerborgen" : "frKeineLetzten")));
   }
@@ -3579,9 +3466,17 @@
       return;
     }
 
+    if (!freunde.length && stand.freunde === "laedt"){ box.appendChild(skelette(3)); return; }
+    if (stand.freunde === "fehler"){
+      box.appendChild(ladeKasten(t(freunde.length ? "ladeAlt" : "ladeFehlerFreunde"), function(){
+        loadFreunde().then(renderFreunde);
+      }));
+      if (!freunde.length) return;
+    }
+
     var erhalten = freunde.filter(function(f){ return f.status === "angefragt" && f.richtung === "erhalten"; });
     if (erhalten.length){
-      box.appendChild(make("p","tagkopf", t("offeneAnfragen")));
+      box.appendChild(make("h3","tagkopf", t("offeneAnfragen")));
       erhalten.forEach(function(f){
         box.appendChild(personZeile(f, [
           { text: t("annehmen"), tun: function(){ anfrageAntwort(f.id, true); } },
@@ -3592,7 +3487,7 @@
 
     var gesendet = freunde.filter(function(f){ return f.status === "angefragt" && f.richtung === "gesendet"; });
     if (gesendet.length){
-      box.appendChild(make("p","tagkopf", t("gesendeteAnfragen")));
+      box.appendChild(make("h3","tagkopf", t("gesendeteAnfragen")));
       gesendet.forEach(function(f){
         box.appendChild(personZeile(f, [
           { text: t("wartet"), leise: true, tun: function(){ freundEntfernen(f.id); } }
@@ -3601,7 +3496,7 @@
     }
 
     var bestaetigt = freunde.filter(function(f){ return f.status === "bestaetigt"; });
-    box.appendChild(make("p","tagkopf", t("deineFreunde")));
+    box.appendChild(make("h3","tagkopf", t("deineFreunde")));
     if (!bestaetigt.length){
       box.appendChild(make("p","muted-line", t("nochKeineFreunde")));
       return;
@@ -3715,7 +3610,7 @@
         sb.from("direct_messages").insert({ von_id: session.user.id, an_id: freund.partner_id, text: text })
           .then(function(res){
             if (res.error){
-              toast(res.error.message);
+              toast(res.error.message, true);
               if (vorschau && vorschau.parentNode) vorschau.parentNode.removeChild(vorschau);
               wartend = wartend.filter(function(x){ return x.el !== vorschau; });
               feld.value = text;
@@ -3788,7 +3683,7 @@
           k.addEventListener("click", function(){
             sb.from("einladungen").insert({ match_id: g.id, von_id: session.user.id, an_id: freund.partner_id })
               .then(function(res){
-                if (res.error && res.error.code !== "23505"){ toast(res.error.message); return; }
+                if (res.error && res.error.code !== "23505"){ toast(res.error.message, true); return; }
                 sb.from("direct_messages").insert({
                   von_id: session.user.id, an_id: freund.partner_id,
                   text: t("einladungText") + g.platz + ", " + fmtWhen(g.beginn)
@@ -4071,8 +3966,13 @@
   function renderSheetGames(venueId){
     var box = el("sheetGames");
     clear(box);
-    box.appendChild(make("p","section-label", t("gamesAtVenue")));
+    box.appendChild(make("h3","section-label", t("gamesAtVenue")));
     var list = gamesAt(venueId);
+    if (!games.length && stand.spiele === "laedt"){ box.appendChild(skelette(1)); return; }
+    if (stand.spiele === "fehler"){
+      box.appendChild(spieleKasten(loadGames, list.length));
+      if (!list.length) return;
+    }
     if (!list.length){
       box.appendChild(make("p","muted-line", t("noGames")));
       return;
@@ -4340,8 +4240,8 @@
 
       var weg = make("button","danger-link", t("teamAufloesen"));
       weg.type = "button";
-      weg.addEventListener("click", function(){
-        if (!window.confirm(t("teamAufloesenAsk"))) return;
+      weg.addEventListener("click", async function(){
+        if (!(await fragen(t("teamAufloesenAsk"), t("teamAufloesen"), true))) return;
         sb.rpc("team_aufloesen", { p_team: team.id }).then(function(res){
           if (res.error){ msg.textContent = res.error.message; msg.hidden = false; return; }
           toast(t("teamAufgeloest"));
@@ -4362,7 +4262,7 @@
   // noch einmal selbst, hier geht es nur darum, niemandem einen Knopf
   // hinzustellen, der dann abgewiesen wird.
   function wappenBlock(panel, team){
-    panel.appendChild(make("p","section-label", t("wappenTitel")));
+    panel.appendChild(make("h3","section-label", t("wappenTitel")));
     var box = make("div","wappenbox");
     panel.appendChild(box);
 
@@ -4464,7 +4364,7 @@
         .filter(Boolean).join(", ")));
 
       if (team.bin_kapitaen && team.code){
-        panel.appendChild(make("p","section-label", t("teamEinladen")));
+        panel.appendChild(make("h3","section-label", t("teamEinladen")));
         panel.appendChild(make("p","koordzeile", t("teamCode") + ": " + team.code));
         panel.appendChild(make("p","hint", t("teamEinladenText")));
         var teilen = make("button","btn secondary", t("teamEinladen"));
@@ -4485,14 +4385,14 @@
 
       wappenBlock(panel, team);
 
-      panel.appendChild(make("p","section-label", t("squad")));
+      panel.appendChild(make("h3","section-label", t("squad")));
       var liste = make("div","squad");
       panel.appendChild(liste);
       liste.appendChild(make("p","muted-line", "…"));
 
       var teamExtra = make("div");
       panel.appendChild(teamExtra);
-      teamExtra.appendChild(make("p","section-label", t("tvtUnsereSpiele")));
+      teamExtra.appendChild(make("h3","section-label", t("tvtUnsereSpiele")));
       var unsereHier = teamSpiele.filter(function(x){
         return (x.heim_team_id === team.id || x.gast_team_id === team.id) &&
                x.status === "geplant" &&
@@ -4506,7 +4406,7 @@
       if (team.bin_kapitaen){
         var ausTeam = make("button","btn secondary", t("tvtSpielAusschreiben"));
         ausTeam.type = "button";
-        ausTeam.style.marginBottom = "14px";
+        ausTeam.style.marginBottom = "16px";
         ausTeam.addEventListener("click", function(){ ausschreibenStarten(team); });
         teamExtra.appendChild(ausTeam);
       }
@@ -4515,17 +4415,17 @@
       if (team.bin_kapitaen){
         var edit = make("button","btn secondary", t("teamBearbeiten"));
         edit.type = "button";
-        edit.style.marginTop = "9px";
+        edit.style.marginTop = "8px";
         edit.addEventListener("click", function(){ openModal(teamBearbeitenPanel(team)); });
         panel.appendChild(edit);
       } else {
         var raus = make("button","danger-link", t("teamVerlassen"));
         raus.type = "button";
-        raus.addEventListener("click", function(){
-          if (!window.confirm(t("teamVerlassenAsk"))) return;
+        raus.addEventListener("click", async function(){
+          if (!(await fragen(t("teamVerlassenAsk"), t("teamVerlassen"), true))) return;
           sb.rpc("team_mitglied_entfernen", { p_team: team.id, p_user: session.user.id })
             .then(function(res){
-              if (res.error){ toast(res.error.message); return; }
+              if (res.error){ toast(res.error.message, true); return; }
               ladeTeams().then(function(){ renderFeed(); closeModal(); });
             });
         });
@@ -4552,10 +4452,10 @@
           if (team.bin_kapitaen && session && r.user_id !== session.user.id){
             var kap = make("button","tinylink", t("teamUebergeben"));
             kap.type = "button";
-            kap.addEventListener("click", function(){
-              if (!window.confirm(t("teamUebergebenAsk", r.anzeigename || "—"))) return;
+            kap.addEventListener("click", async function(){
+              if (!(await fragen(t("teamUebergebenAsk", r.anzeigename || "—"), t("teamUebergeben")))) return;
               sb.rpc("team_uebergeben", { p_team: team.id, p_user: r.user_id }).then(function(res2){
-                if (res2.error){ toast(res2.error.message); return; }
+                if (res2.error){ toast(res2.error.message, true); return; }
                 ladeTeams().then(function(){
                   renderFeed();
                   var neu = meineTeams.filter(function(x){ return x.id === team.id; })[0];
@@ -4564,12 +4464,12 @@
               });
             });
             item.appendChild(kap);
-            var weg2 = make("button","tinylink", t("teamEntfernen"));
+            var weg2 = make("button","tinylink gefahr", t("teamEntfernen"));
             weg2.type = "button";
-            weg2.addEventListener("click", function(){
-              if (!window.confirm(t("teamEntfernenAsk", r.anzeigename || "—"))) return;
+            weg2.addEventListener("click", async function(){
+              if (!(await fragen(t("teamEntfernenAsk", r.anzeigename || "—"), t("teamEntfernen"), true))) return;
               sb.rpc("team_mitglied_entfernen", { p_team: team.id, p_user: r.user_id }).then(function(res2){
-                if (res2.error){ toast(res2.error.message); return; }
+                if (res2.error){ toast(res2.error.message, true); return; }
                 ladeTeams().then(function(){
                   renderFeed();
                   var neu = meineTeams.filter(function(x){ return x.id === team.id; })[0];
@@ -4652,8 +4552,8 @@
           if (session && f.user_id === session.user.id){
             var weg = make("button","danger-link", t("fotoLoeschen"));
             weg.type = "button";
-            weg.addEventListener("click", function(){
-              if (!window.confirm(t("fotoLoeschenAsk"))) return;
+            weg.addEventListener("click", async function(){
+              if (!(await fragen(t("fotoLoeschenAsk"), t("fotoLoeschen"), true))) return;
               sb.from("venue_fotos").delete().eq("id", f.id).then(function(){
                 sb.storage.from("venues").remove([f.pfad]);
                 closeModal();
@@ -4725,11 +4625,11 @@
     if (["jpg","jpeg","png","webp"].indexOf(ext) === -1) ext = "jpg";
     var pfad = session.user.id + "/" + v.id + "-" + Date.now() + "." + ext;
     sb.storage.from("venues").upload(pfad, datei).then(function(res){
-      if (res.error){ toast(res.error.message); return; }
+      if (res.error){ toast(res.error.message, true); return; }
       sb.from("venue_fotos").insert({ venue_id: v.id, user_id: session.user.id, pfad: pfad })
         .then(function(r2){
           if (r2.error){
-            toast(r2.error.code === "42501" ? t("fotoZuViele") : r2.error.message);
+            toast(r2.error.code === "42501" ? t("fotoZuViele") : r2.error.message, true);
             sb.storage.from("venues").remove([pfad]);
             return;
           }
@@ -4799,8 +4699,10 @@
     tsKnopf.textContent = t("tvtSpielAusschreiben");
     tsKnopf.hidden = !(session && kapitaenTeams().length);
     el("sheetHint").textContent = (v.zugang === "verein" ? t("accessHint") + " " : "") + t("unverifiedHint");
+    if (!el("sheet").classList.contains("open")) fokusVorBlatt = document.activeElement;
     el("sheet").classList.add("open");
     fabZeigen();
+    if (el("modal").hidden) el("sheetName").focus({ preventScroll: true });
 
     pushToMap();
     if (!listMode && mapReady){
@@ -4810,8 +4712,11 @@
 
   function closeSheet(){
     selectedId = null;
+    var aktiv = document.activeElement;
+    var fokusDrin = el("sheet").classList.contains("open") && (aktiv === document.body || el("sheet").contains(aktiv));
     el("sheet").classList.remove("open");
     fabZeigen();
+    if (fokusDrin && el("modal").hidden) fokusZurueck(fokusVorBlatt);
     pushToMap();
   }
 
@@ -4900,22 +4805,85 @@
   function stopCountdown(){
     if (ergTimer){ clearInterval(ergTimer); ergTimer = null; }
   }
+  // Alles hinter dem Fenster ist gesperrt: nicht antippbar, nicht mit Tab
+  // erreichbar, nicht vorgelesen. Meldungen bleiben ausgenommen.
+  function hintergrundSperren(an){
+    ["#controls","#tabbar","#sheet","#fabNeu","#pinbanner","header","main"].forEach(function(w){
+      var x = document.querySelector(w);
+      if (x) x.inert = an;
+    });
+  }
+  // Zurueck dorthin, wo man war. In Textfelder nicht: auf dem Handy ginge
+  // sonst ungefragt die Tastatur auf.
+  function fokusZurueck(ziel){
+    if (!ziel || !ziel.isConnected || !ziel.getClientRects().length || /^(INPUT|TEXTAREA|SELECT|BODY)$/.test(ziel.tagName)){
+      ziel = document.querySelector('#tabbar [aria-current="true"]') || el("tabKarte");
+    }
+    try { ziel.focus({ preventScroll: true }); } catch(e){}
+  }
+  // Rueckfrage im Stil der App. Antwort kommt als Versprechen: true oder false.
+  // "Nein" hat den Fokus, damit ein versehentliches Enter nichts loescht.
+  var frageAntwort = null;
+  function fragen(text, ja, gefahr){
+    if (frageAntwort) frageAntwort(false);
+    return new Promise(function(fertig){
+      var vorher = document.activeElement;
+      var fenster = !el("modal").hidden;
+      el("frageText").textContent = text;
+      el("frageJa").textContent = ja.charAt(0).toUpperCase() + ja.slice(1);
+      el("frageJa").className = "btn" + (gefahr ? " gefahr" : "");
+      el("frageNein").textContent = t("frageNein");
+      el("frage").hidden = false;
+      if (fenster) el("modal").inert = true; else hintergrundSperren(true);
+      frageAntwort = function(antwort){
+        frageAntwort = null;
+        el("frage").hidden = true;
+        if (fenster) el("modal").inert = false; else hintergrundSperren(false);
+        if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true });
+        fertig(antwort);
+      };
+      el("frageNein").focus({ preventScroll: true });
+    });
+  }
+  var fokusVorFenster = null;
+  var fokusVorBlatt = null;
   function openModal(render, locked){
     modalLocked = !!locked;
     stopCountdown();
+    if (el("modal").hidden) fokusVorFenster = document.activeElement;
     el("modal").hidden = false;
-    render(el("panel"));
-    el("panel").scrollTop = 0;
+    var panel = el("panel");
+    render(panel);
+    panel.scrollTop = 0;
     fabZeigen();
+    // render() darf das Fenster auch gleich wieder schliessen.
+    if (el("modal").hidden) return;
+    hintergrundSperren(true);
+    var titel = panel.querySelector("h2");
+    if (titel){
+      titel.id = "panelTitel";
+      panel.setAttribute("aria-labelledby", "panelTitel");
+      panel.removeAttribute("aria-label");
+    } else {
+      panel.removeAttribute("aria-labelledby");
+      panel.setAttribute("aria-label", "JogaVia");
+    }
+    panel.focus({ preventScroll: true });
   }
   function closeModal(){
     if (modalLocked) return;
     stopChat();
     stopDm();
     stopCountdown();
+    var warOffen = !el("modal").hidden;
     el("modal").hidden = true;
     clear(el("panel"));
     fabZeigen();
+    if (warOffen){
+      hintergrundSperren(false);
+      fokusZurueck(fokusVorFenster);
+      fokusVorFenster = null;
+    }
   }
   function stopChat(){
     if (chatChannel){
@@ -5114,7 +5082,7 @@
       function zeichne(){
         clear(inhalt);
 
-        inhalt.appendChild(make("p","section-label", t("modMeldungen")));
+        inhalt.appendChild(make("h3","section-label", t("modMeldungen")));
         if (!modListe.length) inhalt.appendChild(make("p","muted-line", t("modLeer")));
         modListe.forEach(function(m){
           var k = make("div","feedcard");
@@ -5134,7 +5102,7 @@
           var reihe = make("div","reihe");
           reihe.appendChild(modKnopf(t("modLoeschen"), false, function(){
             sb.rpc("mod_inhalt_loeschen", { p_id: m.id }).then(function(r){
-              if (r.error){ toast(r.error.message); return; }
+              if (r.error){ toast(r.error.message, true); return; }
               toast(r.data || t("modFertig"));
               ladeModeration().then(zeichne);
             });
@@ -5153,7 +5121,7 @@
               if (tage === null) return;
               sb.rpc("mod_sperren", { p_user: m.urheber_id, p_tage: parseInt(tage, 10) || 0 })
                 .then(function(r){
-                  if (r.error){ toast(r.error.message); return; }
+                  if (r.error){ toast(r.error.message, true); return; }
                   toast(r.data ? t("modGesperrtBis", fmtWhen(r.data)) : t("modEntsperrt"));
                 });
             }));
@@ -5162,7 +5130,7 @@
           inhalt.appendChild(k);
         });
 
-        inhalt.appendChild(make("p","section-label", t("modPlaetze")));
+        inhalt.appendChild(make("h3","section-label", t("modPlaetze")));
         if (!modPlaetze.length) inhalt.appendChild(make("p","muted-line", t("modLeer")));
         modPlaetze.forEach(function(p){
           var k = make("div","feedcard");
@@ -5178,7 +5146,7 @@
           var reihe = make("div","reihe");
           reihe.appendChild(modKnopf(t("modUebernehmen"), false, function(){
             sb.rpc("mod_platz_uebernehmen", { p_id: p.id }).then(function(r){
-              if (r.error){ toast(r.error.message); return; }
+              if (r.error){ toast(r.error.message, true); return; }
               toast(r.data || t("modFertig"));
               loadVenues().then(applyFilters);
               ladeModeration().then(zeichne);
@@ -5604,7 +5572,7 @@
   // Drei Schalter, die sofort speichern. Ein Datenschutzschalter, der still
   // verfaellt, weil man das Panel ohne "Speichern" verlaesst, ist eine Falle.
   function sichtBlock(panel, p, erwachsen){
-    panel.appendChild(make("p","section-label", t("setPrivat")));
+    panel.appendChild(make("h3","section-label", t("setPrivat")));
     if (!erwachsen) panel.appendChild(make("div","info", t("profilSichtJugend")));
 
     var felder = [
@@ -5645,7 +5613,7 @@
           satzObj["p_" + f.spalte] = neu;
           sb.rpc("mein_sichtbarkeit_setzen", satzObj).then(function(res){
             z.disabled = false;
-            if (res && res.error){ toast(res.error.message); return; }
+            if (res && res.error){ toast(res.error.message, true); return; }
             an = neu;
             if (profile) profile[f.spalte] = neu;
             p[f.spalte] = neu;
@@ -5683,7 +5651,7 @@
       satz.textContent = t(an ? "profilZeigeSpieleAn" : "profilZeigeSpieleAus");
     }
     if (!erwachsen){ z.classList.add("gesperrt"); male(); return; }
-    function ladefehler(){ satz.textContent = t("teamsNochmalText"); }
+    function ladefehler(){ satz.textContent = t("ladeFehlerSchalter"); }
     sb.rpc("meine_spiele_sicht").then(function(res){
       if (!res || res.error || typeof res.data !== "boolean"){ ladefehler(); return; }
       an = res.data;
@@ -5695,17 +5663,17 @@
       z.disabled = true;
       sb.rpc("meine_spiele_sicht_setzen", { p_zeige: neu }).then(function(res){
         z.disabled = false;
-        if (res && res.error){ toast(res.error.message); return; }
+        if (res && res.error){ toast(res.error.message, true); return; }
         an = neu;
         male();
         toast(t("saved"));
         if (ansicht === "profil") renderProfil();
-      }, function(e){ z.disabled = false; toast(String((e && e.message) || e)); });
+      }, function(e){ z.disabled = false; toast(String((e && e.message) || e), true); });
     });
   }
 
   function ueberMichBlock(panel, p){
-    panel.appendChild(make("p","section-label", t("profilUeberMich")));
+    panel.appendChild(make("h3","section-label", t("profilUeberMich")));
     panel.appendChild(make("div","info", t("profilUeberMichHinweis")));
 
     var feld = document.createElement("textarea");
@@ -5741,11 +5709,11 @@
     }).catch(function(){});
   }
 
-  function blockUser(userId, danach){
+  async function blockUser(userId, danach){
     if (!session || userId === session.user.id) return;
-    if (!window.confirm(t("blockAsk"))) return;
+    if (!(await fragen(t("blockAsk"), t("blockUser"), true))) return;
     sb.from("blocks").insert({ user_id: session.user.id, blockiert_id: userId }).then(function(res){
-      if (res.error){ toast(res.error.message); return; }
+      if (res.error){ toast(res.error.message, true); return; }
       loadBlocked().then(function(){
         toast(t("blockedOk"));
         if (danach) danach();
@@ -5839,7 +5807,7 @@
   function chatKnopf(panel, id, zurueck){
     var fenster = spielChat(id, zurueck);
     if (!fenster){
-      panel.appendChild(make("p","section-label", t("chat")));
+      panel.appendChild(make("h3","section-label", t("chat")));
       panel.appendChild(make("p","muted-line", t("chatOnlyForSquad")));
       return;
     }
@@ -5971,7 +5939,7 @@
       var vorschau = eigeneSofort(text);
       sb.from("messages").insert({ match_id: id, user_id: session.user.id, text: text }).then(function(res){
         if (res.error){
-          toast(res.error.message);
+          toast(res.error.message, true);
           if (vorschau && vorschau.parentNode) vorschau.parentNode.removeChild(vorschau);
           wartend = wartend.filter(function(x){ return x.el !== vorschau; });
           feld.value = text;
@@ -6021,6 +5989,7 @@
 
   function sterneAnzeige(wert){
     var box = make("span","sterne");
+    box.setAttribute("aria-hidden", "true");   // die Zahl steht daneben
     for (var i = 1; i <= 5; i++){
       var st = make("span", (wert && wert >= i - 0.25) ? "an" : null, "★");
       box.appendChild(st);
@@ -6041,7 +6010,7 @@
     var box = make("div","sterne");
     var knoepfe = [];
     function male(){
-      knoepfe.forEach(function(k, i){ k.className = (i < stand) ? "an" : ""; });
+      knoepfe.forEach(function(k, i){ k.className = (i < stand) ? "an" : ""; k.setAttribute("aria-pressed", i + 1 === stand ? "true" : "false"); });
     }
     for (var i = 1; i <= 5; i++){
       (function(n){
@@ -6065,7 +6034,7 @@
       return im;
     }
     var f = make("div","avatar-fallback", initials(name || "?"));
-    if (gross){ f.style.width = "58px"; f.style.height = "58px"; f.style.fontSize = "calc(19px * var(--fs))"; }
+    if (gross){ f.style.width = "58px"; f.style.height = "58px"; f.style.fontSize = "var(--t4)"; }
     return f;
   }
 
@@ -6113,7 +6082,7 @@
       clear(anker);
       var laedt = eigenes && profilFotoLaeuft;
       var plus = darfNeu && !laedt && fotos.length < 5;
-      anker.appendChild(make("p","section-label", t("profilFotosFremd")));
+      anker.appendChild(make("h3","section-label", t("profilFotosFremd")));
       if (!fotos.length && !laedt && !plus){
         anker.appendChild(make("p","muted-line", t("profilFotosLeer")));
         return;
@@ -6147,7 +6116,7 @@
   // wird an mehreren Stellen gerufen - die bleibt unberuehrt.
   function profilFotoLoeschen(foto, danach){
     sb.from("profil_fotos").delete().eq("id", foto.id).then(function(res){
-      if (res && res.error){ toast(res.error.message); return; }
+      if (res && res.error){ toast(res.error.message, true); return; }
       try { sb.storage.from("profil").remove([foto.pfad]); } catch(e){}
       if (ansicht === "profil") renderProfil();
       if (danach) danach();
@@ -6201,8 +6170,8 @@
         if (eigenes){
           var weg = make("button","danger-link", t("profilFotoWeg"));
           weg.type = "button";
-          weg.addEventListener("click", function(){
-            if (!window.confirm(t("profilFotoWegAsk"))) return;
+          weg.addEventListener("click", async function(){
+            if (!(await fragen(t("profilFotoWegAsk"), t("profilFotoWeg"), true))) return;
             profilFotoLoeschen(f, function(){ if (zurueck) openModal(zurueck); else closeModal(); });
           });
           fuss.appendChild(weg);
@@ -6372,7 +6341,7 @@
       sichtBlock(box, p, istErwachsenJahr(p.geburtsjahr));
       box.appendChild(make("p","hint", t("setSpieleHinweis")));
 
-      box.appendChild(make("p","section-label", t("setAnzeige")));
+      box.appendChild(make("h3","section-label", t("setAnzeige")));
       spracheZeile(box);
       // Die Sprache aendert auch dieses Fenster, deshalb neu zeichnen.
       box.lastChild.addEventListener("click", neuZeigen);
@@ -6381,7 +6350,7 @@
 
       var blockKeys = Object.keys(blockedSet);
       if (blockKeys.length){
-        box.appendChild(make("p","section-label", t("blockedList")));
+        box.appendChild(make("h3","section-label", t("blockedList")));
         var liste = make("div","squad");
         box.appendChild(liste);
         sb.from("profiles").select("id,anzeigename").in("id", blockKeys)
@@ -6400,7 +6369,7 @@
           });
       }
 
-      box.appendChild(make("p","section-label", t("setKonto")));
+      box.appendChild(make("h3","section-label", t("setKonto")));
       if (p.moderator){
         var mod = einstellZeile(t("modOeffnen"));
         mod.addEventListener("click", function(){
@@ -6415,8 +6384,8 @@
       box.appendChild(out);
       var del = make("button","danger-link", t("deleteAccount"));
       del.type = "button";
-      del.addEventListener("click", function(){
-        if (!window.confirm(t("deleteConfirm"))) return;
+      del.addEventListener("click", async function(){
+        if (!(await fragen(t("deleteConfirm"), t("deleteAccount"), true))) return;
         del.disabled = true;
         fetch(SUPABASE_URL + "/functions/v1/konto-loeschen", {
           method: "POST",
@@ -6450,7 +6419,7 @@
     }).catch(function(){ clear(inhalt); fehlerZeigen(); });
 
     function fehlerZeigen(){
-      inhalt.appendChild(make("div","info", t("teamsNochmalText")));
+      inhalt.appendChild(make("div","err", t("ladeFehlerProfil")));
       var wieder = make("button","btn secondary", t("teamsNochmal"));
       wieder.type = "button";
       wieder.addEventListener("click", function(){ openModal(spielerPanel(userId, zurueck)); });
@@ -6538,7 +6507,7 @@
         profilFotoRaster(fotoAnker, userId, p, spielerPanel(userId, zurueck));
       }
       if (!gesperrt){
-        inhalt.appendChild(make("p","section-label", t("profilUeberMich")));
+        inhalt.appendChild(make("h3","section-label", t("profilUeberMich")));
         if (p.ueber_mich && String(p.ueber_mich).trim()){
           var frei = make("div","freitext");
           frei.textContent = String(p.ueber_mich);   // niemals innerHTML
@@ -6580,7 +6549,7 @@
       inhalt.appendChild(gitter);
       if (!p.genug_spiele) inhalt.appendChild(make("p","hint", t("profilQuoteWenigeHint")));
 
-      inhalt.appendChild(make("p","section-label", t("bewTitel")));
+      inhalt.appendChild(make("h3","section-label", t("bewTitel")));
       var anzahl = p.anzahl_bewertungen || 0;
       if (!anzahl){
         inhalt.appendChild(make("p","muted-line", t("bewKeine")));
@@ -6670,11 +6639,8 @@
   }
 
   function ladeVergangene(){
-    vergangene = [];
-    if (!session) return Promise.resolve();
-    return sb.rpc("meine_vergangenen_spiele")
-      .then(function(res){ vergangene = res.data || []; })
-      .catch(function(){});
+    return ladeMeins("vergangene", function(){ return sb.rpc("meine_vergangenen_spiele"); },
+      function(zeilen){ vergangene = zeilen; });
   }
 
   function vergangenPanel(spiel){
@@ -6685,7 +6651,7 @@
       panel.appendChild(make("p","lead", fmtWhen(spiel.beginn) + ", " + spiel.format));
 
       if (spiel.modus === "team_vs_team" && spiel.gegner_team_id){
-        panel.appendChild(make("p","section-label", t("tvtGegnerBewerten")));
+        panel.appendChild(make("h3","section-label", t("tvtGegnerBewerten")));
         var gegnerZeile = make("div","player");
         gegnerZeile.appendChild(teamZeichen(spiel.gegner_team,
           spiel.mein_team_id !== spiel.gegner_team_id, true, null));
@@ -6702,7 +6668,7 @@
         }
         gegnerZeile.style.marginBottom = "16px";
         panel.appendChild(gegnerZeile);
-        panel.appendChild(make("p","section-label", t("tvtMitspielerBewerten")));
+        panel.appendChild(make("h3","section-label", t("tvtMitspielerBewerten")));
       }
 
       var liste = make("div","squad");
@@ -6856,7 +6822,7 @@
     var jetzt = Date.now();
     if (jetzt > ende) return;
 
-    panel.appendChild(make("p","section-label", t("ciTitel")));
+    panel.appendChild(make("h3","section-label", t("ciTitel")));
     var box = make("div","cibox");
     panel.appendChild(box);
 
@@ -6935,7 +6901,7 @@
   // Frist laeuft, gibt die Datenbank bewusst nur die eigene Angabe heraus -
   // wer den Zwischenstand sieht, schreibt ab.
   function ergebnisBlock(panel, spiel, namen, neuZeichnen, wappen){
-    panel.appendChild(make("p","section-label", t("ergTitel")));
+    panel.appendChild(make("h3","section-label", t("ergTitel")));
     var anker = make("div");
     panel.appendChild(anker);
     anker.appendChild(make("p","muted-line", "…"));
@@ -7086,6 +7052,18 @@
         return tvtPanel(id)(panel);
       }
       clear(panel);
+      if (!g && stand.spiele !== "fertig"){
+        // Nicht geladen heisst nicht abgesagt.
+        panel.appendChild(make("h2", null, t("tabSpiele")));
+        panel.appendChild(ladeKasten(t("ladeFehlerSpiel"), function(){
+          loadGames().then(function(){ if (!el("modal").hidden) openModal(gamePanel(id)); });
+        }));
+        var zuG = make("button","quiet-link", t("cancel"));
+        zuG.type = "button";
+        zuG.addEventListener("click", closeModal);
+        panel.appendChild(zuG);
+        return;
+      }
       if (!g){ panel.appendChild(make("p","lead", t("cancelled"))); return; }
 
       panel.appendChild(make("h2","schild", schildText(g.platz, g.bezirk)));
@@ -7114,12 +7092,16 @@
       if (g.notiz) fact(t("noteL"), g.notiz);
       panel.appendChild(facts);
 
-      panel.appendChild(make("p","section-label", t("squad")));
+      panel.appendChild(make("h3","section-label", t("squad")));
       var squad = make("div","squad");
       panel.appendChild(squad);
+      function kaderLaden(){
+      clear(squad);
+      squad.appendChild(skelette(1));
       sb.from("spieler_public").select("user_id,status,anzeigename,bild_url,zugesagt_am,angetreten,angetreten_am")
         .eq("match_id", id).order("zugesagt_am")
         .then(function(res){
+          if (res.error) throw res.error;
           clear(squad);
           var rows = (res.data || []).filter(function(r){ return r.status !== "abgesagt"; });
           if (!rows.length){ squad.appendChild(make("p","muted-line", "—")); return; }
@@ -7149,7 +7131,7 @@
                 dabei.addEventListener("click", function(){
                   sb.rpc("teilnahme_bestaetigen", { p_match: id, p_user: r.user_id })
                     .then(function(res){
-                      if (res && res.error){ toast(res.error.message); return; }
+                      if (res && res.error){ toast(res.error.message, true); return; }
                       stopChat(); openModal(gamePanel(id));
                     });
                 });
@@ -7172,7 +7154,7 @@
                 mehr.setAttribute("aria-expanded", menue.hidden ? "false" : "true");
               });
               item.appendChild(mehr);
-              var sperr = make("button","minibtn leise", t("blockUser"));
+              var sperr = make("button","minibtn leise gefahr", t("blockUser"));
               sperr.type = "button";
               sperr.addEventListener("click", function(){
                 blockUser(r.user_id, function(){ stopChat(); openModal(gamePanel(id)); });
@@ -7180,13 +7162,13 @@
               menue.appendChild(sperr);
 
               if (g.organisator_id === session.user.id){
-                var raus = make("button","minibtn leise", t("spielerEntfernen"));
+                var raus = make("button","minibtn leise gefahr", t("spielerEntfernen"));
                 raus.type = "button";
-                raus.addEventListener("click", function(){
-                  if (!window.confirm(t("spielerEntfernenAsk", r.anzeigename || "—"))) return;
+                raus.addEventListener("click", async function(){
+                  if (!(await fragen(t("spielerEntfernenAsk", r.anzeigename || "—"), t("spielerEntfernen"), true))) return;
                   sb.rpc("spiel_teilnehmer_entfernen", { p_match: id, p_user: r.user_id })
                     .then(function(res){
-                      if (res.error){ toast(res.error.message); return; }
+                      if (res.error){ toast(res.error.message, true); return; }
                       if (res.data > 0) toast(t("nachgerueckt", res.data));
                       loadMyPart().then(loadGames).then(function(){
                         stopChat(); openModal(gamePanel(id));
@@ -7198,11 +7180,11 @@
                 if (r.status === "zugesagt"){
                   var ueber = make("button","minibtn leise", t("uebergeben"));
                   ueber.type = "button";
-                  ueber.addEventListener("click", function(){
-                    if (!window.confirm(t("uebergebenAsk", r.anzeigename || "—"))) return;
+                  ueber.addEventListener("click", async function(){
+                    if (!(await fragen(t("uebergebenAsk", r.anzeigename || "—"), t("uebergeben")))) return;
                     sb.rpc("spiel_uebergeben", { p_match: id, p_user: r.user_id })
                       .then(function(res){
-                        if (res.error){ toast(res.error.message); return; }
+                        if (res.error){ toast(res.error.message, true); return; }
                         toast(t("uebergebenOk"));
                         loadMyPart().then(loadGames).then(function(){
                           stopChat(); openModal(gamePanel(id));
@@ -7216,7 +7198,13 @@
             if (menue) item.appendChild(menue);
             squad.appendChild(item);
           });
+        }).catch(function(e){
+          merkeFehler(e);
+          clear(squad);
+          squad.appendChild(ladeKasten(t("ladeFehlerKader"), kaderLaden));
         });
+      }
+      kaderLaden();
 
       var neuAuf = function(){ stopChat(); openModal(gamePanel(id)); };
       checkinBlock(panel, g, myPart[id] === "zugesagt", neuAuf);
@@ -7270,7 +7258,7 @@
       panel.appendChild(teilen);
 
       if (session && g.organisator_id === session.user.id){
-        panel.appendChild(make("p","section-label verwalten", t("spielVerwalten")));
+        panel.appendChild(make("h3","section-label verwalten", t("spielVerwalten")));
         var edit = make("button","btn secondary", t("spielBearbeiten"));
         edit.type = "button";
         edit.addEventListener("click", function(){ stopChat(); openModal(editPanel(id)); });
@@ -7278,8 +7266,8 @@
 
         var kill = make("button","danger-link", t("cancelGame"));
         kill.type = "button";
-        kill.addEventListener("click", function(){
-          if (!window.confirm(t("cancelGameAsk"))) return;
+        kill.addEventListener("click", async function(){
+          if (!(await fragen(t("cancelGameAsk"), t("cancelGame"), true))) return;
           kill.disabled = true;
           sb.from("matches").update({ status: "abgesagt" }).eq("id", id).then(function(res){
             kill.disabled = false;
@@ -7440,7 +7428,7 @@
       panel.appendChild(platzZeile);
       var standortHinweis = make("p","hint", t("platzOhneStandort"));
       standortHinweis.style.textAlign = "left";
-      standortHinweis.style.margin = "-8px 0 14px";
+      standortHinweis.style.margin = "-8px 0 16px";
       standortHinweis.hidden = true;
       panel.appendChild(standortHinweis);
 
@@ -7835,7 +7823,7 @@
 
   function noteBlock(box, teamId){
     var n = teamNoten[teamId];
-    box.appendChild(make("p","section-label", t("tvtBewertung")));
+    box.appendChild(make("h3","section-label", t("tvtBewertung")));
     if (!n || !n.genug || n.gesamt === null || n.gesamt === undefined){
       box.appendChild(make("p","muted-line", t("tvtNoteWenige")));
       box.appendChild(make("p","hint", t("tvtNoteWenigeHint")));
@@ -7988,7 +7976,7 @@
         rows.forEach(function(row){
           var kopf = tagKopf(row.beginn);
           if (kopf !== letzterTag){
-            liste.appendChild(make("p","tagkopf", kopf));
+            liste.appendChild(make("h3","tagkopf", kopf));
             letzterTag = kopf;
           }
           liste.appendChild(gegnerKarte(row));
@@ -8225,8 +8213,8 @@
       var ausgangs = "";
       var maxGroesse = 11;
 
-      function zurueckGehen(){
-        if (JSON.stringify(gewaehlteListe()) !== ausgangs && !window.confirm(t("tvtAufVerwerfen"))) return;
+      async function zurueckGehen(){
+        if (JSON.stringify(gewaehlteListe()) !== ausgangs && !(await fragen(t("tvtAufVerwerfen"), t("jaVerwerfen"), true))) return;
         if (zurueck) openModal(zurueck); else closeModal();
       }
       zu.addEventListener("click", zurueckGehen);
@@ -8565,10 +8553,10 @@
     }
     var go = make("button","btn", t("tvtZusagen"));
     go.type = "button";
-    go.addEventListener("click", function(){
+    go.addEventListener("click", async function(){
       var team = wahl ? kap.filter(function(x){ return String(x.id) === wahl.value; })[0] : kap[0];
       if (!team) return;
-      if (!window.confirm(t("tvtZusagenAsk", team.name))) return;
+      if (!(await fragen(t("tvtZusagenAsk", team.name), t("tvtZusagen")))) return;
       go.disabled = true;
       sb.rpc("team_spiel_annehmen", { p_match: r.id, p_team: team.id }).then(function(res){
         go.disabled = false;
@@ -8652,7 +8640,7 @@
 
         if (session && r.mein_team_id) chatKnopf(panel, id, selbst);
       } else {
-        panel.appendChild(make("p","section-label", t("chat")));
+        panel.appendChild(make("h3","section-label", t("chat")));
         panel.appendChild(make("p","muted-line", t("tvtChatStartet")));
       }
 
@@ -8676,7 +8664,7 @@
 
       var teilen = make("button","btn secondary", t("teilenBtn"));
       teilen.type = "button";
-      teilen.style.marginTop = "9px";
+      teilen.style.marginTop = "8px";
       teilen.addEventListener("click", function(){
         spielTeilen({ id: r.id, platz: r.platz, beginn: r.beginn, format: r.format });
       });
@@ -8685,7 +8673,7 @@
       if (session && !r.eigenes && !r.mein_team_id && r.heim_team_id){
         var ans = make("button","btn secondary", t("tvtTeamAnsehen"));
         ans.type = "button";
-        ans.style.marginTop = "9px";
+        ans.style.marginTop = "8px";
         ans.addEventListener("click", function(){
           stopChat();
           teamOeffnen(r.heim_team_id, r.heim_team, selbst);
@@ -8697,9 +8685,9 @@
           r.mein_status === "zugesagt"){
         var raus = make("button","btn secondary", t("tvtKannNicht"));
         raus.type = "button";
-        raus.style.marginTop = "9px";
-        raus.addEventListener("click", function(){
-          if (!window.confirm(t("tvtKannNichtAsk"))) return;
+        raus.style.marginTop = "8px";
+        raus.addEventListener("click", async function(){
+          if (!(await fragen(t("tvtKannNichtAsk"), t("tvtKannNicht"), true))) return;
           raus.disabled = true;
           sb.rpc("team_aufstellung_selbst_absagen", { p_match: id }).then(function(res){
             raus.disabled = false;
@@ -8728,8 +8716,8 @@
       if (r.status === "geplant" && r.offen && eigenerKapitaen){
         var zurueckZiehen = make("button","danger-link", t("tvtZuruecknehmen"));
         zurueckZiehen.type = "button";
-        zurueckZiehen.addEventListener("click", function(){
-          if (!window.confirm(t("tvtZuruecknehmenAsk"))) return;
+        zurueckZiehen.addEventListener("click", async function(){
+          if (!(await fragen(t("tvtZuruecknehmenAsk"), t("tvtZuruecknehmen"), true))) return;
           zurueckZiehen.disabled = true;
           sb.rpc("team_spiel_zuruecknehmen", { p_match: id }).then(function(res){
             zurueckZiehen.disabled = false;
@@ -8808,31 +8796,54 @@
       .catch(function(){ renderAccount(); });
   }
 
+  // Laedt etwas, das nur mir gehoert. Klappt es nicht, bleibt der letzte
+  // Stand stehen. Beim Kontowechsel wird vorher alles geleert.
+  function ladeMeins(name, frage, nimm){
+    var ich = session ? session.user.id : null;
+    if (ich !== datenVon){
+      datenVon = ich;
+      myPart = {}; freunde = []; einladungen = []; vergangene = [];
+      ["teil","vergangene","freunde","einladungen"].forEach(function(k){ stand[k] = "laedt"; });
+    }
+    if (!ich){ stand[name] = "fertig"; return Promise.resolve(); }
+    return frage().then(function(res){
+      if (datenVon !== ich) return;
+      if (res.error) throw res.error;
+      nimm(res.data || []);
+      stand[name] = "fertig";
+    }).catch(function(e){
+      if (datenVon !== ich) return;
+      merkeFehler(e);
+      stand[name] = "fehler";
+    });
+  }
+
   function loadMyPart(){
-    myPart = {};
-    if (!session) return Promise.resolve();
-    return sb.from("spieler_public").select("match_id,status").eq("user_id", session.user.id)
-      .then(function(res){
-        (res.data || []).forEach(function(r){
-          if (r.status !== "abgesagt") myPart[r.match_id] = r.status;
-        });
-      }).catch(function(){});
+    return ladeMeins("teil", function(){
+      return sb.from("spieler_public").select("match_id,status").eq("user_id", session.user.id);
+    }, function(zeilen){
+      myPart = {};
+      zeilen.forEach(function(r){
+        if (r.status !== "abgesagt") myPart[r.match_id] = r.status;
+      });
+    });
   }
 
   function loadFreunde(){
-    freunde = [];
-    if (!session) return Promise.resolve();
-    return sb.from("freunde_public").select("*").order("erstellt_am", { ascending: false })
-      .then(function(res){ freunde = res.data || []; })
-      .catch(function(){});
+    return ladeMeins("freunde", function(){
+      return sb.from("freunde_public").select("*").order("erstellt_am", { ascending: false });
+    }, function(zeilen){ freunde = zeilen; });
   }
 
   function loadEinladungen(){
-    einladungen = [];
-    if (!session) return Promise.resolve();
-    return sb.from("einladungen_public").select("*").eq("an_id", session.user.id).order("beginn")
-      .then(function(res){ einladungen = res.data || []; })
-      .catch(function(){});
+    return ladeMeins("einladungen", function(){
+      return sb.from("einladungen_public").select("*").eq("an_id", session.user.id).order("beginn");
+    }, function(zeilen){ einladungen = zeilen; });
+  }
+
+  // "Nochmal versuchen" auf den Spieleseiten. loadGames() zeichnet am Ende neu.
+  function spieleNeuLaden(){
+    return loadMyPart().then(loadEinladungen).then(ladeVergangene).then(loadGames).then(punkteSetzen);
   }
 
   function loadGames(){
@@ -8840,8 +8851,9 @@
     return sb.from("matches_public").select("*")
       .eq("status","geplant").gte("beginn", seit).order("beginn").limit(500)
       .then(function(res){
-        if (res.error) return;
+        if (res.error) throw res.error;
         games = res.data || [];
+        stand.spiele = "fertig";
         venuesWithGames = {};
         games.forEach(function(g){
           venuesWithGames[g.venue_id] = (venuesWithGames[g.venue_id] || 0) + 1;
@@ -8849,17 +8861,29 @@
         applyFilters();
         if (selectedId !== null) renderSheetGames(selectedId);
         if (ansicht !== "karte") renderFeed();
-      }).catch(function(){});
+      }).catch(function(e){
+        merkeFehler(e);
+        stand.spiele = "fehler";
+        stand.nurMitKonto = !!(e && e.code === "42501");
+        if (selectedId !== null) renderSheetGames(selectedId);
+        if (ansicht !== "karte") renderFeed();
+      });
   }
 
   function loadVenues(){
     return sb.from("venues_public").select("id,name,bezirk,art,belag,beleuchtung,zugang,geprueft,lat,lon")
       .order("name").limit(2000)
       .then(function(res){
-        if (res.error){ toast(t("loadError") + res.error.message); return; }
+        if (res.error) throw res.error;
         venues = res.data || [];
+        stand.orte = "fertig";
         applyFilters();
-      }).catch(function(e){ toast(t("loadError") + String(e)); });
+      }).catch(function(e){
+        stand.orte = "fehler";
+        merkeFehler(e);
+        toast(t("ladeFehlerOrte"), true);
+        if (listMode) renderList();
+      });
   }
 
   function buildArtSelect(){
@@ -8910,6 +8934,7 @@
     el("sheetFotoBtn").textContent = t("fotoHinzu");
     el("sheetBildQuelle").textContent = t("fotoQuelleKurz");
     el("sheetMelden").textContent = t("meldenSheet");
+    el("sheetClose").setAttribute("aria-label", t("cancel"));
     el("pinbannerText").textContent = pinBannerText();
     el("pinbannerAbbrechen").textContent = t("meldenPinAbbrechen");
     el("tabSpieleText").textContent = t("tabSpiele");
@@ -9049,11 +9074,19 @@
       if (!session) openModal(authPanel("login"));
       else zeigeAnsicht("benachrichtigungen");
     });
+    el("frageJa").addEventListener("click", function(){ if (frageAntwort) frageAntwort(true); });
+    el("frageNein").addEventListener("click", function(){ if (frageAntwort) frageAntwort(false); });
+    el("frage").addEventListener("click", function(e){
+      if (e.target === el("frage") && frageAntwort) frageAntwort(false);
+    });
     el("modal").addEventListener("click", function(e){
       if (e.target === el("modal")) closeModal();
     });
     document.addEventListener("keydown", function(e){
-      if (e.key === "Escape"){ closeModal(); closeSheet(); }
+      // Eins nach dem anderen: erst das Fenster, dann das Blatt darunter.
+      if (e.key !== "Escape") return;
+      if (frageAntwort){ frageAntwort(false); return; }
+      if (!el("modal").hidden) closeModal(); else closeSheet();
     });
   }
 
