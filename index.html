@@ -962,6 +962,42 @@
   .teamkarte{column-gap:16px}
   .profilaktionen{display:flex;flex-wrap:wrap}
   .profilaktionen .btn{flex:1 1 140px;min-width:0}
+  /* ---------- Profil einer Person als eigene Seite ---------- */
+  #feed .seitenkopf{position:sticky;top:-16px;z-index:5;display:flex;align-items:center;gap:4px;min-height:0;height:auto;margin:-16px 0 8px -12px;padding:8px 0;background:var(--paper);color:var(--ink);border:0;outline:0;box-shadow:none}
+  #feed .seitenkopf button{color:var(--ink)}
+  #feed .seitenkopf button:focus-visible{outline-color:var(--accent)}
+  #feed .seitenkopf h2{margin:0;font-size:var(--t4);font-weight:800;letter-spacing:-.01em}
+  /* ---------- Neues von Freunden ---------- */
+  .neuesband{scrollbar-width:thin;display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px;scroll-snap-type:x proximity;scroll-padding:0 16px}
+  .neuesband .game{flex:0 0 auto;width:min(260px,80%);margin:0;scroll-snap-align:start}
+  .neuesband .werda{color:var(--ink);font-weight:700;margin-top:4px;overflow-wrap:anywhere}
+  .neuesda{position:sticky;top:64px;z-index:4;margin:0 0 12px}
+  .post{margin:0 0 32px}
+  .postkopf{display:flex;align-items:flex-start;gap:12px}
+  .posttext{flex:1 1 auto;min-width:0}
+  .posttext p{margin:0;font-size:var(--t3);line-height:1.4;overflow-wrap:anywhere}
+  .postname{display:inline;background:none;border:0;padding:4px 0;margin:-4px 0;font:inherit;font-weight:800;color:inherit;text-align:left}
+  .postname:hover{text-decoration:underline}
+  .postzeit{display:block;font-size:var(--t1);color:var(--muted);margin-top:2px}
+  .postfoto{display:block;width:100%;aspect-ratio:1;margin:12px 0 0;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--sand)}
+  .postfoto img{display:block;width:100%;height:100%;object-fit:cover}
+  .post .minibtn{margin:12px 0 0}
+  .poststand{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:12px 0 0;padding:16px;background:var(--sand);border-radius:var(--r);font-size:var(--t3)}
+  .poststand span{min-width:0;overflow-wrap:anywhere}
+  .poststand span:first-child{text-align:right}
+  .poststand .vorn{font-weight:800}
+  .poststand b{font-size:var(--t6);font-weight:800;line-height:1;white-space:nowrap}
+  /* ---------- Suche auf "Jogador" und Profil in der Kopfzeile ---------- */
+  #feed .suchzeile{position:sticky;top:-16px;z-index:5;align-items:center;margin:-16px -16px 8px;padding:12px 16px;background:var(--paper)}
+  #feed .suchzeile .suchzu{min-height:44px;padding:0 4px;background:none;color:var(--ink)}
+  #feed.sucht > .neuesseite{display:none}
+  #suchergebnis > .tagkopf:first-child{margin-top:8px}
+  #suchergebnis .allefreunde{margin:4px 0 0}
+  .person .tuen:empty{display:none}
+  #profilBtn{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;background:none;border:0;color:#FFFFFF}
+  #profilBtn[hidden]{display:none}
+  #profilBtn svg{display:block;width:28px;height:28px}
+  #profilBtn[aria-current="true"] > *{outline:2px solid #FFFFFF;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -974,6 +1010,7 @@
   <button id="themeBtn" class="ghost" type="button" aria-pressed="false" hidden></button>
   <button id="langBtn" class="ghost" type="button" hidden>EN</button>
   <button id="accountBtn" type="button"><span class="ghost">Anmelden</span></button>
+  <button id="profilBtn" type="button" hidden></button>
 </header>
 
 <div id="controls">
@@ -1086,7 +1123,7 @@
   var SUPABASE_KEY = "sb_publishable_NnIdoQ9sTsMkbRbuu_mYHw_T2bQ-iSZ";
   var APP_URL = "https://esio1120.github.io/JogaVia/";
   var BESTAETIGT_URL = "https://esio1120.github.io/JogaVia/bestaetigt.html";
-  var APP_VERSION = "2026-12-26 a";
+  var APP_VERSION = "2026-12-26 f";
   var FEHLER = [];
   function merkeFehler(e){
     var s = "";
@@ -1195,8 +1232,8 @@
       einstellungen: "Einstellungen", setPrivat: "Privatsph\u00e4re", setAnzeige: "Anzeige", setKonto: "Konto",
       setSpieleHinweis: "In der Teilnehmerliste eines Spiels bleibst du f\u00fcr alle Angemeldeten sichtbar.",
       profilZeigeSpiele: "Meine Spiele",
-      profilZeigeSpieleAn: "Andere sehen in deinem Profil deine n\u00e4chsten und letzten Spiele.",
-      profilZeigeSpieleAus: "In deinem Profil sieht niemand au\u00dfer dir deine Spiele.",
+      profilZeigeSpieleAn: "Andere sehen deine Spiele in deinem Profil, Freunde auch unter \u201eJogador\u201c.",
+      profilZeigeSpieleAus: "Niemand au\u00dfer dir sieht deine Spiele im Profil oder unter \u201eJogador\u201c.",
       frVerborgen: "Diese Person zeigt ihre Spiele nicht.",
       frNurDu: "Deine Spiele siehst hier nur du.",
       profilFotosLeer: "Noch keine Fotos.", profilUeberLeer: "Noch nichts geschrieben.",
@@ -1208,11 +1245,14 @@
       meineLeer: "Du bist noch bei keinem Spiel dabei.",
       nurFrei: "Nur mit freien Plätzen", alleSpiele: "Alle",
       spieleAnzahl: "{n} Spiele", spielAnzahl: "1 Spiel", keineSpiele: "keine Spiele",
-      tabFreunde: "Freunde",
-      freundeTitel: "Freunde", freundeSuchen: "Spieler nach Namen suchen",
+      alleFreunde: "Alle Freunde und Anfragen", freundeFinden: "Freunde suchen",
+      sucheBeispiel: "Gib einen Namen ein, zum Beispiel \u201eAna\u201c.",
+      vorschlagTitel: "Kennst du vielleicht", vorschlagSpiel1: "1 gemeinsames Spiel", vorschlagSpiele: "{n} gemeinsame Spiele",
+      vorschlagTeam: "Auch bei {n}",
+      freundeTitel: "Freunde", freundeSuchen: "Freunde suchen",
       suchen: "Suchen", anfragen: "Anfragen", anfrageGesendet: "Anfrage gesendet",
       offeneAnfragen: "Offene Anfragen", gesendeteAnfragen: "Von dir gesendet",
-      deineFreunde: "Deine Freunde", nochKeineFreunde: "Noch keine Freunde. Such oben nach einem Namen.",
+      deineFreunde: "Deine Freunde", nochKeineFreunde: "Noch keine Freunde. Such unter \u201eJogador\u201c nach einem Namen.",
       annehmen: "Annehmen", ablehnen: "Ablehnen", wartet: "wartet",
       schreiben: "Schreiben", einladen: "Einladen", freundEntfernen: "Freund entfernen",
       freundEntfernenAsk: "Diese Freundschaft beenden?",
@@ -1307,6 +1347,17 @@
       ladeFehlerOrte: "Die Pl\u00e4tze konnten nicht geladen werden.", ladeFehlerFreunde: "Deine Freunde konnten nicht geladen werden.",
       ladeFehlerKader: "Die Teilnehmer konnten nicht geladen werden.", ladeFehlerMeldungen: "Die Benachrichtigungen konnten nicht geladen werden.",
       ladeFehlerSpiel: "Das Spiel konnte nicht geladen werden.", ladeFehlerProfil: "Das Profil konnte nicht geladen werden.", ladeFehlerSchalter: "Die Einstellung konnte nicht geladen werden.",
+      neuTitel: "Neues von Freunden", neuBeitraege: "Beitr\u00e4ge", neuUnd: "und",
+      neuAnmelden: "Melde dich an, um Fotos und Spiele deiner Freunde zu sehen.",
+      neuKeineFreunde: "Hier siehst du Fotos, Spiele und Ergebnisse deiner Freunde. Such oben nach einem Namen und schick eine Anfrage.",
+      neuKeineSpiele: "Gerade hat niemand ein Spiel vor.",
+      neuLeer: "Noch keine Beitr\u00e4ge. Hier erscheinen neue Fotos, Zusagen und Ergebnisse deiner Freunde.",
+      neuFehler: "Einiges konnte nicht geladen werden.", neuMehr: "Mehr anzeigen", neuFrisch: "Neue Beitr\u00e4ge anzeigen",
+      neuEben: "gerade eben", neuVorMin: "vor {n} Min.", neuVorStd: "vor {n} Std.",
+      postFoto: "hat ein neues Foto gepostet.",
+      postDabei: "nimmt am {tag} um {zeit} in \u201e{ort}\u201c an einem Spiel teil.",
+      postGespielt: "hat am {tag} in \u201e{ort}\u201c gespielt.", postGespieltViele: "haben am {tag} in \u201e{ort}\u201c gespielt.",
+      postSpielAuf: "Spiel ansehen",
       frFehler: "Die Spiele konnten nicht geladen werden.",
       fsLabel: "Schriftgr\u00f6\u00dfe", fsKleiner: "Schrift kleiner", fsGroesser: "Schrift gr\u00f6\u00dfer",
       fsMini: "Winzig", fsSehrKlein: "Sehr klein", fsKlein: "Klein", fsStandard: "Standard", fsGross: "Gro\u00df", fsSehrGross: "Sehr gro\u00df",
@@ -1644,8 +1695,8 @@
       einstellungen: "Settings", setPrivat: "Privacy", setAnzeige: "Display", setKonto: "Account",
       setSpieleHinweis: "Everyone who is signed in can still see you in the player list of a game.",
       profilZeigeSpiele: "My games",
-      profilZeigeSpieleAn: "Others see your next and last games in your profile.",
-      profilZeigeSpieleAus: "Nobody but you sees your games in your profile.",
+      profilZeigeSpieleAn: "Others see your games in your profile, friends also under \u201cJogador\u201d.",
+      profilZeigeSpieleAus: "Nobody but you sees your games in your profile or under \u201cJogador\u201d.",
       frVerborgen: "This player does not show their games.",
       frNurDu: "Only you can see your games here.",
       profilFotosLeer: "No photos yet.", profilUeberLeer: "Nothing written yet.",
@@ -1657,11 +1708,14 @@
       meineLeer: "You have not joined a game yet.",
       nurFrei: "Only with free spots", alleSpiele: "All",
       spieleAnzahl: "{n} games", spielAnzahl: "1 game", keineSpiele: "no games",
-      tabFreunde: "Friends",
-      freundeTitel: "Friends", freundeSuchen: "Search players by name",
+      alleFreunde: "All friends and requests", freundeFinden: "Find friends",
+      sucheBeispiel: "Type a name, for example \u201cAna\u201d.",
+      vorschlagTitel: "People you may know", vorschlagSpiel1: "1 game together", vorschlagSpiele: "{n} games together",
+      vorschlagTeam: "Also in {n}",
+      freundeTitel: "Friends", freundeSuchen: "Search friends",
       suchen: "Search", anfragen: "Add", anfrageGesendet: "Request sent",
       offeneAnfragen: "Open requests", gesendeteAnfragen: "Sent by you",
-      deineFreunde: "Your friends", nochKeineFreunde: "No friends yet. Search for a name above.",
+      deineFreunde: "Your friends", nochKeineFreunde: "No friends yet. Search for a name under \u201cJogador\u201d.",
       annehmen: "Accept", ablehnen: "Decline", wartet: "pending",
       schreiben: "Message", einladen: "Invite", freundEntfernen: "Remove friend",
       freundEntfernenAsk: "End this friendship?",
@@ -1756,6 +1810,17 @@
       ladeFehlerOrte: "The pitches could not be loaded.", ladeFehlerFreunde: "Your friends could not be loaded.",
       ladeFehlerKader: "The players could not be loaded.", ladeFehlerMeldungen: "The notifications could not be loaded.",
       ladeFehlerSpiel: "The game could not be loaded.", ladeFehlerProfil: "The profile could not be loaded.", ladeFehlerSchalter: "This setting could not be loaded.",
+      neuTitel: "News from friends", neuBeitraege: "Posts", neuUnd: "and",
+      neuAnmelden: "Sign in to see photos and games of your friends.",
+      neuKeineFreunde: "This is where you see photos, games and results of your friends. Search for a name above and send a request.",
+      neuKeineSpiele: "Nobody has a game coming up right now.",
+      neuLeer: "No posts yet. New photos, sign-ups and results of your friends appear here.",
+      neuFehler: "Some things could not be loaded.", neuMehr: "Show more", neuFrisch: "Show new posts",
+      neuEben: "just now", neuVorMin: "{n} min ago", neuVorStd: "{n} h ago",
+      postFoto: "posted a new photo.",
+      postDabei: "is playing on {tag} at {zeit} at \u201c{ort}\u201d.",
+      postGespielt: "played on {tag} at \u201c{ort}\u201d.", postGespieltViele: "played on {tag} at \u201c{ort}\u201d.",
+      postSpielAuf: "View game",
       frFehler: "The games could not be loaded.",
       fsLabel: "Text size", fsKleiner: "Smaller text", fsGroesser: "Larger text",
       fsMini: "Tiny", fsSehrKlein: "Very small", fsKlein: "Small", fsStandard: "Standard", fsGross: "Large", fsSehrGross: "Very large",
@@ -2232,14 +2297,15 @@
         cluster: true, clusterRadius: 46, clusterMaxZoom: 14,
         maxzoom: 20
       });
+      var vBild = logoVBild();
+      map.addImage("logo-v", vBild.bild, { pixelRatio: vBild.dichte });
       map.addLayer({
-        id: "clusters", type: "circle", source: "venues", filter: ["has","point_count"],
-        paint: {
-          "circle-color": "#0B4DA2",
-          "circle-opacity": 1,
-          "circle-radius": ["step", ["get","point_count"], 15, 5, 20, 20, 26, 60, 33],
-          "circle-stroke-width": 2.5,
-          "circle-stroke-color": "#FFFFFF"
+        id: "clusters", type: "symbol", source: "venues", filter: ["has","point_count"],
+        layout: {
+          "icon-image": "logo-v",
+          "icon-size": ["step", ["get","point_count"], 0.5, 5, 0.64, 20, 0.82, 60, 1],
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true
         }
       });
       map.addLayer({
@@ -2352,6 +2418,28 @@
       pushToMap();
       if (ansicht === "karte") standortAutomatisch();
     });
+  }
+
+  // Das V aus dem Logo, blau mit weissem Rand. Steht auf der Karte dort, wo
+  // mehrere Plaetze zusammenliegen.
+  function logoVBild(){
+    var kante = 76, dichte = 3;
+    var c = document.createElement("canvas");
+    c.width = c.height = kante * dichte;
+    var x = c.getContext("2d");
+    var mass = 64 / 9.87;                       // 64 px breit, Rest ist Rand
+    x.scale(dichte, dichte);
+    x.translate(kante / 2, kante / 2);
+    x.scale(mass, mass);
+    x.translate(-42.405, -32);                  // Mitte des V im Logo
+    var v = new Path2D("M37.47 27.21H39.84L42.41 34.15 44.96 27.21H47.34L43.6 36.79H41.22z");
+    x.lineJoin = "round";
+    x.lineWidth = 1.5;
+    x.strokeStyle = "#FFFFFF";
+    x.stroke(v);
+    x.fillStyle = "#0B4DA2";
+    x.fill(v);
+    return { bild: x.getImageData(0, 0, c.width, c.height), dichte: dichte };
   }
 
   function standortAutomatisch(){
@@ -2596,8 +2684,9 @@
   function renderFeed(){
     if (ansicht === "benachrichtigungen"){ renderBenachrichtigungen(); return; }
     if (ansicht === "teams"){ renderTeams(); return; }
-    if (ansicht === "freunde"){ renderFreundeSeite(); return; }
+    if (ansicht === "neues"){ renderNeues(); return; }
     if (ansicht === "profil"){ renderProfil(); return; }
+    if (ansicht === "spieler"){ renderSpielerSeite(false); return; }
     if (ansicht === "meine"){ renderMeine(); return; }
     renderSpiele();
   }
@@ -3118,13 +3207,12 @@
     });
   }
 
-  // ---------- Reiter "Profil" ----------
+  // ---------- Eigenes Profil, Knopf oben rechts ----------
 
   function renderProfil(){
     var box = el("feed");
     clear(box);
-    unterReiter(box, "profil");
-    if (session) sucheZeile(box);
+    box.appendChild(make("h2","nurton", t("profilMeins")));
 
     if (!session){
       box.appendChild(make("h2","feedkopf", t("tabProfil")));
@@ -3267,16 +3355,24 @@
     });
   }
 
-  // Die Suche steht oben auf beiden Seiten von "Jogador".
+  // ---------- Suche oben auf "Jogador" ----------
+  // Beim Antippen macht die Seite Platz fuer die Suche und zeigt gleich
+  // Beispiele: eigene Freunde und Leute aus gemeinsamen Spielen und Teams.
+  var suchOffen = false;
+
   function sucheZeile(box){
     var zeile = make("div","suchzeile");
     var feld = input("f-suche","search", t("freundeSuchen"));
     feld.setAttribute("aria-label", t("freundeSuchen"));
+    feld.autocomplete = "off";
     feld.value = suchText;
+    feld.addEventListener("focus", function(){ suchModus(true); });
+    feld.addEventListener("click", function(){ suchModus(true); });
     // Vorschlaege laufen live mit, nicht erst nach einem Knopfdruck - mit
     // kurzer Wartezeit, damit nicht bei jedem Tastenanschlag eine Anfrage lossaust.
     feld.addEventListener("input", function(e){
       suchText = e.target.value;
+      suchModus(true);
       if (suchTimer) clearTimeout(suchTimer);
       suchTimer = setTimeout(spielerSuchen, 300);
     });
@@ -3287,20 +3383,37 @@
       }
     });
     zeile.appendChild(feld);
+    var zu = make("button","suchzu", t("cancel"));
+    zu.type = "button";
+    zu.hidden = true;
+    zu.addEventListener("click", function(){ suchModus(false); fokusZurueck(null); });
+    zeile.appendChild(zu);
     box.appendChild(zeile);
     var ergebnis = make("div");
     ergebnis.id = "suchergebnis";
     box.appendChild(ergebnis);
-    if (suchText.trim().length >= 2) spielerSuchen();
+    if (suchOffen){ el("feed").classList.remove("sucht"); suchModus(true); }
+  }
+
+  function suchModus(an){
+    var feed = el("feed"), feld = el("f-suche"), box = el("suchergebnis");
+    var zu = feed.querySelector(".suchzu");
+    if (an && suchOffen && feed.classList.contains("sucht")) return;
+    suchOffen = an;
+    feed.classList.toggle("sucht", an);
+    if (zu) zu.hidden = !an;
+    if (an){ feed.scrollTop = 0; spielerSuchen(); return; }
+    if (suchTimer) clearTimeout(suchTimer);
+    suchText = "";
+    if (feld){ feld.value = ""; feld.blur(); }
+    if (box) clear(box);
   }
 
   function spielerSuchen(){
     var text = suchText.trim();
     var box = el("suchergebnis");
     if (!box) return;
-    clear(box);
-    if (!text) return;
-    if (text.length < 2){ box.appendChild(make("p","muted-line", t("mindestensZwei"))); return; }
+    if (!text){ clear(box); if (suchOffen) suchBeispiele(box); return; }
 
     function zumProfil(id){
       return { text: t("tabProfil"), leise: true, tun: function(){ openModal(spielerPanel(id, null)); } };
@@ -3312,7 +3425,8 @@
         String(f.anzeigename || "").toLowerCase().indexOf(text.toLowerCase()) >= 0;
     });
 
-    function zeichne(fremde, fehler){
+    // Freunde stehen sofort da, alle anderen kommen nach.
+    function zeichne(fremde, hinweis){
       clear(box);
       bekannte.forEach(function(f){
         var ok = f.status === "bestaetigt";
@@ -3327,9 +3441,11 @@
           zumProfil(p.id)
         ]));
       });
-      if (fehler) box.appendChild(make("p","muted-line", t("sucheFehler")));
-      else if (!bekannte.length && !fremde.length) box.appendChild(make("p","muted-line", t("keinTreffer")));
+      if (hinweis) box.appendChild(make("p","muted-line", t(hinweis)));
     }
+
+    if (text.length < 2){ zeichne([], "mindestensZwei"); return; }
+    zeichne([], "wirdGeladen");
 
     // Suche laeuft ueber spieler_suchen(): dort werden Blockierte, bestehende
     // Freundschaften und verborgene Bilder schon in der Datenbank beruecksichtigt.
@@ -3337,12 +3453,96 @@
       .then(function(res){
         // Inzwischen weitergetippt? Dann gilt diese Antwort nicht mehr.
         if (suchText.trim() !== text) return;
-        zeichne((res.data || []).filter(function(p){
+        var fremde = (res.data || []).filter(function(p){
           if (p.id === session.user.id || blockedSet[p.id]) return false;
           return !freunde.some(function(f){ return f.partner_id === p.id && f.status !== "abgelehnt"; });
-        }), !!res.error);
-      }).catch(function(){ if (suchText.trim() === text) zeichne([], true); });
+        });
+        zeichne(fremde, res.error ? "sucheFehler" : (bekannte.length || fremde.length ? null : "keinTreffer"));
+      }).catch(function(){ if (suchText.trim() === text) zeichne([], "sucheFehler"); });
   }
+
+  // Noch nichts eingetippt: Beispiele statt einer leeren Seite.
+  function suchBeispiele(box){
+    var leute = neuesFreunde();
+    if (leute.length){
+      box.appendChild(make("h3","tagkopf", t("deineFreunde")));
+      leute.slice(0, 5).forEach(function(f){ box.appendChild(personZeile(f, [])); });
+    } else {
+      box.appendChild(make("p","muted-line", t("sucheBeispiel")));
+    }
+    if (freunde.some(function(f){ return f.status !== "abgelehnt"; })){
+      var alle = make("button","btn secondary allefreunde", t("alleFreunde"));
+      alle.type = "button";
+      alle.addEventListener("click", freundeSeiteOeffnen);
+      box.appendChild(alle);
+    }
+    var anker = make("div");
+    box.appendChild(anker);
+    vorschlaegeLaden().then(function(liste){
+      if (!anker.isConnected) return;
+      liste = liste.filter(function(p){ return !kenneSchon(p.id); }).slice(0, 5);
+      if (!liste.length) return;
+      anker.appendChild(make("h3","tagkopf", t("vorschlagTitel")));
+      liste.forEach(function(p){
+        var z = personZeile(p, [{ text: t("anfragen"), tun: function(){ anfrageSenden(p.id); } }]);
+        z.querySelector(".wer span").textContent = p.spiele === 1 ? t("vorschlagSpiel1")
+          : (p.spiele ? t("vorschlagSpiele", p.spiele) : t("vorschlagTeam", p.team));
+        anker.appendChild(z);
+      });
+    });
+  }
+
+  function kenneSchon(id){
+    return !!blockedSet[id] || freunde.some(function(f){ return f.partner_id === id && f.status !== "abgelehnt"; });
+  }
+
+  // Leute aus gemeinsamen Spielen und Teams. spieler_spiele() entscheidet, wer
+  // ueberhaupt vorgeschlagen wird: Minderjaehrige, Blockierte und alle, die ihre
+  // Spiele verbergen, liefert es nicht. Minderjaehrige bekommen keine Vorschlaege.
+  var vorschlagStand = null;   // { ich, zeit, liste }
+  function vorschlaegeLaden(){
+    var ich = session.user.id;
+    if (!profile || !istErwachsenJahr(profile.geburtsjahr)) return Promise.resolve([]);
+    if (vorschlagStand && vorschlagStand.ich === ich && Date.now() - vorschlagStand.zeit < 300000){
+      return Promise.resolve(vorschlagStand.liste);
+    }
+    var meine = Object.keys(myPart).filter(function(id){ return myPart[id] === "zugesagt"; })
+      .map(Number).sort(function(a, b){ return b - a; }).slice(0, 60);
+    var leute = {};
+    function daten(res){ if (res && res.error) throw res.error; return (res && res.data) || []; }
+    function dazu(r, team){
+      if (!r.user_id || r.user_id === ich || !r.anzeigename || kenneSchon(r.user_id)) return;
+      var p = leute[r.user_id] = leute[r.user_id] || { id: r.user_id, anzeigename: r.anzeigename, bild_url: r.bild_url, spiele: 0, team: null };
+      if (team) p.team = team;
+    }
+    var quellen = meineTeams.slice(0, 5).map(function(tm){
+      return sb.rpc("team_mitglieder", { p_team: tm.id }).then(function(res){
+        daten(res).forEach(function(r){ dazu(r, tm.name); });
+      });
+    });
+    if (meine.length) quellen.push(sb.from("spieler_public")
+      .select("match_id,user_id,anzeigename,bild_url,status").in("match_id", meine).limit(600)
+      .then(function(res){
+        daten(res).forEach(function(r){ if (r.status === "zugesagt") dazu(r, null); });
+      }));
+    return Promise.all(quellen).then(function(){
+      var ids = Object.keys(leute).slice(0, 200);
+      return ids.length ? sb.rpc("spieler_spiele", { p_users: ids }) : null;
+    }).then(function(res){
+      var offen = {};
+      daten(res).forEach(function(r){
+        if (r.verborgen || !leute[r.user_id]) return;
+        offen[r.user_id] = leute[r.user_id];
+        if (r.status === "zugesagt" && meine.indexOf(Number(r.match_id)) >= 0) leute[r.user_id].spiele++;
+      });
+      var liste = Object.keys(offen).map(function(id){ return offen[id]; })
+        .filter(function(p){ return p.spiele || p.team; })
+        .sort(function(a, b){ return b.spiele - a.spiele || a.anzeigename.localeCompare(b.anzeigename); });
+      vorschlagStand = { ich: ich, zeit: Date.now(), liste: liste };
+      return liste;
+    }).catch(function(e){ merkeFehler(e); return []; });
+  }
+
   // Kommende und letzte Spiele bestaetigter Freunde. Liefert je Nutzer
   // { kommend: [...], vorbei: [...] }, kommende aufsteigend, vergangene
   // absteigend. Bei einem Ladefehler wird das Versprechen abgelehnt.
@@ -3440,12 +3640,351 @@
     else anker.appendChild(make("p","muted-line", t(s.verborgen ? "frVerborgen" : "frKeineLetzten")));
   }
 
-  // Eigener Reiter "Freunde". Wird nach jeder Aenderung an den Freunden
-  // gerufen und zeichnet nur neu, wenn der Reiter gerade offen ist.
+  // ---------- Reiter "Jogador": was Freunde machen ----------
+  // Fotos, Zusagen und gespielte Spiele bestaetigter Freunde, neueste zuerst.
+  // Wer seine Spiele verbirgt, fehlt schon in der Antwort von spieler_spiele().
+  var neues = null;            // { kennung, zeit, kommend, posts, fehler }
+  var neuesLaeuft = false;
+  var neuesZeigen = 15;
+  var neuesTakt = null;
+  var neuesStaende = {};       // feststehende Ergebnisse aendern sich nicht mehr
+  var neuesUrls = {};          // Pfad -> { url, bis }
+
+  function neuesFreunde(){
+    return freunde.filter(function(f){ return f.status === "bestaetigt" && !blockedSet[f.partner_id]; }).slice(0, 200);
+  }
+  function neuesKennung(){
+    return session.user.id + "|" + neuesFreunde().map(function(f){ return f.partner_id; }).sort().join(",");
+  }
+
+  function renderNeues(){
+    var box = el("feed");
+    var konto = (session ? session.user.id : "") + "|" + lang;
+    // Die Suchzeile bleibt stehen, wenn sich darunter etwas aendert. Sonst
+    // verloere man beim Tippen den Fokus.
+    var seite = box.querySelector(".neuesseite");
+    if (!seite || seite.getAttribute("data-konto") !== konto){
+      clear(box);
+      if (session) sucheZeile(box);
+      seite = make("div","neuesseite");
+      seite.setAttribute("data-konto", konto);
+      box.appendChild(seite);
+    }
+    var kennung = session ? neuesKennung() : "";
+    var da = seite.querySelector("[data-neues]");
+    // Kommen im Hintergrund Daten nach, bleibt die Seite stehen.
+    if (session && da && da.getAttribute("data-neues") === kennung){
+      anfragenZeigen(seite.querySelector(".neuesanfragen"));
+      neuesAuffrischen(false);
+      return;
+    }
+
+    clear(seite);
+    seite.appendChild(make("h2","feedkopf", t("neuTitel")));
+
+    if (!session){
+      seite.appendChild(make("p","muted-line", t("neuAnmelden")));
+      var anmelden = make("button","btn", t("signIn"));
+      anmelden.type = "button";
+      anmelden.addEventListener("click", function(){ openModal(authPanel("login")); });
+      seite.appendChild(anmelden);
+      // Ohne Konto gibt es oben kein Profil, die Anzeige soll man trotzdem einstellen koennen.
+      seite.appendChild(make("h3","tagkopf", t("setAnzeige")));
+      spracheZeile(seite);
+      darstellungZeile(seite);
+      schriftgroesseZeile(seite);
+      return;
+    }
+    if (!freunde.length && stand.freunde === "laedt"){ seite.appendChild(skelette(3)); return; }
+    if (!freunde.length && stand.freunde === "fehler"){
+      seite.appendChild(ladeKasten(t("ladeFehlerFreunde"), function(){ loadFreunde().then(renderFreunde); }));
+      return;
+    }
+    var anfragen = make("div","neuesanfragen");
+    seite.appendChild(anfragen);
+    anfragenZeigen(anfragen);
+
+    if (!neuesFreunde().length){
+      seite.appendChild(make("p","muted-line", t("neuKeineFreunde")));
+      var finden = make("button","btn", t("freundeFinden"));
+      finden.type = "button";
+      finden.addEventListener("click", function(){ suchModus(true); el("f-suche").focus(); });
+      seite.appendChild(finden);
+      return;
+    }
+
+    var anker = make("div","neues");
+    anker.setAttribute("data-neues", kennung);
+    seite.appendChild(anker);
+    if (neues && neues.kennung === kennung) neuesZeichnen();
+    else { neuesZeigen = 15; anker.appendChild(skelette(3)); }
+    neuesAuffrischen(false);
+
+    // Solange die Seite offen ist, einmal je Minute nachsehen.
+    if (!neuesTakt) neuesTakt = setInterval(function(){
+      if (ansicht === "neues" && session && !document.hidden && el("modal").hidden) neuesAuffrischen(true);
+    }, 60000);
+  }
+
+  // Erhaltene Freundschaftsanfragen, auf "Jogador" und auf der Freundesliste.
+  function anfragenZeigen(box){
+    clear(box);
+    var erhalten = freunde.filter(function(f){
+      return f.status === "angefragt" && f.richtung === "erhalten" && !blockedSet[f.partner_id];
+    });
+    if (!erhalten.length) return;
+    box.appendChild(make("h3","tagkopf", t("offeneAnfragen")));
+    erhalten.forEach(function(f){
+      box.appendChild(personZeile(f, [
+        { text: t("annehmen"), tun: function(){ anfrageAntwort(f.id, true); } },
+        { text: t("ablehnen"), leise: true, tun: function(){ anfrageAntwort(f.id, false); } }
+      ]));
+    });
+  }
+
+  function neuesAuffrischen(sofort){
+    var kennung = neuesKennung();
+    var alt = (neues && neues.kennung === kennung) ? neues : null;
+    if (neuesLaeuft === kennung) return;
+    if (alt && !sofort && Date.now() - alt.zeit < 30000) return;
+    neuesLaeuft = kennung;
+    neuesLaden().then(function(neu){
+      if (neuesLaeuft === kennung) neuesLaeuft = false;
+      if (!session || neuesKennung() !== kennung) return;
+      neu.kennung = kennung;
+      neu.zeit = Date.now();
+      // Ein Aussetzer beim Laden soll nichts Sichtbares wegnehmen.
+      if (alt && neu.fehler){
+        alt.zeit = neu.zeit;
+        alt.fehler = true;
+        if (ansicht === "neues" && el("feed").scrollTop < 200) neuesZeichnen();
+        return;
+      }
+      var gleich = alt && neuesAbdruck(alt) === neuesAbdruck(neu);
+      neues = neu;
+      if (gleich || ansicht !== "neues") return;
+      var feed = el("feed");
+      if (!alt || feed.scrollTop < 200){ neuesZeichnen(); return; }
+      // Mitten im Lesen nichts verschieben, nur Bescheid geben.
+      var anker = feed.querySelector("[data-neues]");
+      if (!anker || anker.querySelector(".neuesda")) return;
+      var k = make("button","btn neuesda", t("neuFrisch"));
+      k.type = "button";
+      k.addEventListener("click", function(){ neuesZeichnen(); feed.scrollTop = 0; });
+      anker.insertBefore(k, anker.firstChild);
+    });
+  }
+
+  function neuesAbdruck(n){
+    return [n.fehler ? 1 : 0].concat(
+      n.kommend.map(function(k){ return k.spiel.id + k.spiel.beginn + k.spiel.platz + k.wer.map(function(f){ return f.partner_id; }).join(); }),
+      n.posts.map(function(p){ return p.art + p.id + p.zeit + (p.stand ? p.stand.join(":") : ""); })
+    ).join("|");
+  }
+
+  // Lehnt nie ab: was nicht laedt, fehlt, und "fehler" ist gesetzt.
+  function neuesLaden(){
+    var leute = {}, ids = [];
+    neuesFreunde().forEach(function(f){ leute[f.partner_id] = f; ids.push(f.partner_id); });
+    var aus = { kommend: [], posts: [], fehler: false };
+    function schief(e){ aus.fehler = true; merkeFehler(e); }
+    function pruefe(res){ if (res && res.error) throw res.error; return (res && res.data) || []; }
+
+    var fotos = Promise.resolve(sb.from("profil_fotos").select("id,pfad,user_id,erstellt_am")
+      .in("user_id", ids).order("erstellt_am", { ascending: false }).limit(60))
+      .then(pruefe).then(function(reihen){
+        var fehlt = reihen.map(function(r){ return r.pfad; }).filter(function(p){
+          return !neuesUrls[p] || neuesUrls[p].bis < Date.now();
+        });
+        return (fehlt.length ? sb.storage.from("profil").createSignedUrls(fehlt, PROFIL_URL_DAUER) : Promise.resolve(null))
+          .then(function(sig){
+            pruefe(sig).forEach(function(e){
+              if (e && e.path && e.signedUrl) neuesUrls[e.path] = { url: e.signedUrl, bis: Date.now() + (PROFIL_URL_DAUER - 600) * 1000 };
+            });
+            reihen.forEach(function(r){
+              if (!neuesUrls[r.pfad] || !leute[r.user_id]) return;
+              r.url = neuesUrls[r.pfad].url;
+              aus.posts.push({ art: "foto", id: r.id, zeit: new Date(r.erstellt_am).getTime(), wer: [leute[r.user_id]], foto: r });
+            });
+          });
+      }).catch(schief);
+
+    var spiele = ladeFreundeSpiele(ids).then(function(je){
+      var kommend = {}, vorbei = {};
+      function dazu(ziel, x, id){
+        if (x.warteliste) return;
+        (ziel[x.spiel.id] = ziel[x.spiel.id] || { spiel: x.spiel, wer: [] }).wer.push(leute[id]);
+      }
+      ids.forEach(function(id){
+        je[id].kommend.forEach(function(x){ dazu(kommend, x, id); });
+        je[id].vorbei.slice(0, 10).forEach(function(x){ dazu(vorbei, x, id); });
+      });
+      function liste(o){ return Object.keys(o).map(function(k){ return o[k]; }); }
+      function beginn(x){ return new Date(x.spiel.beginn).getTime(); }
+      aus.kommend = liste(kommend).sort(function(a, b){ return beginn(a) - beginn(b); });
+      var gespielt = liste(vorbei).sort(function(a, b){ return beginn(b) - beginn(a); }).slice(0, 20);
+
+      // Wann jemand zugesagt hat. Nur fuer Spiele, die oben schon freigegeben sind.
+      var zusagen = !aus.kommend.length ? null :
+        Promise.resolve(sb.from("match_participants").select("match_id,user_id,zugesagt_am,status")
+          .in("match_id", aus.kommend.map(function(k){ return k.spiel.id; })).in("user_id", ids))
+          .then(pruefe).then(function(reihen){
+            reihen.forEach(function(r){
+              var k = kommend[r.match_id];
+              if (!k || r.status !== "zugesagt" || k.wer.indexOf(leute[r.user_id]) < 0) return;
+              aus.posts.push({ art: "dabei", id: r.match_id + "-" + r.user_id, zeit: new Date(r.zugesagt_am).getTime(),
+                wer: [leute[r.user_id]], spiel: k.spiel });
+            });
+          }).catch(schief);
+
+      // Ein Ergebnis steht erst 24 Stunden nach Spielende fest.
+      var staende = gespielt.map(function(v){
+        var id = v.spiel.id;
+        var ende = beginn(v) + (v.spiel.dauer_min || 90) * 60000;
+        var frist = ende + 24 * 3600000;
+        function dazuPost(){
+          var st = neuesStaende[id];
+          aus.posts.push({ art: "gespielt", id: id, zeit: st ? frist : ende, wer: v.wer, spiel: v.spiel, stand: st || null });
+        }
+        if (Date.now() < frist || neuesStaende[id] !== undefined){ dazuPost(); return null; }
+        return sb.rpc("spiel_ergebnis", { p_match: id }).then(pruefe).then(function(d){
+          d = d[0];
+          if (d && d.phase === "fertig") neuesStaende[id] = d.lage === "steht" ? [d.tore_heim, d.tore_gast] : null;
+          dazuPost();
+        }).catch(function(e){ schief(e); dazuPost(); });
+      });
+      return Promise.all(staende.concat([zusagen]));
+    }).catch(schief);
+
+    return Promise.all([fotos, spiele]).then(function(){
+      aus.posts.sort(function(a, b){ return b.zeit - a.zeit; });
+      return aus;
+    });
+  }
+
+  function neuesZeichnen(){
+    var anker = document.querySelector("#feed [data-neues]");
+    if (!anker || !neues) return;
+    clear(anker);
+    if (neues.fehler) anker.appendChild(ladeKasten(t("neuFehler"), function(){ neuesAuffrischen(true); }));
+
+    anker.appendChild(make("h3","tagkopf", t("frNaechste")));
+    if (!neues.kommend.length) anker.appendChild(make("p","muted-line", t("neuKeineSpiele")));
+    else {
+      var band = make("div","neuesband");
+      neues.kommend.slice(0, 20).forEach(function(k){
+        var karte = make("button","game");
+        karte.type = "button";
+        var links = make("span","when");
+        links.appendChild(make("strong", null, fmtWhen(k.spiel.beginn)));
+        links.appendChild(make("span", null, schildText(k.spiel.platz, k.spiel.bezirk) + ", " + k.spiel.format));
+        links.appendChild(make("span","werda", k.wer.map(function(f){ return f.anzeigename || "\u2014"; }).join(", ")));
+        karte.appendChild(links);
+        karte.addEventListener("click", function(){ neuesSpiel(k.spiel); });
+        band.appendChild(karte);
+      });
+      anker.appendChild(band);
+    }
+
+    anker.appendChild(make("h3","tagkopf", t("neuBeitraege")));
+    if (!neues.posts.length){ anker.appendChild(make("p","muted-line", t("neuLeer"))); return; }
+    neues.posts.slice(0, neuesZeigen).forEach(function(p){ anker.appendChild(neuesPost(p)); });
+    if (neues.posts.length > neuesZeigen){
+      var mehr = make("button","btn secondary", t("neuMehr"));
+      mehr.type = "button";
+      mehr.addEventListener("click", function(){
+        var erster = neuesZeigen;
+        neuesZeigen += 15;
+        mehr.remove();
+        neues.posts.slice(erster, neuesZeigen).forEach(function(p){ anker.appendChild(neuesPost(p)); });
+        if (neues.posts.length > neuesZeigen) anker.appendChild(mehr);
+      });
+      anker.appendChild(mehr);
+    }
+  }
+
+  function neuesSpiel(g){
+    var da = games.some(function(y){ return y.id === g.id; });
+    (da ? Promise.resolve() : loadGames()).then(function(){ openModal(gamePanel(g.id)); });
+  }
+
+  function neuesPost(p){
+    var post = make("article","post");
+    var kopf = make("div","postkopf");
+    kopf.appendChild(avatarVon(p.wer[0]));
+    var text = make("div","posttext");
+    var satz = make("p");
+    p.wer.forEach(function(f, i){
+      if (i) satz.appendChild(document.createTextNode(i === p.wer.length - 1 ? " " + t("neuUnd") + " " : ", "));
+      var n = make("button","postname", f.anzeigename || "\u2014");
+      n.type = "button";
+      n.addEventListener("click", function(){ openModal(spielerPanel(f.partner_id, null)); });
+      satz.appendChild(n);
+    });
+    var rest;
+    if (p.art === "foto") rest = t("postFoto");
+    else rest = t(p.art === "dabei" ? "postDabei" : (p.wer.length > 1 ? "postGespieltViele" : "postGespielt"),
+      { tag: neuesTag(p.spiel.beginn), zeit: neuesUhr(p.spiel.beginn), ort: p.spiel.platz });
+    satz.appendChild(document.createTextNode(" " + rest));
+    text.appendChild(satz);
+    text.appendChild(make("span","postzeit", neuesWann(p.zeit)));
+    kopf.appendChild(text);
+    post.appendChild(kopf);
+
+    if (p.art === "foto"){
+      var name = p.wer[0].anzeigename || "\u2014";
+      var b = make("button","postfoto");
+      b.type = "button";
+      b.setAttribute("aria-label", t("fotoVon", name));
+      var im = document.createElement("img");
+      im.alt = ""; im.loading = "lazy"; im.src = p.foto.url;
+      b.appendChild(im);
+      b.addEventListener("click", function(){ openModal(profilGaleriePanel({ anzeigename: name }, [p.foto], 0, null)); });
+      post.appendChild(b);
+    } else if (p.art === "dabei"){
+      var auf = make("button","minibtn leise", t("postSpielAuf"));
+      auf.type = "button";
+      auf.addEventListener("click", function(){ neuesSpiel(p.spiel); });
+      post.appendChild(auf);
+    } else if (p.stand){
+      var h = p.stand[0], g = p.stand[1];
+      var tafel = make("div","poststand");
+      tafel.appendChild(make("span", h > g ? "vorn" : null, p.spiel.heim_team || t("ergSeite1")));
+      tafel.appendChild(make("b", null, h + " : " + g));
+      tafel.appendChild(make("span", g > h ? "vorn" : null, p.spiel.gast_team || t("ergSeite2")));
+      post.appendChild(tafel);
+    }
+    return post;
+  }
+
+  function neuesForm(zeit, was){
+    was.timeZone = "Europe/Vienna";
+    return new Intl.DateTimeFormat(lang === "de" ? "de-AT" : "en-GB", was).format(new Date(zeit));
+  }
+  function neuesTag(zeit){ return neuesForm(zeit, { day: "2-digit", month: "2-digit", year: "2-digit" }); }
+  function neuesUhr(zeit){ return neuesForm(zeit, { hour: "2-digit", minute: "2-digit" }); }
+  function neuesWann(zeit){
+    var min = Math.floor((Date.now() - zeit) / 60000);
+    if (min < 1) return t("neuEben");
+    if (min < 60) return t("neuVorMin", min);
+    if (min < 1440) return t("neuVorStd", Math.floor(min / 60));
+    return neuesTag(zeit) + ", " + neuesUhr(zeit);
+  }
+
+  // Wird nach jeder Aenderung an den Freunden gerufen und zeichnet nur neu,
+  // was gerade offen ist.
   function renderFreunde(){
-    if (ansicht === "freunde") renderFreundeSeite();
-    else if (ansicht === "profil") spielerSuchen();
+    if (freundeOffen()) renderFreundeSeite();
+    else if (ansicht === "neues"){ renderNeues(); if (suchOffen) spielerSuchen(); }
     punkteSetzen();
+  }
+
+  // Die Freundesliste liegt wie ein Profil auf dem Stapel: Pfeil oben und
+  // Zurueck-Taste fuehren dorthin, wo man war.
+  function freundeSeiteOeffnen(){ seiteAufStapel("freunde", null); }
+  function freundeOffen(){
+    var oben = profilStapel[profilStapel.length - 1];
+    return ansicht === "spieler" && !!oben && oben.id === "freunde";
   }
 
   var suchTimer = null;
@@ -3453,9 +3992,10 @@
   function renderFreundeSeite(){
     var box = el("feed");
     clear(box);
-    unterReiter(box, "freunde");
-    if (session) sucheZeile(box);
-    box.appendChild(make("h2","feedkopf", t("freundeTitel")));
+    var kopf = fensterKopf(t("freundeTitel"), profilZurueck);
+    kopf.classList.add("seitenkopf");
+    kopf.setAttribute("data-freunde", lang);
+    box.appendChild(kopf);
 
     if (!session){
       box.appendChild(make("p","muted-line", t("anmeldenFuerFreunde")));
@@ -3474,16 +4014,9 @@
       if (!freunde.length) return;
     }
 
-    var erhalten = freunde.filter(function(f){ return f.status === "angefragt" && f.richtung === "erhalten"; });
-    if (erhalten.length){
-      box.appendChild(make("h3","tagkopf", t("offeneAnfragen")));
-      erhalten.forEach(function(f){
-        box.appendChild(personZeile(f, [
-          { text: t("annehmen"), tun: function(){ anfrageAntwort(f.id, true); } },
-          { text: t("ablehnen"), leise: true, tun: function(){ anfrageAntwort(f.id, false); } }
-        ]));
-      });
-    }
+    var anfragen = make("div");
+    box.appendChild(anfragen);
+    anfragenZeigen(anfragen);
 
     var gesendet = freunde.filter(function(f){ return f.status === "angefragt" && f.richtung === "gesendet"; });
     if (gesendet.length){
@@ -3835,10 +4368,10 @@
     };
   }
 
-  // Vier Reiter unten. "Spiele" und "Jogador" haben je zwei Seiten, zwischen
-  // denen oben umgeschaltet wird. Gemerkt wird die zuletzt offene Seite.
-  var GRUPPEN = { spiele: ["feed","meine"], jogador: ["profil","freunde"] };
-  var letzteSeite = { spiele: "feed", jogador: "profil" };
+  // Vier Reiter unten. "Spiele" hat zwei Seiten, zwischen denen oben
+  // umgeschaltet wird. Gemerkt wird die zuletzt offene Seite.
+  var GRUPPEN = { spiele: ["feed","meine"], jogador: ["neues"] };
+  var letzteSeite = { spiele: "feed", jogador: "neues" };
 
   function gruppeVon(name){
     if (GRUPPEN.spiele.indexOf(name) >= 0) return "spiele";
@@ -3847,8 +4380,8 @@
   }
 
   function unterReiter(box, seite){
-    var namen = { feed: "alleSpieleLang", meine: "myGames", profil: "tabProfil", freunde: "tabFreunde" };
-    var punkte = { meine: "punktMeine", freunde: "punktFreunde" };
+    var namen = { feed: "alleSpieleLang", meine: "myGames" };
+    var punkte = { meine: "punktMeine" };
     var leiste = make("div","unter");
     GRUPPEN[gruppeVon(seite)].forEach(function(s){
       var k = make("button", null, t(namen[s]));
@@ -3868,10 +4401,109 @@
     punkteSetzen();
   }
 
+  // ---------- Profil einer Person: eigene Seite, kein Fenster ----------
+  // Auch die Freundesliste liegt hier (id "freunde").
+  // Jeder Eintrag merkt sich, woher man kam: Ansicht, Scrollstand und, falls
+  // man aus einem Fenster kam (Spiel, Team), dieses Fenster.
+  var profilStapel = [];
+  var verlaufTiefe = 0;      // so viele Eintraege liegen von uns im Browser-Verlauf
+  var verlaufEgal = false;   // den naechsten Verlaufsschritt haben wir selbst ausgeloest
+
+  function verlaufDazu(){
+    try { history.pushState({ jvTiefe: verlaufTiefe + 1 }, ""); verlaufTiefe++; } catch(e){}
+  }
+
+  function spielerSeiteOeffnen(userId, zurueck){
+    if (!el("modal").hidden) forceCloseModal();
+    // Das eigene Profil steht schon da: nur auffrischen.
+    if (ansicht === "profil" && session && userId === session.user.id){ renderProfil(); return; }
+    var oben = profilStapel[profilStapel.length - 1];
+    if (ansicht === "spieler" && oben && oben.id === userId){ renderSpielerSeite(true); return; }
+    seiteAufStapel(userId, zurueck);
+  }
+  function seiteAufStapel(id, zurueck){
+    profilStapel.push({ id: id, zurueck: zurueck || null, von: ansicht,
+      feed: el("feed").scrollTop, list: el("list").scrollTop });
+    verlaufDazu();
+    zeigeAnsicht("spieler");
+    el("feed").scrollTop = 0;
+    var pfeil = document.querySelector("#feed .seitenkopf button");
+    if (pfeil) pfeil.focus({ preventScroll: true });
+  }
+
+  // Ohne "neu" bleibt die Seite stehen, wenn im Hintergrund Daten nachkommen.
+  function renderSpielerSeite(neu){
+    var box = el("feed");
+    var e = profilStapel[profilStapel.length - 1];
+    if (!e) return;
+    if (e.id === "freunde"){
+      if (neu || !box.querySelector("[data-freunde=\"" + lang + "\"]")) renderFreundeSeite();
+      return;
+    }
+    var kennung = [e.id, lang, session ? session.user.id : ""].join("|");
+    var da = box.querySelector(".profilseite[data-kennung]");
+    if (!neu && da && da.getAttribute("data-kennung") === kennung) return;
+    var stand = da ? box.scrollTop : 0;
+    clear(box);
+    var selbst = !!(session && e.id === session.user.id);
+    var kopf = fensterKopf(t(selbst ? "profilMeins" : "profilTitel"), profilZurueck);
+    kopf.classList.add("seitenkopf");
+    box.appendChild(kopf);
+    var inhalt = make("div","profilseite");
+    inhalt.setAttribute("data-kennung", kennung);
+    box.appendChild(inhalt);
+    profilInhalt(inhalt, e.id, e.zurueck, true);
+    if (neu) scrollWieder(box, stand);
+  }
+
+  // Der Inhalt laedt nach. Deshalb kurz warten, bis die Seite lang genug ist.
+  function scrollWieder(box, wert){
+    var versuche = 0, seite = ansicht;
+    (function los(){
+      if (ansicht !== seite) return;
+      box.scrollTop = wert;
+      if (box.scrollTop < wert - 2 && ++versuche < 15) setTimeout(los, 100);
+    })();
+  }
+
+  // Pfeil oben, Wisch nach rechts und Zurueck-Taste gehen denselben Weg.
+  function profilZurueck(){
+    if (verlaufTiefe > 0) history.back(); else profilSchliessen();
+  }
+  function profilSchliessen(){
+    var e = profilStapel.pop();
+    if (!e) return;
+    zeigeAnsicht(e.von);
+    scrollWieder(el("feed"), e.feed);
+    if (e.von === "karte") el("list").scrollTop = e.list;
+    if (e.zurueck) openModal(e.zurueck); else fokusZurueck(null);
+  }
+  window.addEventListener("popstate", function(ev){
+    if (verlaufEgal){ verlaufEgal = false; return; }
+    var tiefe = (ev.state && ev.state.jvTiefe) || 0;
+    // Vorwaerts zu einer Seite, die es nicht mehr gibt: wieder zurueck.
+    if (tiefe > verlaufTiefe){ verlaufEgal = true; history.go(verlaufTiefe - tiefe); return; }
+    if (!verlaufTiefe) return;
+    verlaufTiefe--;
+    // Liegt etwas ueber dem Profil, geht erst das zu.
+    if (frageAntwort){ frageAntwort(false); verlaufDazu(); return; }
+    if (!el("modal").hidden){ closeModal(); verlaufDazu(); return; }
+    profilSchliessen();
+  });
+
   function zeigeAnsicht(name){
+    if (name !== "spieler"){
+      profilStapel = [];
+      if (verlaufTiefe){ verlaufEgal = true; var schritte = verlaufTiefe; verlaufTiefe = 0; history.go(-schritte); }
+    }
     ansicht = name;
-    var gruppe = gruppeVon(name);
-    if (gruppe) letzteSeite[gruppe] = name;
+    // Zurueck aus einem Profil steht die Suche noch da, sonst ist sie zu.
+    if (name !== "neues" && name !== "spieler" && suchOffen) suchModus(false);
+    if (name !== "neues") el("feed").classList.remove("sucht");
+    // Ein Profil gehoert zu dem Reiter, von dem man kam.
+    var basis = (name === "spieler" && profilStapel[0]) ? profilStapel[0].von : name;
+    var gruppe = gruppeVon(basis);
+    if (gruppe) letzteSeite[gruppe] = basis;
     var istKarte = (name === "karte");
     stopDm();
     if (!istKarte) pinModusAus();
@@ -3884,8 +4516,10 @@
     [["tabSpiele","spiele"],["tabKarte","karte"],["tabTeams","teams"],
      ["tabJogador","jogador"]].forEach(function(paar){
       var knopf = el(paar[0]);
-      if (knopf) knopf.setAttribute("aria-current", paar[1] === (gruppe || name) ? "true" : "false");
+      if (knopf) knopf.setAttribute("aria-current", paar[1] === (gruppe || basis) ? "true" : "false");
     });
+
+    el("profilBtn").setAttribute("aria-current", basis === "profil" ? "true" : "false");
 
     positionMain();
     fabZeigen();
@@ -4774,12 +5408,14 @@
     return null;
   }
 
-  function wischZurueck(elem){
+  function wischZurueck(elem, tun){
     var startX = null, startY = null, inGalerie = false;
     elem.addEventListener("touchstart", function(ev){
       if (!ev.touches || ev.touches.length !== 1) return;
       inGalerie = !!(ev.target.closest && ev.target.closest(".grossbild"));
       startX = ev.touches[0].clientX;
+      // Ganz am Rand wischt das Handy selbst zurueck - nicht doppelt.
+      if (tun && startX < 32) startX = null;
       startY = ev.touches[0].clientY;
     }, { passive: true });
     elem.addEventListener("touchend", function(ev){
@@ -4791,6 +5427,7 @@
       } catch(e){}
       startX = null;
       if (dx > 80 && Math.abs(dx) > Math.abs(dy) * 1.5){
+        if (tun){ tun(); return; }
         var knopf = panelZurueckKnopf();
         if (knopf) knopf.click();
       }
@@ -4848,6 +5485,7 @@
   var fokusVorFenster = null;
   var fokusVorBlatt = null;
   function openModal(render, locked){
+    if (render.alsSeite){ render(); return; }
     modalLocked = !!locked;
     stopCountdown();
     if (el("modal").hidden) fokusVorFenster = document.activeElement;
@@ -6308,19 +6946,11 @@
     return leiste;
   }
 
+  // Wird wie ein Fenster an openModal uebergeben, oeffnet aber die Seite.
   function spielerPanel(userId, zurueck){
-    return function(panel){
-      var selbst = !!(session && userId === session.user.id);
-      clear(panel);
-      var voll = make("div","profilvoll");
-      voll.appendChild(fensterKopf(t(selbst ? "profilMeins" : "profilTitel"), function(){
-        if (zurueck) openModal(zurueck); else closeModal();
-      }));
-      var inhalt = make("div","profilinhalt");
-      voll.appendChild(inhalt);
-      panel.appendChild(voll);
-      profilInhalt(inhalt, userId, zurueck, true);
-    };
+    var oeffnen = function(){ spielerSeiteOeffnen(userId, zurueck); };
+    oeffnen.alsSeite = true;
+    return oeffnen;
   }
 
   // Alles, was nur einen selbst angeht: Privatsphaere, Anzeige, Konto.
@@ -6402,11 +7032,10 @@
       box.appendChild(del);
     };
   }
-  // Inhalt eines Profils. Fuer alle derselbe Aufbau: im Fenster (inPanel) und,
-  // beim eigenen Profil, direkt auf der Seite "Jogador".
-  function profilInhalt(inhalt, userId, zurueck, inPanel){
+  // Inhalt eines Profils. Fuer alle derselbe Aufbau: auf der
+  // eigenen Seite einer Person (einzeln) und im Reiter "Jogador".
+  function profilInhalt(inhalt, userId, zurueck, einzeln){
     var selbst = !!(session && userId === session.user.id);
-    function zurueckTun(){ if (zurueck) openModal(zurueck); else closeModal(); }
 
     inhalt.appendChild(make("div","skelett"));
     inhalt.appendChild(make("div","skelett"));
@@ -6475,7 +7104,7 @@
       // Der Aufbau ist fuer alle gleich, nur diese Knoepfe richten sich danach,
       // wie man zueinander steht.
       if (selbst){
-        var dahin = inPanel ? spielerPanel(userId, zurueck) : null;
+        var dahin = einzeln ? spielerPanel(userId, zurueck) : null;
         aktion(t("profilBearbeiten"), true, function(){ openModal(profilePanel(false)); });
         aktion(t("einstellungen"), true, function(){ openModal(einstellungenPanel(dahin)); });
       } else if (session && !gesperrt){
@@ -6497,7 +7126,7 @@
         inhalt.appendChild(make("p","hint", t("profilNurDu")));
       }
       // Ueber mich und Fotogalerie fehlen bei gesperrtem Konto vollstaendig.
-      if (selbst && inPanel && profilFotoFehler){
+      if (selbst && profilFotoFehler){
         inhalt.appendChild(make("div","err", profilFotoFehler));
         profilFotoFehler = null;
       }
@@ -6582,7 +7211,7 @@
           var sperr = make("button","btn secondary", t("profilBlockieren"));
           sperr.type = "button";
           sperr.addEventListener("click", function(){
-            blockUser(userId, zurueckTun);
+            blockUser(userId, profilZurueck);
           });
           reihe2.appendChild(sperr);
         }
@@ -7715,7 +8344,7 @@
   }
 
   // Hoechstens drei Punkte in der Reiterleiste, ohne Zahlen: Einladungen ->
-  // Spiele/Meine, an mein Team -> Teams, Freundschaftsanfragen -> Jogador/Freunde.
+  // Spiele/Meine, an mein Team -> Teams, Freundschaftsanfragen -> Jogador.
   function punkteSetzen(){
     var einladung = !!(session && einladungen.length);
     var anfrage = !!(session && freunde.some(function(f){
@@ -7724,7 +8353,7 @@
     var stand = {
       punktSpiele: einladung, punktMeine: einladung,
       punktTeams: !!(session && tvtNeueZusagen().length),
-      punktJogador: anfrage, punktFreunde: anfrage
+      punktJogador: anfrage
     };
     Object.keys(stand).forEach(function(id){ if (el(id)) el(id).hidden = !stand[id]; });
   }
@@ -8756,10 +9385,19 @@
     '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" ' +
     'd="M7.6 4.9V2.4M3.9 5.1L2.7 3M11.3 5.1L12.5 3"/></svg>';
 
-  // Oben rechts steht die Glocke, nicht mehr das Profil - das ist unten in
-  // der Reiterleiste ohnehin erreichbar. Wer abgemeldet ist, braucht dort
-  // aber weiter den Einstieg zum Anmelden, sonst kommt er nirgends hin.
+  // Solange der Name noch nicht geladen ist.
+  var PERSON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+    '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>';
+
+  // Oben rechts stehen die Pfeife und daneben das eigene Profil. Wer
+  // abgemeldet ist, bekommt dort den Einstieg zum Anmelden.
   function renderAccount(){
+    var ich = el("profilBtn");
+    clear(ich);
+    ich.hidden = !session;
+    ich.setAttribute("aria-label", t("profilMeins"));
+    if (session && profile) ich.appendChild(avatarVon(profile));
+    else if (session) ich.innerHTML = PERSON;
     var btn = el("accountBtn");
     clear(btn);
     if (session){
@@ -9018,6 +9656,7 @@
     wischZumSchliessen(el("sheet"), closeSheet);
     wischZumSchliessen(el("panel"), closeModal);
     wischZurueck(el("panel"));
+    wischZurueck(el("feed"), function(){ if (ansicht === "spieler") profilZurueck(); });
     el("meldenBtn").addEventListener("click", function(){ pinModusAn("melden"); });
     el("sheetFotoBtn").addEventListener("click", function(){
       if (!selectedVenue) return;
@@ -9056,7 +9695,11 @@
     el("tabSpiele").addEventListener("click", function(){ zeigeAnsicht(letzteSeite.spiele); });
     el("tabKarte").addEventListener("click", function(){ zeigeAnsicht("karte"); });
     el("tabTeams").addEventListener("click", function(){ zeigeAnsicht("teams"); });
-    el("tabJogador").addEventListener("click", function(){ zeigeAnsicht(letzteSeite.jogador); });
+    el("tabJogador").addEventListener("click", function(){
+      if (suchOffen) suchModus(false);
+      zeigeAnsicht("neues");
+      el("feed").scrollTop = 0;
+    });
     el("fabNeu").addEventListener("click", spielAnlegenStarten);
     el("themeBtn").addEventListener("click", function(){
       var dunkel = document.documentElement.getAttribute("data-theme") === "dark";
@@ -9074,6 +9717,7 @@
       if (!session) openModal(authPanel("login"));
       else zeigeAnsicht("benachrichtigungen");
     });
+    el("profilBtn").addEventListener("click", function(){ zeigeAnsicht("profil"); el("feed").scrollTop = 0; });
     el("frageJa").addEventListener("click", function(){ if (frageAntwort) frageAntwort(true); });
     el("frageNein").addEventListener("click", function(){ if (frageAntwort) frageAntwort(false); });
     el("frage").addEventListener("click", function(e){
@@ -9086,7 +9730,9 @@
       // Eins nach dem anderen: erst das Fenster, dann das Blatt darunter.
       if (e.key !== "Escape") return;
       if (frageAntwort){ frageAntwort(false); return; }
-      if (!el("modal").hidden) closeModal(); else closeSheet();
+      if (!el("modal").hidden) closeModal();
+      else if (suchOffen && ansicht === "neues"){ suchModus(false); fokusZurueck(null); }
+      else closeSheet();
     });
   }
 
