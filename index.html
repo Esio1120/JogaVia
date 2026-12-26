@@ -998,6 +998,21 @@
   #profilBtn[hidden]{display:none}
   #profilBtn svg{display:block;width:28px;height:28px}
   #profilBtn[aria-current="true"] > *{outline:2px solid #FFFFFF;outline-offset:2px}
+  /* ---------- Freunde einladen ---------- */
+  .einladeliste{margin:0 0 24px}
+  .einladeliste .btn{margin:0}
+  .einladeliste .person .wer{flex:1 1 110px}
+  .einladeliste .person .wer strong{white-space:normal;overflow-wrap:anywhere}
+  .einladeliste .person .tuen{flex:0 0 auto;margin-left:auto;padding-left:0}
+  .einladeliste .person .tuen .minibtn{flex:0 0 auto}
+  .einladeliste .suchzeile{margin:0 0 12px}
+  .einstand{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t2);font-weight:700;color:var(--muted)}
+  .einstand::before{content:"\2713";margin-right:4px}
+  .einstand:focus{outline:none}
+  .person[hidden]{display:none}
+  .einladereihe{margin:16px 0}
+  .btn + .muted-line{margin-top:12px}
+  .msg .bubble .minibtn{display:block;margin:8px 0 4px}
 </style>
 </head>
 <body>
@@ -1123,7 +1138,7 @@
   var SUPABASE_KEY = "sb_publishable_NnIdoQ9sTsMkbRbuu_mYHw_T2bQ-iSZ";
   var APP_URL = "https://esio1120.github.io/JogaVia/";
   var BESTAETIGT_URL = "https://esio1120.github.io/JogaVia/bestaetigt.html";
-  var APP_VERSION = "2026-12-26 f";
+  var APP_VERSION = "2026-12-26 g";
   var FEHLER = [];
   function merkeFehler(e){
     var s = "";
@@ -1258,9 +1273,15 @@
       freundEntfernenAsk: "Diese Freundschaft beenden?",
       keinTreffer: "Niemand gefunden.", mindestensZwei: "Bitte mindestens zwei Buchstaben eingeben.",
       dmPlatzhalter: "Nachricht schreiben …", dmLeer: "Noch keine Nachrichten.",
-      einladungTitel: "Zu welchem Spiel?", keineEigenenSpiele: "Du hast noch kein kommendes Spiel.",
+      einladungTitel: "Wohin einladen?", keineEigenenSpiele: "Du hast noch kein kommendes Spiel.",
       einladungGesendet: "Einladung verschickt",
       einladungText: "Ich habe dich zu einem Spiel eingeladen: ",
+      einladungTeamText: "Ich lade dich in mein Team ein: ", einladungGegnerText: "Wir suchen ein Gegner-Team: ",
+      einladungSpielAnsehen: "Spiel ansehen", einladungVorbei: "Dieses Spiel ist vorbei oder wurde abgesagt.",
+      leuteTitel: "Freunde einladen", eingeladen: "Eingeladen", leuteDabei: "Schon dabei", leuteImTeam: "Schon im Team",
+      leuteKeine: "Hier l\u00e4dst du deine Freunde direkt ein. Noch hast du keine. Such jemanden und schick eine Anfrage.",
+      leuteFilter: "Nach Namen filtern", linkTeilen: "Link teilen", leuteLinkTitel: "Nicht in der Liste?",
+      leuteLinkText: "Schick den Link an alle, mit denen du hier noch nicht befreundet bist.",
       einladungen: "Einladungen", einladungVon: "von {n}",
       zusagen: "Zusagen", einladungWeg: "Ausblenden",
       anmeldenFuerFreunde: "Melde dich an, um Freunde hinzuzufügen.",
@@ -1414,7 +1435,7 @@
       teamMitglieder: "{n} Mitglieder", teamEinMitglied: "1 Mitglied",
       teamKapitaen: "Kapitän", teamSpieler: "Spieler",
       teamEinladen: "Mitglieder einladen",
-      teamEinladenText: "Schick diesen Link an deine Leute. Wer ihn öffnet, landet direkt beim Beitritt.",
+      teamEinladenText: "Oder schick den Link an Leute, mit denen du hier nicht befreundet bist. Wer ihn öffnet, landet direkt beim Beitritt.",
       wappenTitel: "Wappen",
       wappenKeins: "Noch kein Wappen.",
       wappenSetzen: "Wappen hochladen",
@@ -1721,9 +1742,15 @@
       freundEntfernenAsk: "End this friendship?",
       keinTreffer: "Nobody found.", mindestensZwei: "Please enter at least two letters.",
       dmPlatzhalter: "Write a message …", dmLeer: "No messages yet.",
-      einladungTitel: "Which game?", keineEigenenSpiele: "You have no upcoming game yet.",
+      einladungTitel: "Invite to what?", keineEigenenSpiele: "You have no upcoming game yet.",
       einladungGesendet: "Invitation sent",
       einladungText: "I invited you to a game: ",
+      einladungTeamText: "Come and join my team: ", einladungGegnerText: "We are looking for an opponent: ",
+      einladungSpielAnsehen: "View game", einladungVorbei: "This game is over or was cancelled.",
+      leuteTitel: "Invite friends", eingeladen: "Invited", leuteDabei: "Already in", leuteImTeam: "Already on the team",
+      leuteKeine: "This is where you invite your friends directly. You have none yet. Find someone and send a request.",
+      leuteFilter: "Filter by name", linkTeilen: "Share link", leuteLinkTitel: "Not on the list?",
+      leuteLinkText: "Send the link to anyone you are not friends with here yet.",
       einladungen: "Invitations", einladungVon: "from {n}",
       zusagen: "Join", einladungWeg: "Hide",
       anmeldenFuerFreunde: "Sign in to add friends.",
@@ -1877,7 +1904,7 @@
       teamMitglieder: "{n} members", teamEinMitglied: "1 member",
       teamKapitaen: "Captain", teamSpieler: "Player",
       teamEinladen: "Invite members",
-      teamEinladenText: "Send this link to your people. Opening it takes them straight to joining.",
+      teamEinladenText: "Or send the link to people you are not friends with here. Opening it takes them straight to joining.",
       wappenTitel: "Crest",
       wappenKeins: "No crest yet.",
       wappenSetzen: "Upload crest",
@@ -2755,7 +2782,13 @@
 
   // ---------- Reiter "Meine": Einladungen, meine Spiele, Vergangene ----------
 
-  function offeneEinladungen(){ return einladungen.length; }
+  // Zusagen geht auch direkt im Spiel, etwa ueber den Knopf in der Nachricht.
+  function offeneEinladungen(){
+    return einladungen.filter(function(e){
+      if (myPart[e.match_id] || new Date(e.beginn).getTime() < Date.now()) return false;
+      return stand.spiele !== "fertig" || games.length >= 500 || games.some(function(g){ return g.id === e.match_id; });
+    });
+  }
 
   function einladungsKarte(e){
     var karte = make("div","feedcard");
@@ -2818,9 +2851,10 @@
       }
     }
 
-    if (einladungen.length){
+    var offene = offeneEinladungen();
+    if (offene.length){
       box.appendChild(make("h3","tagkopf", t("einladungen")));
-      einladungen.forEach(function(e){ box.appendChild(einladungsKarte(e)); });
+      offene.forEach(function(e){ box.appendChild(einladungsKarte(e)); });
     }
 
     box.appendChild(make("p","feedsub",
@@ -3049,7 +3083,7 @@
     if (kap.length){
       var ein = make("button","minibtn leise", t("tvtMitgliederEinladen"));
       ein.type = "button";
-      ein.addEventListener("click", function(){ openModal(teamPanel(kap[0])); });
+      ein.addEventListener("click", insTeamEinladen);
       reihe.appendChild(ein);
     }
     reihe.appendChild(teamCodeKnopf(t("teamWeiteresBeitreten")));
@@ -4082,7 +4116,7 @@
             { hour:"2-digit", minute:"2-digit", timeZone:"Europe/Vienna" }).format(new Date());
         } catch(e){}
         wrap.appendChild(make("div","meta", t("profile") + ", " + wann));
-        wrap.appendChild(make("div","bubble", text));
+        wrap.appendChild(dmBlase(text));
         box.appendChild(wrap);
         box.scrollTop = box.scrollHeight;
         wartend.push({ text: text, el: wrap });
@@ -4111,7 +4145,7 @@
             { hour:"2-digit", minute:"2-digit", timeZone:"Europe/Vienna" }).format(new Date(m.gesendet_am));
         } catch(e){}
         wrap.appendChild(make("div","meta", (eigen ? t("profile") : (freund.anzeigename || "")) + ", " + wann));
-        wrap.appendChild(make("div","bubble", m.text));
+        wrap.appendChild(dmBlase(m.text));
         box.appendChild(wrap);
         box.scrollTop = box.scrollHeight;
       }
@@ -4160,7 +4194,7 @@
 
       var einladenKnopf = make("button","btn secondary", t("einladen"));
       einladenKnopf.type = "button";
-      einladenKnopf.addEventListener("click", function(){ stopDm(); openModal(einladenPanel(freund)); });
+      einladenKnopf.addEventListener("click", function(){ stopDm(); openModal(einladenPanel(freund, dmPanel(freund))); });
       panel.appendChild(einladenKnopf);
 
       var raus = make("button","danger-link", t("freundEntfernen"));
@@ -4193,48 +4227,297 @@
     };
   }
 
-  function einladenPanel(freund){
+  // ---------- Einladen ----------
+  // Eingeladen wird in der App. Fuer ein Spiel entsteht eine Zeile in
+  // "einladungen", dazu geht immer eine Nachricht mit Link an die Person. Im
+  // Chat wird daraus ein Knopf, siehe dmBlase(). Teams und gesuchte Gegner
+  // kennt die Tabelle nicht, dort traegt die Nachricht allein.
+  // Einladen lassen sich nur Freunde, das prueft auch die Datenbank. Fuer alle
+  // anderen bleibt der Link zum Teilen.
+
+  function zielSpiel(g, gegner){
+    return {
+      art: gegner ? "gegner" : "spiel", id: g.id, name: g.platz,
+      unter: fmtWhen(g.beginn) + ", " + g.format, link: spielLink(g),
+      text: t(gegner ? "einladungGegnerText" : "einladungText") + g.platz + ", " + fmtWhen(g.beginn),
+      teilen: function(){ spielTeilen(g); }
+    };
+  }
+
+  function zielTeam(team){
+    return {
+      art: "team", id: team.id, name: team.name, code: team.code,
+      unter: [districtName(team.bezirk), team.niveau ? t(LVLKEY[team.niveau] || "lvlFreizeit") : null].filter(Boolean).join(", "),
+      link: teamLink(team.code), text: t("einladungTeamText") + team.name,
+      teilen: function(){ teamTeilen(team); }
+    };
+  }
+
+  function einladungSenden(ziel, an){
+    var ich = session.user.id;
+    var zuerst = ziel.art === "spiel"
+      ? sb.from("einladungen").insert({ match_id: ziel.id, von_id: ich, an_id: an })
+      : Promise.resolve(null);
+    return zuerst.then(function(res){
+      // 23505: Jemand anderes hat die Person schon zu diesem Spiel eingeladen.
+      if (res && res.error && res.error.code !== "23505") throw res.error;
+      return sb.from("direct_messages").insert({ von_id: ich, an_id: an, text: ziel.text + "\n" + ziel.link });
+    }).then(function(res){
+      // Beim Spiel steht die Einladung da schon unter "Meine Spiele".
+      if (res && res.error && ziel.art !== "spiel") throw res.error;
+    });
+  }
+
+  // Wer ist schon dabei, wen habe ich schon gefragt? { user_id: "dabei" | "eingeladen" }
+  function einladungsStand(ziel){
+    var ich = session.user.id;
+    var gefragt = ziel.art === "spiel"
+      ? sb.from("einladungen").select("an_id").eq("match_id", ziel.id).eq("von_id", ich)
+      // Ein Team kann man nach zwei Wochen noch einmal vorschlagen.
+      : sb.from("direct_messages").select("an_id").eq("von_id", ich)
+          .gte("gesendet_am", new Date(Date.now() - 14 * 864e5).toISOString())
+          .ilike("text", "%" + ziel.link);
+    var dabei = ziel.art === "spiel" ? sb.from("spieler_public").select("user_id,status").eq("match_id", ziel.id)
+      : ziel.art === "team" ? sb.rpc("team_mitglieder", { p_team: ziel.id }) : { data: [] };
+    return Promise.all([gefragt, dabei]).then(function(r){
+      if (r[0].error || r[1].error) throw (r[0].error || r[1].error);
+      var je = {};
+      (r[0].data || []).forEach(function(x){ je[x.an_id] = "eingeladen"; });
+      (r[1].data || []).forEach(function(x){ if (x.status !== "abgesagt") je[x.user_id] = "dabei"; });
+      return je;
+    });
+  }
+
+  // Eine Zeile: links wer oder was, rechts der Knopf oder der Stand.
+  function einladeZeile(bild, titel, unter, ziel, an){
+    var zeile = make("div","person");
+    if (bild) zeile.appendChild(bild);
+    var wer = make("div","wer");
+    wer.appendChild(make("strong", null, titel));
+    if (unter) wer.appendChild(make("span", null, unter));
+    zeile.appendChild(wer);
+    var tuen = make("span","tuen");
+    zeile.appendChild(tuen);
+    zeile.zeige = function(stand, eben){
+      clear(tuen);
+      if (stand){
+        var fertig = make("span","einstand", t(stand === "eingeladen" ? "eingeladen"
+          : ziel.art === "team" ? "leuteImTeam" : "leuteDabei"));
+        tuen.appendChild(fertig);
+        // Der gedrueckte Knopf ist weg, der Fokus soll in der Zeile bleiben.
+        if (eben){ fertig.tabIndex = -1; fertig.focus({ preventScroll: true }); }
+        return;
+      }
+      var k = make("button","minibtn", t("einladen"));
+      k.type = "button";
+      k.setAttribute("aria-label", t("einladen") + ": " + titel);
+      k.addEventListener("click", function(){
+        k.disabled = true;
+        einladungSenden(ziel, an).then(function(){
+          toast(t("einladungGesendet"));
+          zeile.zeige("eingeladen", true);
+        }).catch(function(e){
+          merkeFehler(e);
+          k.disabled = false;
+          toast((e && e.message) || String(e), true);
+        });
+      });
+      tuen.appendChild(k);
+    };
+    return zeile;
+  }
+
+  function einladenZu(panel, zurueck){
+    var zu = make("button","quiet-link", t(zurueck ? "profilZurueck" : "cancel"));
+    zu.type = "button";
+    zu.addEventListener("click", function(){ if (zurueck) openModal(zurueck); else closeModal(); });
+    panel.appendChild(zu);
+  }
+
+  // Vom Spiel oder Team aus: Wen einladen? "teams" nur, wenn noch offen ist,
+  // um welches der eigenen Teams es geht.
+  function leuteEinladenPanel(ziel, zurueck, teams){
+    return function(panel){
+      clear(panel);
+      panel.appendChild(make("h2", null, t("leuteTitel")));
+      if (teams && teams.length > 1){
+        var wahl = select("ein-team", teams.map(function(x){ return { value: String(x.id), label: x.name }; }), String(ziel.id));
+        wahl.addEventListener("change", function(){
+          var neu = teams.filter(function(x){ return String(x.id) === wahl.value; })[0];
+          openModal(leuteEinladenPanel(zielTeam(neu), zurueck, teams));
+          el("ein-team").focus();
+        });
+        panel.appendChild(field(t("teamName"), wahl));
+      } else {
+        panel.appendChild(make("p","lead", ziel.name + (ziel.unter ? ", " + ziel.unter : "")));
+      }
+
+      var liste = make("div","einladeliste");
+      panel.appendChild(liste);
+      if (stand.freunde === "laedt") liste.appendChild(skelette(3));
+      else if (stand.freunde === "fehler" && !freunde.length){
+        liste.appendChild(ladeKasten(t("ladeFehlerFreunde"), nochmal));
+      } else leuteZeigen();
+
+      function nochmal(){
+        loadFreunde().then(function(){
+          if (liste.isConnected) openModal(leuteEinladenPanel(ziel, zurueck, teams));
+        });
+      }
+
+      function leuteZeigen(){
+        var leute = neuesFreunde();
+        clear(liste);
+        if (!leute.length){
+          liste.appendChild(make("p","muted-line", t("leuteKeine")));
+          var finden = make("button","btn", t("freundeFinden"));
+          finden.type = "button";
+          finden.addEventListener("click", function(){
+            forceCloseModal();
+            zeigeAnsicht("neues");
+            suchModus(true);
+            if (el("f-suche")) el("f-suche").focus();
+          });
+          liste.appendChild(finden);
+          return;
+        }
+        liste.appendChild(skelette(Math.min(leute.length, 3)));
+        einladungsStand(ziel).then(function(je){
+          if (!liste.isConnected) return;
+          clear(liste);
+          // Wen man noch einladen kann, steht oben.
+          var folge = { eingeladen: 1, dabei: 2 };
+          leute.sort(function(a, b){
+            return (folge[je[a.partner_id]] || 0) - (folge[je[b.partner_id]] || 0) ||
+              String(a.anzeigename || "").localeCompare(String(b.anzeigename || ""), lang);
+          });
+          var zeilen = leute.map(function(f){
+            var z = einladeZeile(avatarVon(f), f.anzeigename || "\u2014",
+              [districtName(f.bezirk), f.niveau ? t(LVLKEY[f.niveau] || "lvlFreizeit") : null].filter(Boolean).join(", "),
+              ziel, f.partner_id);
+            z.zeige(je[f.partner_id]);
+            z.suche = String(f.anzeigename || "").toLowerCase();
+            return z;
+          });
+          if (zeilen.length > 8){
+            var filter = input("ein-filter","search", t("leuteFilter"));
+            filter.setAttribute("aria-label", t("leuteFilter"));
+            filter.autocomplete = "off";
+            var niemand = make("p","muted-line", t("keinTreffer"));
+            niemand.hidden = true;
+            filter.addEventListener("input", function(){
+              var x = filter.value.trim().toLowerCase();
+              zeilen.forEach(function(z){ z.hidden = z.suche.indexOf(x) < 0; });
+              niemand.hidden = zeilen.some(function(z){ return !z.hidden; });
+            });
+            var reihe = make("div","suchzeile");
+            reihe.appendChild(filter);
+            liste.appendChild(reihe);
+            liste.appendChild(niemand);
+          }
+          zeilen.forEach(function(z){ liste.appendChild(z); });
+        }).catch(function(e){
+          merkeFehler(e);
+          if (!liste.isConnected) return;
+          clear(liste);
+          liste.appendChild(ladeKasten(t("ladeFehlerFreunde"), leuteZeigen));
+        });
+      }
+      if (stand.freunde === "laedt") nochmal();
+
+      // Der Link bleibt als Zusatz fuer alle, die hier keine Freunde sind.
+      panel.appendChild(make("h3","section-label", t("leuteLinkTitel")));
+      panel.appendChild(make("p","muted-line", t("leuteLinkText")));
+      if (ziel.code) panel.appendChild(make("p","koordzeile", t("teamCode") + ": " + ziel.code));
+      var teilen = make("button","btn secondary", t("linkTeilen"));
+      teilen.type = "button";
+      teilen.addEventListener("click", ziel.teilen);
+      panel.appendChild(teilen);
+      einladenZu(panel, zurueck);
+    };
+  }
+
+  // Aus dem Reiter "Teams": sofort zur Liste, bei mehreren Teams mit Auswahl.
+  function insTeamEinladen(){
+    var teams = kapitaenTeams().filter(function(x){ return x.code; });
+    if (teams.length) openModal(leuteEinladenPanel(zielTeam(teams[0]), null, teams));
+  }
+
+  // Von einer Person aus: Wohin einladen? In ein Spiel oder ins eigene Team.
+  function einladenPanel(freund, zurueck){
     return function(panel){
       clear(panel);
       panel.appendChild(make("h2", null, t("einladungTitel")));
       panel.appendChild(make("p","lead", freund.anzeigename || ""));
 
-      var meine = games.filter(function(g){
-        var teil = myPart[g.id];
-        return (session && g.organisator_id === session.user.id) || teil === "zugesagt" || teil === "warteliste";
-      });
-      if (!meine.length){
-        panel.appendChild(make("p","muted-line", t("keineEigenenSpiele")));
-      } else {
-        meine.forEach(function(g){
-          var k = make("button","game");
-          k.type = "button";
-          var links = make("span","when");
-          links.appendChild(make("strong", null, fmtWhen(g.beginn)));
-          links.appendChild(make("span", null, g.platz + ", " + g.format));
-          k.appendChild(links);
-          k.addEventListener("click", function(){
-            sb.from("einladungen").insert({ match_id: g.id, von_id: session.user.id, an_id: freund.partner_id })
-              .then(function(res){
-                if (res.error && res.error.code !== "23505"){ toast(res.error.message, true); return; }
-                sb.from("direct_messages").insert({
-                  von_id: session.user.id, an_id: freund.partner_id,
-                  text: t("einladungText") + g.platz + ", " + fmtWhen(g.beginn)
-                }).then(function(){
-                  toast(t("einladungGesendet"));
-                  closeModal();
-                });
-              });
-          });
-          panel.appendChild(k);
-        });
+      function zeileFuer(ziel, titel, unter){
+        var z = einladeZeile(null, titel, unter, ziel, freund.partner_id);
+        z.zeige(null);
+        liste.appendChild(z);
+        // Klappt das Nachsehen nicht, bleibt einfach der Knopf stehen.
+        einladungsStand(ziel).then(function(je){
+          if (je[freund.partner_id]) z.zeige(je[freund.partner_id]);
+        }).catch(merkeFehler);
       }
 
-      var zu = make("button","quiet-link", t("cancel"));
-      zu.type = "button";
-      zu.addEventListener("click", closeModal);
-      panel.appendChild(zu);
+      var liste = make("div","einladeliste");
+      panel.appendChild(liste);
+      var teams = kapitaenTeams().filter(function(x){ return x.code; });
+      // Zu einem Team-Spiel meldet der Kapitaen, nicht die einzelne Person.
+      var meine = games.filter(function(g){
+        if (istTeamSpiel(g) || new Date(g.beginn).getTime() < Date.now()) return false;
+        var teil = myPart[g.id];
+        return g.organisator_id === session.user.id || teil === "zugesagt" || teil === "warteliste";
+      });
+      if (teams.length) liste.appendChild(make("h3","section-label", t("tabSpiele")));
+      if (!meine.length) liste.appendChild(make("p","muted-line", t("keineEigenenSpiele")));
+      meine.forEach(function(g){ zeileFuer(zielSpiel(g), fmtWhen(g.beginn), g.platz + ", " + g.format); });
+      if (teams.length){
+        liste.appendChild(make("h3","section-label", t("tabTeams")));
+        teams.forEach(function(x){ var ziel = zielTeam(x); zeileFuer(ziel, ziel.name, ziel.unter); });
+      }
+      einladenZu(panel, zurueck);
     };
+  }
+
+  // ---------- Einladung in einer Nachricht ----------
+  // Nur Links dieser App werden zum Knopf. Alles andere bleibt reiner Text.
+  var EINLADUNGSLINK = new RegExp(APP_URL.replace(/[.\/]/g, "\\$&") + "\\?(?:team=([A-Za-z0-9]{4,8})|spiel=(\\d{1,15}))(?![A-Za-z0-9])");
+
+  function dmBlase(text){
+    var fund = EINLADUNGSLINK.exec(text || "");
+    if (!fund) return make("div","bubble", text);
+    var blase = make("div","bubble");
+    var rest = text.replace(fund[0], "").trim();
+    if (rest) blase.appendChild(make("span", null, rest));
+    var auf = make("button","minibtn", t(fund[1] ? "tvtTeamAnsehen" : "einladungSpielAnsehen"));
+    auf.type = "button";
+    auf.addEventListener("click", function(){
+      if (fund[1]) einladungTeamOeffnen(fund[1].toUpperCase());
+      else einladungSpielOeffnen(Number(fund[2]), auf);
+    });
+    blase.appendChild(auf);
+    return blase;
+  }
+
+  function einladungTeamOeffnen(code){
+    var meins = meineTeams.filter(function(x){ return x.code === code; })[0];
+    stopDm();
+    openModal(meins ? teamPanel(meins) : teamBeitretenPanel(code));
+  }
+
+  function einladungSpielOeffnen(id, knopf){
+    function da(){ return games.some(function(g){ return g.id === id; }) || tvtDaten(id); }
+    function auf(){ stopDm(); openModal(gamePanel(id)); }
+    if (da()){ auf(); return; }
+    // Das Spiel kann neuer sein als die geladene Liste.
+    knopf.disabled = true;
+    loadGames().then(ladeTeamKram).then(function(){
+      knopf.disabled = false;
+      if (!knopf.isConnected) return;
+      if (da()) auf();
+      else toast(t(stand.spiele === "fertig" ? "einladungVorbei" : "ladeFehlerSpiel"), true);
+    });
   }
 
   function naechsterPlatz(e){
@@ -4729,6 +5012,18 @@
 
   function teamLink(code){ return APP_URL + "?team=" + code; }
 
+  function teamTeilen(team){
+    var url = teamLink(team.code);
+    if (navigator.share){
+      navigator.share({ title: team.name, text: team.name, url: url }).catch(function(){});
+    } else if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast(t("teamLinkKopiert")); })
+        .catch(function(){ window.prompt(t("teamEinladen"), url); });
+    } else {
+      window.prompt(t("teamEinladen"), url);
+    }
+  }
+
   function teamGruendenPanel(){
     return function(panel){
       clear(panel);
@@ -4816,6 +5111,7 @@
       function schauen(){
         var code = codeIn.value.trim().toUpperCase();
         clear(vorschau);
+        go.disabled = false;
         if (code.length < 4) return;
         sb.rpc("team_vorschau", { p_code: code }).then(function(res){
           clear(vorschau);
@@ -4829,6 +5125,7 @@
             .filter(Boolean).join(", ")));
           if (v.schon_dabei) karte.appendChild(make("p","hint", t("teamSchonDabei")));
           vorschau.appendChild(karte);
+          go.disabled = !!v.schon_dabei;
         });
       }
       codeIn.addEventListener("input", schauen);
@@ -4999,21 +5296,15 @@
 
       if (team.bin_kapitaen && team.code){
         panel.appendChild(make("h3","section-label", t("teamEinladen")));
+        var direkt = make("button","btn", t("leuteTitel"));
+        direkt.type = "button";
+        direkt.addEventListener("click", function(){ openModal(leuteEinladenPanel(zielTeam(team), teamPanel(team))); });
+        panel.appendChild(direkt);
+        panel.appendChild(make("p","muted-line", t("teamEinladenText")));
         panel.appendChild(make("p","koordzeile", t("teamCode") + ": " + team.code));
-        panel.appendChild(make("p","hint", t("teamEinladenText")));
-        var teilen = make("button","btn secondary", t("teamEinladen"));
+        var teilen = make("button","btn secondary", t("linkTeilen"));
         teilen.type = "button";
-        teilen.addEventListener("click", function(){
-          var url = teamLink(team.code);
-          if (navigator.share){
-            navigator.share({ title: team.name, text: team.name, url: url }).catch(function(){});
-          } else if (navigator.clipboard && navigator.clipboard.writeText){
-            navigator.clipboard.writeText(url).then(function(){ toast(t("teamLinkKopiert")); })
-              .catch(function(){ window.prompt(t("teamEinladen"), url); });
-          } else {
-            window.prompt(t("teamEinladen"), url);
-          }
-        });
+        teilen.addEventListener("click", function(){ teamTeilen(team); });
         panel.appendChild(teilen);
       }
 
@@ -7835,6 +8126,19 @@
       }
       kaderLaden();
 
+      var leute = make("div","profilaktionen einladereihe");
+      if (session && new Date(g.beginn).getTime() > Date.now()){
+        var direkt = make("button","btn secondary", t("leuteTitel"));
+        direkt.type = "button";
+        direkt.addEventListener("click", function(){ stopChat(); openModal(leuteEinladenPanel(zielSpiel(g), gamePanel(id))); });
+        leute.appendChild(direkt);
+      }
+      var teilen = make("button","btn secondary", t("linkTeilen"));
+      teilen.type = "button";
+      teilen.addEventListener("click", function(){ spielTeilen(g); });
+      leute.appendChild(teilen);
+      panel.appendChild(leute);
+
       var neuAuf = function(){ stopChat(); openModal(gamePanel(id)); };
       checkinBlock(panel, g, myPart[id] === "zugesagt", neuAuf);
       ergebnisBlock(panel, g, [t("ergSeite1"), t("ergSeite2")], neuAuf);
@@ -7880,11 +8184,6 @@
           act.disabled = false; msg.textContent = String(e); msg.hidden = false;
         });
       });
-
-      var teilen = make("button","btn secondary", t("teilenBtn"));
-      teilen.type = "button";
-      teilen.addEventListener("click", function(){ spielTeilen(g); });
-      panel.appendChild(teilen);
 
       if (session && g.organisator_id === session.user.id){
         panel.appendChild(make("h3","section-label verwalten", t("spielVerwalten")));
@@ -8346,7 +8645,7 @@
   // Hoechstens drei Punkte in der Reiterleiste, ohne Zahlen: Einladungen ->
   // Spiele/Meine, an mein Team -> Teams, Freundschaftsanfragen -> Jogador.
   function punkteSetzen(){
-    var einladung = !!(session && einladungen.length);
+    var einladung = !!(session && offeneEinladungen().length);
     var anfrage = !!(session && freunde.some(function(f){
       return f.status === "angefragt" && f.richtung === "erhalten";
     }));
@@ -8533,7 +8832,7 @@
       reihe.appendChild(neu);
       var ein = make("button","minibtn leise", t("tvtMitgliederEinladen"));
       ein.type = "button";
-      ein.addEventListener("click", function(){ openModal(teamPanel(kap[0])); });
+      ein.addEventListener("click", insTeamEinladen);
       reihe.appendChild(ein);
       box.appendChild(reihe);
       return;
@@ -9291,13 +9590,20 @@
         }
       }
 
-      var teilen = make("button","btn secondary", t("teilenBtn"));
+      var kurz = { id: r.id, platz: r.platz, beginn: r.beginn, format: r.format };
+      var leute = make("div","profilaktionen einladereihe");
+      // Nur solange noch ein Gegner fehlt: befreundete Kapitaene fragen.
+      if (session && r.eigenes && r.offen && r.status === "geplant"){
+        var direkt = make("button","btn secondary", t("leuteTitel"));
+        direkt.type = "button";
+        direkt.addEventListener("click", function(){ stopChat(); openModal(leuteEinladenPanel(zielSpiel(kurz, true), selbst)); });
+        leute.appendChild(direkt);
+      }
+      var teilen = make("button","btn secondary", t("linkTeilen"));
       teilen.type = "button";
-      teilen.style.marginTop = "8px";
-      teilen.addEventListener("click", function(){
-        spielTeilen({ id: r.id, platz: r.platz, beginn: r.beginn, format: r.format });
-      });
-      panel.appendChild(teilen);
+      teilen.addEventListener("click", function(){ spielTeilen(kurz); });
+      leute.appendChild(teilen);
+      panel.appendChild(leute);
 
       if (session && !r.eigenes && !r.mein_team_id && r.heim_team_id){
         var ans = make("button","btn secondary", t("tvtTeamAnsehen"));
