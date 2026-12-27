@@ -1029,19 +1029,31 @@
   .ortwahl .platzzeile{margin:0 0 8px}
   .ortwahl .field{margin-bottom:8px}
   /* ---------- Noten, Kommentare, Schicken ---------- */
-  .postfuss{margin:12px 0 0}
-  .postschnitt{margin:0 0 8px;font-size:var(--t2);line-height:1.25;color:var(--muted)}
-  .postschnitt b{font-size:var(--t5);font-weight:800;color:var(--ink)}
-  .postknoepfe{display:flex;flex-wrap:wrap;gap:8px}
-  .postknopf,.notenwahl button:not(.quiet-link){min-height:44px;background:var(--sand);border:0;border-radius:var(--r);font-size:var(--t2);font-weight:700;line-height:1.25;color:var(--ink)}
-  .postknopf{flex:1 1 auto;padding:8px 12px}
-  .postknopf:hover,.postknopf[aria-expanded="true"],.notenwahl button:not(.quiet-link):hover{background:var(--accent-soft)}
-  .postknopf.gewaehlt,.postknopf.gewaehlt:hover,.notenwahl button[aria-pressed="true"],.notenwahl button[aria-pressed="true"]:hover{background:var(--ink);color:var(--paper)}
-  .notenwahl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 0;scroll-margin-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .postfuss{margin:4px 0 0}
+  .postknoepfe{position:relative;display:flex;gap:4px;margin:0 0 0 -8px}
+  .postknopf{display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:8px;background:none;border:0;border-radius:var(--r);font-size:var(--t3);font-weight:800;line-height:1;color:var(--ink)}
+  .postknopf[hidden]{display:none}
+  .postknopf:hover,.postknopf[aria-expanded="true"]{background:var(--sand)}
+  .postknopf svg{display:block;flex:0 0 auto;width:28px;height:28px}
+  .postknopf > span:empty{display:none}
+  .postknopf .stern{fill:currentColor}
+  .postknopf.gewaehlt circle{fill:currentColor}
+  .postknopf.gewaehlt .stern{fill:var(--paper)}
+  .postschnitt{margin:2px 0 0;font-size:var(--t2);line-height:1.4;color:var(--muted)}
+  .postschnitt b{font-size:var(--t4);font-weight:800;color:var(--ink)}
+  /* Die Skala als Blase, der Zipfel zeigt auf den Stern. */
+  .notenwahl{position:absolute;z-index:6;left:8px;bottom:calc(100% + 10px);width:min(280px,calc(100% - 8px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;background:var(--ink);border-radius:16px;scroll-margin:12px}
+  #feed .notenwahl{scroll-margin:96px 0 calc(140px + env(safe-area-inset-bottom))}
   .notenwahl[hidden]{display:none}
-  .notenwahl button:not(.quiet-link){padding:0;font-size:var(--t3)}
-  .notenwahl .quiet-link{grid-column:1/-1;padding:0}
-  @media (min-width:600px){#feed .notenwahl{grid-template-columns:repeat(10,1fr)}}
+  .notenwahl::after{content:"";position:absolute;left:7px;bottom:-6px;width:14px;height:14px;background:var(--ink);border-radius:0 0 3px 0;transform:rotate(45deg)}
+  .notenwahl.unten{bottom:auto;top:calc(100% + 10px)}
+  .notenwahl.unten::after{bottom:auto;top:-6px;border-radius:3px 0 0 0}
+  .notenwahl button{position:relative;z-index:1;min-height:44px;margin:0;padding:0;background:none;border:0;border-radius:var(--r);font-size:var(--t4);font-weight:800;line-height:1.25;color:var(--paper)}
+  .notenwahl button:hover,.notenwahl button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+  .notenwahl button:focus-visible{outline:3px solid var(--paper);outline-offset:-3px}
+  .notenwahl button[aria-pressed="true"]:focus-visible,.notenwahl button:hover:focus-visible{outline-color:var(--ink);outline-offset:-5px}
+  .notenwahl .quiet-link{grid-column:1/-1;font-size:var(--t2);font-weight:700}
+  @media (min-width:600px){#feed .notenwahl{width:min(520px,calc(100% - 8px));grid-template-columns:repeat(10,1fr)}}
   .panel .post{margin:12px 0 0}
   .panel .post .postfoto{aspect-ratio:auto;height:min(40vh,340px)}
   .panel .ortknopf + .postfuss{margin-bottom:12px}
@@ -1175,7 +1187,7 @@
   var SUPABASE_KEY = "sb_publishable_NnIdoQ9sTsMkbRbuu_mYHw_T2bQ-iSZ";
   var APP_URL = "https://esio1120.github.io/JogaVia/";
   var BESTAETIGT_URL = "https://esio1120.github.io/JogaVia/bestaetigt.html";
-  var APP_VERSION = "2026-12-27 b";
+  var APP_VERSION = "2026-12-27 c";
   var FEHLER = [];
   function merkeFehler(e){
     var s = "";
@@ -1417,7 +1429,7 @@
       postDabei: "nimmt am {tag} um {zeit} in \u201e{ort}\u201c an einem Spiel teil.",
       postGespielt: "hat am {tag} in \u201e{ort}\u201c gespielt.", postGespieltViele: "haben am {tag} in \u201e{ort}\u201c gespielt.",
       postSpielAuf: "Spiel ansehen", postSpielOhne: "Spiel am {tag} in \u201e{ort}\u201c.",
-      noteGeben: "Bewerten", noteMeine: "Deine Note: {n}", noteGruppe: "Note von 1 bis 10", noteWeg: "Bewertung entfernen",
+      noteGeben: "Bewerten", noteMeine: "deine Note: {n}", noteGruppe: "Note von 1 bis 10", noteWeg: "Bewertung entfernen",
       noteAusEins: "von 10, 1 Bewertung", noteAus: "von 10, {n} Bewertungen",
       komTitel: "Kommentare", komGeben: "Kommentieren", komEins: "1 Kommentar", komViele: "{n} Kommentare", komKeine: "Noch keine Kommentare.",
       komFeld: "Kommentar schreiben \u2026", komAeltere: "\u00c4ltere anzeigen", komWeg: "l\u00f6schen", komWegJa: "L\u00f6schen",
@@ -1899,7 +1911,7 @@
       postDabei: "is playing on {tag} at {zeit} at \u201c{ort}\u201d.",
       postGespielt: "played on {tag} at \u201c{ort}\u201d.", postGespieltViele: "played on {tag} at \u201c{ort}\u201d.",
       postSpielAuf: "View game", postSpielOhne: "Game on {tag} at \u201c{ort}\u201d.",
-      noteGeben: "Rate", noteMeine: "Your rating: {n}", noteGruppe: "Rating from 1 to 10", noteWeg: "Remove rating",
+      noteGeben: "Rate", noteMeine: "your rating: {n}", noteGruppe: "Rating from 1 to 10", noteWeg: "Remove rating",
       noteAusEins: "out of 10, 1 rating", noteAus: "out of 10, {n} ratings",
       komTitel: "Comments", komGeben: "Comment", komEins: "1 comment", komViele: "{n} comments", komKeine: "No comments yet.",
       komFeld: "Write a comment \u2026", komAeltere: "Show older", komWeg: "delete", komWegJa: "Delete",
@@ -4272,6 +4284,15 @@
     return staendeHolen(Object.keys(je)).then(fuesseMalen);
   }
 
+  // Die drei Zeichen unter einem Beitrag. Der Stern im Kreis fuellt sich, sobald
+  // man selbst bewertet hat.
+  function symbol(inhalt){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + inhalt + '</svg>';
+  }
+  var SYM_STERN = symbol('<circle cx="12" cy="12" r="10"/><path class="stern" stroke="none" d="M12 6.1L13.6 10.1 17.9 10.4 14.6 13.1 15.6 17.3 12 15 8.4 17.3 9.4 13.1 6.1 10.4 10.4 10.1z"/>');
+  var SYM_BLASE = symbol('<path d="M12 3.2c5.3 0 9.5 3.5 9.5 7.9S17.3 19 12 19c-1 0-2-.1-2.9-.4L4.2 21l1-4.2c-1.7-1.4-2.7-3.4-2.7-5.7 0-4.4 4.200-7.900 9.500-7.900z"/>');
+  var SYM_PFEIL = symbol('<path d="M21.500 2.500L2.800 9.300l7.900 4 4 7.900z"/><path d="M21.500 2.500L10.700 13.300"/>');
+
   // Die Zeile unter einem Beitrag. "zurueck" ist das Fenster, in das man nach
   // dem Kommentieren oder Schicken zurueckkommt. Steht der Beitrag schon im
   // eigenen Fenster, sind die Kommentare darunter und brauchen keinen Knopf.
@@ -4286,22 +4307,32 @@
     schnitt.appendChild(zahl);
     schnitt.appendChild(document.createTextNode(" "));
     schnitt.appendChild(aus);
-    fuss.appendChild(schnitt);
 
     var reihe = make("div","postknoepfe");
     fuss.appendChild(reihe);
-    function knopf(text, tun){
-      var k = make("button","postknopf", text);
+    fuss.appendChild(schnitt);
+    function knopf(bild, tun){
+      var k = make("button","postknopf");
       k.type = "button";
+      k.innerHTML = bild;
+      k.appendChild(make("span"));
+      k.nenne = function(wort, zahl){
+        k.setAttribute("aria-label", wort);
+        k.title = wort;
+        k.lastChild.textContent = zahl || "";
+      };
       k.addEventListener("click", function(){ if (!needAccount()) tun(); });
       reihe.appendChild(k);
       return k;
     }
-    var note = knopf(t("noteGeben"), function(){ wahlZeigen(wahl.hidden); });
-    var komm = knopf(t("komGeben"), function(){ openModal(beitragPanel(p, zurueck)); });
-    knopf(t("postSchicken"), function(){ openModal(leuteEinladenPanel(zielBeitrag(p), zurueck)); });
-
+    var note = knopf(SYM_STERN, function(){ wahlZeigen(wahl.hidden); });
+    // Die Skala steht im Aufbau gleich hinter dem Stern, damit man mit der
+    // Tastatur von dort hineinkommt. Zu sehen ist sie als Blase darueber.
     var wahl = make("div","notenwahl");
+    reihe.appendChild(wahl);
+    var komm = knopf(SYM_BLASE, function(){ openModal(beitragPanel(p, zurueck)); });
+    knopf(SYM_PFEIL, function(){ openModal(leuteEinladenPanel(zielBeitrag(p), zurueck)); }).nenne(t("schickenTitel"));
+
     wahl.setAttribute("role", "group");
     wahl.setAttribute("aria-label", t("noteGruppe"));
     var zahlen = [];
@@ -4310,7 +4341,13 @@
     weg.type = "button";
     weg.addEventListener("click", function(){ setzen(null); });
     wahl.appendChild(weg);
-    fuss.appendChild(wahl);
+    fuss.addEventListener("keydown", function(ev){
+      if (ev.key !== "Escape" || wahl.hidden) return;
+      // Sonst ginge das ganze Fenster zu und nicht nur die Blase.
+      ev.stopPropagation();
+      wahlZeigen(false);
+      note.focus({ preventScroll: true });
+    });
 
     function zahlKnopf(n){
       var k = make("button", null, n);
@@ -4319,10 +4356,18 @@
       wahl.appendChild(k);
       return k;
     }
+    function daneben(ev){ if (!wahl.contains(ev.target) && !note.contains(ev.target)) wahlZeigen(false); }
     function wahlZeigen(auf){
       wahl.hidden = !auf;
       note.setAttribute("aria-expanded", String(auf));
-      if (auf) wahl.scrollIntoView({ block: "nearest" });
+      document.removeEventListener("pointerdown", daneben, true);
+      if (!auf) return;
+      document.addEventListener("pointerdown", daneben, true);
+      wahl.classList.remove("unten");
+      wahl.scrollIntoView({ block: "nearest" });
+      // Ist ueber dem Stern kein Platz, klappt die Blase nach unten auf.
+      var rahmen = wahl.closest("#panel, #feed");
+      if (rahmen && wahl.getBoundingClientRect().top < rahmen.getBoundingClientRect().top) wahl.classList.add("unten");
     }
     function setzen(n){
       if (laeuft) return;
@@ -4346,16 +4391,16 @@
       schnitt.hidden = !(s && s.noten);
       if (!schnitt.hidden){
         zahl.textContent = Number(s.schnitt).toLocaleString(lang === "de" ? "de-AT" : "en-GB", { maximumFractionDigits: 1 });
-        aus.textContent = t(s.noten === 1 ? "noteAusEins" : "noteAus", s.noten);
+        aus.textContent = t(s.noten === 1 ? "noteAusEins" : "noteAus", s.noten) + (s.meine ? ", " + t("noteMeine", s.meine) : "");
       }
       note.hidden = !s || s.eigen;
-      note.textContent = s && s.meine ? t("noteMeine", s.meine) : t("noteGeben");
+      note.nenne(t("noteGeben") + (s && s.meine ? ", " + t("noteMeine", s.meine) : ""));
       note.classList.toggle("gewaehlt", !!(s && s.meine));
       if (note.hidden) wahlZeigen(false);
       zahlen.forEach(function(k, i){ k.setAttribute("aria-pressed", String(!!s && s.meine === i + 1)); });
       weg.hidden = !(s && s.meine);
       komm.hidden = !s || !!imFenster;
-      komm.textContent = !s || !s.kommentare ? t("komGeben") : t(s.kommentare === 1 ? "komEins" : "komViele", s.kommentare);
+      komm.nenne(!s || !s.kommentare ? t("komGeben") : t(s.kommentare === 1 ? "komEins" : "komViele", s.kommentare), s && s.kommentare);
     };
     wahlZeigen(false);
     fuss.malen();
