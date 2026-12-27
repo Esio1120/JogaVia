@@ -1153,7 +1153,7 @@
   var SUPABASE_KEY = "sb_publishable_NnIdoQ9sTsMkbRbuu_mYHw_T2bQ-iSZ";
   var APP_URL = "https://esio1120.github.io/JogaVia/";
   var BESTAETIGT_URL = "https://esio1120.github.io/JogaVia/bestaetigt.html";
-  var APP_VERSION = "2026-12-26 k";
+  var APP_VERSION = "2026-12-27 a";
   var FEHLER = [];
   function merkeFehler(e){
     var s = "";
@@ -2469,7 +2469,7 @@
         id: "clusters", type: "symbol", source: "venues", filter: ["has","point_count"],
         layout: {
           "icon-image": "logo-v",
-          "icon-size": ["step", ["get","point_count"], 0.5, 5, 0.64, 20, 0.82, 60, 1],
+          "icon-size": ["step", ["get","point_count"], 0.6, 5, 0.7, 20, 0.85, 60, 1],
           "icon-allow-overlap": true,
           "icon-ignore-placement": true
         }
@@ -2588,25 +2588,30 @@
     });
   }
 
-  // Das V aus dem Logo, blau mit weissem Rand. Steht auf der Karte dort, wo
+  // Weisses V aus dem Logo in einer blauen Blase. Steht auf der Karte dort, wo
   // mehrere Plaetze zusammenliegen.
   function logoVBild(){
-    var kante = 76, dichte = 3;
+    var kante = 60, dichte = 3;
     var c = document.createElement("canvas");
     c.width = c.height = kante * dichte;
     var x = c.getContext("2d");
-    var mass = 64 / 9.87;                       // 64 px breit, Rest ist Rand
     x.scale(dichte, dichte);
     x.translate(kante / 2, kante / 2);
-    x.scale(mass, mass);
-    x.translate(-42.405, -32);                  // Mitte des V im Logo
-    var v = new Path2D("M37.47 27.21H39.84L42.41 34.15 44.96 27.21H47.34L43.6 36.79H41.22z");
-    x.lineJoin = "round";
-    x.lineWidth = 1.5;
-    x.strokeStyle = "#FFFFFF";
-    x.stroke(v);
+    // Der weisse Rand trennt die Blase von Wasser, Luftbild und Nachbarn.
+    x.beginPath();
+    x.arc(0, 0, 28, 0, Math.PI * 2);
+    x.fillStyle = "#FFFFFF";
+    x.fill();
+    x.beginPath();
+    x.arc(0, 0, 25, 0, Math.PI * 2);
     x.fillStyle = "#0B4DA2";
-    x.fill(v);
+    x.fill();
+    var mass = 29 / 9.87;                       // V 29 px breit
+    x.scale(mass, mass);
+    // Mitte des V im Logo. Oben ist es breiter, darum sitzt es etwas tiefer.
+    x.translate(-42.405, -31.4);
+    x.fillStyle = "#FFFFFF";
+    x.fill(new Path2D("M37.47 27.21H39.84L42.41 34.15 44.96 27.21H47.34L43.6 36.79H41.22z"));
     return { bild: x.getImageData(0, 0, c.width, c.height), dichte: dichte };
   }
 
