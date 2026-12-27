@@ -1028,6 +1028,28 @@
   .ortwahl > .label{margin:0 0 8px}
   .ortwahl .platzzeile{margin:0 0 8px}
   .ortwahl .field{margin-bottom:8px}
+  /* ---------- Noten, Kommentare, Schicken ---------- */
+  .postfuss{margin:12px 0 0}
+  .postschnitt{margin:0 0 8px;font-size:var(--t2);line-height:1.25;color:var(--muted)}
+  .postschnitt b{font-size:var(--t5);font-weight:800;color:var(--ink)}
+  .postknoepfe{display:flex;flex-wrap:wrap;gap:8px}
+  .postknopf,.notenwahl button:not(.quiet-link){min-height:44px;background:var(--sand);border:0;border-radius:var(--r);font-size:var(--t2);font-weight:700;line-height:1.25;color:var(--ink)}
+  .postknopf{flex:1 1 auto;padding:8px 12px}
+  .postknopf:hover,.postknopf[aria-expanded="true"],.notenwahl button:not(.quiet-link):hover{background:var(--accent-soft)}
+  .postknopf.gewaehlt,.postknopf.gewaehlt:hover,.notenwahl button[aria-pressed="true"],.notenwahl button[aria-pressed="true"]:hover{background:var(--ink);color:var(--paper)}
+  .notenwahl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 0;scroll-margin-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .notenwahl[hidden]{display:none}
+  .notenwahl button:not(.quiet-link){padding:0;font-size:var(--t3)}
+  .notenwahl .quiet-link{grid-column:1/-1;padding:0}
+  @media (min-width:600px){#feed .notenwahl{grid-template-columns:repeat(10,1fr)}}
+  .panel .post{margin:12px 0 0}
+  .panel .post .postfoto{aspect-ratio:auto;height:min(40vh,340px)}
+  .panel .ortknopf + .postfuss{margin-bottom:12px}
+  .kommentare .chatform{margin:16px 0 8px}
+  .kommentar{display:flex;align-items:flex-start;gap:12px;margin:0 0 8px}
+  .kommentar .posttext p{font-size:var(--t2)}
+  .komfuss{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+  .komfuss .postzeit{margin:0}
 </style>
 </head>
 <body>
@@ -1153,7 +1175,7 @@
   var SUPABASE_KEY = "sb_publishable_NnIdoQ9sTsMkbRbuu_mYHw_T2bQ-iSZ";
   var APP_URL = "https://esio1120.github.io/JogaVia/";
   var BESTAETIGT_URL = "https://esio1120.github.io/JogaVia/bestaetigt.html";
-  var APP_VERSION = "2026-12-27 a";
+  var APP_VERSION = "2026-12-27 b";
   var FEHLER = [];
   function merkeFehler(e){
     var s = "";
@@ -1394,7 +1416,16 @@
       postFoto: "hat ein neues Foto gepostet.",
       postDabei: "nimmt am {tag} um {zeit} in \u201e{ort}\u201c an einem Spiel teil.",
       postGespielt: "hat am {tag} in \u201e{ort}\u201c gespielt.", postGespieltViele: "haben am {tag} in \u201e{ort}\u201c gespielt.",
-      postSpielAuf: "Spiel ansehen",
+      postSpielAuf: "Spiel ansehen", postSpielOhne: "Spiel am {tag} in \u201e{ort}\u201c.",
+      noteGeben: "Bewerten", noteMeine: "Deine Note: {n}", noteGruppe: "Note von 1 bis 10", noteWeg: "Bewertung entfernen",
+      noteAusEins: "von 10, 1 Bewertung", noteAus: "von 10, {n} Bewertungen",
+      komTitel: "Kommentare", komGeben: "Kommentieren", komEins: "1 Kommentar", komViele: "{n} Kommentare", komKeine: "Noch keine Kommentare.",
+      komFeld: "Kommentar schreiben \u2026", komAeltere: "\u00c4ltere anzeigen", komWeg: "l\u00f6schen", komWegJa: "L\u00f6schen",
+      komWegFrage: "Diesen Kommentar l\u00f6schen?", komFehler: "Die Kommentare konnten nicht geladen werden.",
+      komNurFreunde: "Bewerten und kommentieren k\u00f6nnen hier nur Freunde.",
+      postSchicken: "Schicken", schickenTitel: "An Freunde schicken", geschickt: "Geschickt", schickenKeine: "Du hast noch keine Freunde, denen du das schicken kannst.",
+      beitragTitel: "Beitrag", beitragText: "Schau dir das an: ", beitragAnsehen: "Beitrag ansehen", beitragFehlt: "Diesen Beitrag gibt es nicht mehr.",
+      beitragLadefehler: "Der Beitrag konnte nicht geladen werden.", bnKommentar: "{n} hat einen Beitrag kommentiert", typKommentar: "Kommentar",
       ortTitel: "Standort", ortLabel: "Standort (freiwillig)", ortSuchen: "Platz oder Bezirk suchen", ortKeiner: "Kein Platz gefunden.",
       ortWeg: "Entfernen", ortDazu: "Standort hinzuf\u00fcgen", ortAendern: "Standort \u00e4ndern", ortZeigen: "{n} auf der Karte zeigen",
       ortHinweis: "Wer das Foto sieht, sieht auch diesen Platz.",
@@ -1867,7 +1898,16 @@
       postFoto: "posted a new photo.",
       postDabei: "is playing on {tag} at {zeit} at \u201c{ort}\u201d.",
       postGespielt: "played on {tag} at \u201c{ort}\u201d.", postGespieltViele: "played on {tag} at \u201c{ort}\u201d.",
-      postSpielAuf: "View game",
+      postSpielAuf: "View game", postSpielOhne: "Game on {tag} at \u201c{ort}\u201d.",
+      noteGeben: "Rate", noteMeine: "Your rating: {n}", noteGruppe: "Rating from 1 to 10", noteWeg: "Remove rating",
+      noteAusEins: "out of 10, 1 rating", noteAus: "out of 10, {n} ratings",
+      komTitel: "Comments", komGeben: "Comment", komEins: "1 comment", komViele: "{n} comments", komKeine: "No comments yet.",
+      komFeld: "Write a comment \u2026", komAeltere: "Show older", komWeg: "delete", komWegJa: "Delete",
+      komWegFrage: "Delete this comment?", komFehler: "The comments could not be loaded.",
+      komNurFreunde: "Only friends can rate and comment here.",
+      postSchicken: "Send", schickenTitel: "Send to friends", geschickt: "Sent", schickenKeine: "You have no friends to send this to yet.",
+      beitragTitel: "Post", beitragText: "Have a look: ", beitragAnsehen: "View post", beitragFehlt: "This post no longer exists.",
+      beitragLadefehler: "The post could not be loaded.", bnKommentar: "{n} commented on a post", typKommentar: "Comment",
       ortTitel: "Location", ortLabel: "Location (optional)", ortSuchen: "Search pitch or district", ortKeiner: "No pitch found.",
       ortWeg: "Remove", ortDazu: "Add location", ortAendern: "Change location", ortZeigen: "Show {n} on the map",
       ortHinweis: "Anyone who sees the photo also sees this pitch.",
@@ -3294,6 +3334,7 @@
         : t("bnErgebnisEintragen", platz);
     }
     if (b.art === "ergebnis_steht") return t("bnErgebnisSteht", platz);
+    if (b.art === "kommentar") return t("bnKommentar", b.von_name || "\u2014");
     return platz;
   }
 
@@ -3363,6 +3404,7 @@
           });
           // Dorthin springen, worum es geht. Ohne das ist die Glocke nur
           // eine Liste von Hinweisen, die man dann selbst suchen muss.
+          if (b.art === "kommentar"){ beitragOeffnen(b.quelle, null, zeile); return; }
           if (b.match_id){
             openModal((b.art === "nachricht" && spielChat(b.match_id)) || gamePanel(b.match_id));
             return;
@@ -3954,7 +3996,8 @@
       }
       var gleich = alt && neuesAbdruck(alt) === neuesAbdruck(neu);
       neues = neu;
-      if (gleich || ansicht !== "neues") return;
+      if (ansicht !== "neues") return;
+      if (gleich){ fuesseAuffrischen(); return; }
       var feed = el("feed");
       if (!alt || feed.scrollTop < 200){ neuesZeichnen(); return; }
       // Mitten im Lesen nichts verschieben, nur Bescheid geben.
@@ -3974,6 +4017,28 @@
     ).join("|");
   }
 
+  // Signierte Adressen fuer Profilfotos, liegen danach in neuesUrls.
+  function fotoUrlsHolen(pfade){
+    var fehlt = pfade.filter(function(p){ return !neuesUrls[p] || neuesUrls[p].bis < Date.now(); });
+    if (!fehlt.length) return Promise.resolve();
+    return sb.storage.from("profil").createSignedUrls(fehlt, PROFIL_URL_DAUER).then(function(sig){
+      if (sig.error) throw sig.error;
+      (sig.data || []).forEach(function(e){
+        if (e && e.path && e.signedUrl) neuesUrls[e.path] = { url: e.signedUrl, bis: Date.now() + (PROFIL_URL_DAUER - 600) * 1000 };
+      });
+    });
+  }
+  // [Heim, Gast] oder null, wenn kein Ergebnis feststeht.
+  function ergebnisHolen(id){
+    if (neuesStaende[id] !== undefined) return Promise.resolve(neuesStaende[id]);
+    return sb.rpc("spiel_ergebnis", { p_match: id }).then(function(res){
+      if (res.error) throw res.error;
+      var d = (res.data || [])[0];
+      if (d && d.phase === "fertig") neuesStaende[id] = d.lage === "steht" ? [d.tore_heim, d.tore_gast] : null;
+      return neuesStaende[id] || null;
+    });
+  }
+
   // Lehnt nie ab: was nicht laedt, fehlt, und "fehler" ist gesetzt.
   function neuesLaden(){
     var leute = {}, ids = [];
@@ -3986,14 +4051,8 @@
       return sb.from("profil_fotos").select(spalten).in("user_id", ids).order("erstellt_am", { ascending: false }).limit(60);
     })
       .then(pruefe).then(function(reihen){
-        var fehlt = reihen.map(function(r){ return r.pfad; }).filter(function(p){
-          return !neuesUrls[p] || neuesUrls[p].bis < Date.now();
-        });
-        return (fehlt.length ? sb.storage.from("profil").createSignedUrls(fehlt, PROFIL_URL_DAUER) : Promise.resolve(null))
-          .then(function(sig){
-            pruefe(sig).forEach(function(e){
-              if (e && e.path && e.signedUrl) neuesUrls[e.path] = { url: e.signedUrl, bis: Date.now() + (PROFIL_URL_DAUER - 600) * 1000 };
-            });
+        return fotoUrlsHolen(reihen.map(function(r){ return r.pfad; }))
+          .then(function(){
             reihen.forEach(function(r){
               if (!neuesUrls[r.pfad] || !leute[r.user_id]) return;
               r.url = neuesUrls[r.pfad].url;
@@ -4040,11 +4099,7 @@
           aus.posts.push({ art: "gespielt", id: id, zeit: st ? frist : ende, wer: v.wer, spiel: v.spiel, stand: st || null });
         }
         if (Date.now() < frist || neuesStaende[id] !== undefined){ dazuPost(); return null; }
-        return sb.rpc("spiel_ergebnis", { p_match: id }).then(pruefe).then(function(d){
-          d = d[0];
-          if (d && d.phase === "fertig") neuesStaende[id] = d.lage === "steht" ? [d.tore_heim, d.tore_gast] : null;
-          dazuPost();
-        }).catch(function(e){ schief(e); dazuPost(); });
+        return ergebnisHolen(id).then(dazuPost).catch(function(e){ schief(e); dazuPost(); });
       });
       return Promise.all(staende.concat([zusagen]));
     }).catch(schief);
@@ -4082,6 +4137,7 @@
     anker.appendChild(make("h3","tagkopf", t("neuBeitraege")));
     if (!neues.posts.length){ anker.appendChild(make("p","muted-line", t("neuLeer"))); return; }
     neues.posts.slice(0, neuesZeigen).forEach(function(p){ anker.appendChild(neuesPost(p)); });
+    fuesseAuffrischen();
     if (neues.posts.length > neuesZeigen){
       var mehr = make("button","btn secondary", t("neuMehr"));
       mehr.type = "button";
@@ -4090,6 +4146,7 @@
         neuesZeigen += 15;
         mehr.remove();
         neues.posts.slice(erster, neuesZeigen).forEach(function(p){ anker.appendChild(neuesPost(p)); });
+        fuesseAuffrischen();
         if (neues.posts.length > neuesZeigen) anker.appendChild(mehr);
       });
       anker.appendChild(mehr);
@@ -4101,10 +4158,11 @@
     (da ? Promise.resolve() : loadGames()).then(function(){ openModal(gamePanel(g.id)); });
   }
 
-  function neuesPost(p){
+  // "zurueck" und "imFenster" gelten nur, wenn der Beitrag im eigenen Fenster steht.
+  function neuesPost(p, zurueck, imFenster){
     var post = make("article","post");
     var kopf = make("div","postkopf");
-    kopf.appendChild(avatarVon(p.wer[0]));
+    if (p.wer.length) kopf.appendChild(avatarVon(p.wer[0]));
     var text = make("div","posttext");
     var satz = make("p");
     p.wer.forEach(function(f, i){
@@ -4114,13 +4172,9 @@
       n.addEventListener("click", function(){ openModal(spielerPanel(f.partner_id, null)); });
       satz.appendChild(n);
     });
-    var rest;
-    if (p.art === "foto") rest = t("postFoto");
-    else rest = t(p.art === "dabei" ? "postDabei" : (p.wer.length > 1 ? "postGespieltViele" : "postGespielt"),
-      { tag: neuesTag(p.spiel.beginn), zeit: neuesUhr(p.spiel.beginn), ort: p.spiel.platz });
-    satz.appendChild(document.createTextNode(" " + rest));
+    satz.appendChild(document.createTextNode((p.wer.length ? " " : "") + beitragRest(p)));
     text.appendChild(satz);
-    text.appendChild(make("span","postzeit", neuesWann(p.zeit)));
+    if (p.zeit) text.appendChild(make("span","postzeit", neuesWann(p.zeit)));
     var ort = ortKnopf(p.art === "foto" ? p.foto.venue_id : p.spiel.venue_id);
     if (ort) text.appendChild(ort);
     kopf.appendChild(text);
@@ -4134,9 +4188,9 @@
       var im = document.createElement("img");
       im.alt = ""; im.loading = "lazy"; im.src = p.foto.url;
       b.appendChild(im);
-      b.addEventListener("click", function(){ openModal(profilGaleriePanel({ anzeigename: name }, [p.foto], 0, null)); });
+      b.addEventListener("click", function(){ openModal(profilGaleriePanel({ anzeigename: name, bild_url: p.wer[0].bild_url }, [p.foto], 0, zurueck || null)); });
       post.appendChild(b);
-    } else if (p.art === "dabei"){
+    } else if (p.art === "dabei" && !p.vorbei){
       var auf = make("button","minibtn leise", t("postSpielAuf"));
       auf.type = "button";
       auf.addEventListener("click", function(){ neuesSpiel(p.spiel); });
@@ -4149,6 +4203,7 @@
       tafel.appendChild(make("span", g > h ? "vorn" : null, p.spiel.gast_team || t("ergSeite2")));
       post.appendChild(tafel);
     }
+    post.appendChild(beitragFuss(p, zurueck || null, imFenster));
     return post;
   }
 
@@ -4164,6 +4219,387 @@
     if (min < 60) return t("neuVorMin", min);
     if (min < 1440) return t("neuVorStd", Math.floor(min / 60));
     return neuesTag(zeit) + ", " + neuesUhr(zeit);
+  }
+
+  // ---------- Noten, Kommentare und Schicken ----------
+  // Ein Beitrag hat keine eigene Zeile in der Datenbank, nur eine Kennung:
+  // foto-<Foto>, dabei-<Spiel>-<Person> oder gespielt-<Spiel>. Wer bewerten und
+  // kommentieren darf, entscheidet allein die Datenbank (beitrag_zugang).
+  var beitragDa = null;        // false: die Datenbank kennt Noten und Kommentare noch nicht
+  var beitragStaende = {};     // Kennung -> Stand, null heisst: nicht erlaubt
+  var beitragKonto = null;
+
+  function beitragKennung(p){
+    if (p.art === "foto") return "foto-" + p.foto.id;
+    return p.art + "-" + p.spiel.id + (p.art === "dabei" ? "-" + p.wer[0].partner_id : "");
+  }
+
+  // Der Satz hinter den Namen.
+  function beitragRest(p){
+    if (p.art === "foto") return t("postFoto");
+    var dabei = p.art === "dabei" && !p.vorbei;
+    return t(!p.wer.length ? "postSpielOhne" : dabei ? "postDabei" : p.wer.length > 1 ? "postGespieltViele" : "postGespielt",
+      { tag: neuesTag(p.spiel.beginn), zeit: neuesUhr(p.spiel.beginn), ort: p.spiel.platz });
+  }
+  function beitragSatz(p){
+    var namen = p.wer.slice(0, 3).map(function(f){ return f.anzeigename || "\u2014"; });
+    var letzter = p.wer.length > 3 || namen.length < 2 ? "" : " " + t("neuUnd") + " " + namen.pop();
+    return (namen.join(", ") + (p.wer.length > 3 ? " \u2026" : letzter) + " " + beitragRest(p)).trim();
+  }
+
+  function staendeHolen(kennungen){
+    if (!session || beitragDa === false || !kennungen.length) return Promise.resolve();
+    if (beitragKonto !== session.user.id){ beitragKonto = session.user.id; beitragStaende = {}; }
+    var pakete = [];
+    for (var i = 0; i < kennungen.length; i += 150) pakete.push(kennungen.slice(i, i + 150));
+    return Promise.all(pakete.map(function(paket){
+      return sb.rpc("beitraege_stand", { p_beitraege: paket }).then(function(res){
+        // PGRST202: Diese Funktion gibt es in der Datenbank nicht.
+        if (res.error && res.error.code === "PGRST202"){ beitragDa = false; return; }
+        if (res.error) throw res.error;
+        beitragDa = true;
+        paket.forEach(function(k){ beitragStaende[k] = null; });
+        (res.data || []).forEach(function(s){ beitragStaende[s.beitrag] = s; });
+      });
+    })).catch(merkeFehler);
+  }
+
+  function alleFuesse(){ return [].slice.call(document.querySelectorAll(".postfuss")); }
+  function fuesseMalen(){ alleFuesse().forEach(function(f){ f.malen(); }); }
+  function fuesseAuffrischen(){
+    var je = {};
+    alleFuesse().forEach(function(f){ je[f.getAttribute("data-beitrag")] = true; });
+    return staendeHolen(Object.keys(je)).then(fuesseMalen);
+  }
+
+  // Die Zeile unter einem Beitrag. "zurueck" ist das Fenster, in das man nach
+  // dem Kommentieren oder Schicken zurueckkommt. Steht der Beitrag schon im
+  // eigenen Fenster, sind die Kommentare darunter und brauchen keinen Knopf.
+  function beitragFuss(p, zurueck, imFenster){
+    var kennung = beitragKennung(p);
+    var laeuft = false;
+    var fuss = make("div","postfuss");
+    fuss.setAttribute("data-beitrag", kennung);
+
+    var schnitt = make("p","postschnitt");
+    var zahl = make("b"), aus = make("span");
+    schnitt.appendChild(zahl);
+    schnitt.appendChild(document.createTextNode(" "));
+    schnitt.appendChild(aus);
+    fuss.appendChild(schnitt);
+
+    var reihe = make("div","postknoepfe");
+    fuss.appendChild(reihe);
+    function knopf(text, tun){
+      var k = make("button","postknopf", text);
+      k.type = "button";
+      k.addEventListener("click", function(){ if (!needAccount()) tun(); });
+      reihe.appendChild(k);
+      return k;
+    }
+    var note = knopf(t("noteGeben"), function(){ wahlZeigen(wahl.hidden); });
+    var komm = knopf(t("komGeben"), function(){ openModal(beitragPanel(p, zurueck)); });
+    knopf(t("postSchicken"), function(){ openModal(leuteEinladenPanel(zielBeitrag(p), zurueck)); });
+
+    var wahl = make("div","notenwahl");
+    wahl.setAttribute("role", "group");
+    wahl.setAttribute("aria-label", t("noteGruppe"));
+    var zahlen = [];
+    for (var i = 1; i <= 10; i++) zahlen.push(zahlKnopf(i));
+    var weg = make("button","quiet-link", t("noteWeg"));
+    weg.type = "button";
+    weg.addEventListener("click", function(){ setzen(null); });
+    wahl.appendChild(weg);
+    fuss.appendChild(wahl);
+
+    function zahlKnopf(n){
+      var k = make("button", null, n);
+      k.type = "button";
+      k.addEventListener("click", function(){ setzen(n); });
+      wahl.appendChild(k);
+      return k;
+    }
+    function wahlZeigen(auf){
+      wahl.hidden = !auf;
+      note.setAttribute("aria-expanded", String(auf));
+      if (auf) wahl.scrollIntoView({ block: "nearest" });
+    }
+    function setzen(n){
+      if (laeuft) return;
+      laeuft = true;
+      wahl.setAttribute("aria-busy", "true");
+      sb.rpc("beitrag_note_setzen", { p_beitrag: kennung, p_note: n }).then(function(res){
+        if (res.error) throw res.error;
+        beitragStaende[kennung] = (res.data || [])[0] || null;
+        wahlZeigen(false);
+        fuesseMalen();
+        // Der gedrueckte Knopf ist weg, der Fokus geht zum Knopf mit der Note.
+        if (fuss.isConnected) (note.hidden ? reihe.lastChild : note).focus({ preventScroll: true });
+      }).catch(function(e){
+        merkeFehler(e);
+        toast((e && e.message) || String(e), true);
+      }).then(function(){ laeuft = false; wahl.removeAttribute("aria-busy"); });
+    }
+
+    fuss.malen = function(){
+      var s = beitragDa ? beitragStaende[kennung] : null;
+      schnitt.hidden = !(s && s.noten);
+      if (!schnitt.hidden){
+        zahl.textContent = Number(s.schnitt).toLocaleString(lang === "de" ? "de-AT" : "en-GB", { maximumFractionDigits: 1 });
+        aus.textContent = t(s.noten === 1 ? "noteAusEins" : "noteAus", s.noten);
+      }
+      note.hidden = !s || s.eigen;
+      note.textContent = s && s.meine ? t("noteMeine", s.meine) : t("noteGeben");
+      note.classList.toggle("gewaehlt", !!(s && s.meine));
+      if (note.hidden) wahlZeigen(false);
+      zahlen.forEach(function(k, i){ k.setAttribute("aria-pressed", String(!!s && s.meine === i + 1)); });
+      weg.hidden = !(s && s.meine);
+      komm.hidden = !s || !!imFenster;
+      komm.textContent = !s || !s.kommentare ? t("komGeben") : t(s.kommentare === 1 ? "komEins" : "komViele", s.kommentare);
+    };
+    wahlZeigen(false);
+    fuss.malen();
+    return fuss;
+  }
+
+  // ---------- Ein Beitrag im eigenen Fenster, mit Kommentaren ----------
+  function beitragPanel(p, zurueck){
+    var kennung = beitragKennung(p);
+    return function selbst(panel){
+      clear(panel);
+      panel.appendChild(make("h2", null, t("beitragTitel")));
+      panel.appendChild(neuesPost(p, selbst, true));
+
+      var teil = make("div","kommentare");
+      panel.appendChild(teil);
+      einladenZu(panel, zurueck);
+
+      var da = [];             // aelteste zuerst
+      var mehrDa = false, gemalt = null, liste = null, aeltere = null;
+
+      function anfangen(){
+        clear(teil);
+        fuesseAuffrischen().then(function(){
+          if (!teil.isConnected || beitragDa === false) return;
+          var s = beitragStaende[kennung];
+          clear(teil);
+          if (s === undefined){ teil.appendChild(ladeKasten(t("komFehler"), anfangen)); return; }
+          if (!s){ teil.appendChild(make("p","muted-line", t("komNurFreunde"))); return; }
+          aufbauen();
+          frisch();
+        });
+      }
+
+      function holen(vor){
+        return sb.rpc("beitrag_kommentare_liste", { p_beitrag: kennung, p_vor: vor }).then(function(res){
+          if (res.error) throw res.error;
+          return (res.data || []).slice().reverse();
+        });
+      }
+      function frisch(){
+        return holen(null).then(function(neu){
+          var voll = neu.length === 50;
+          if (gemalt === null || !voll) mehrDa = voll;
+          // Schon geladene aeltere bleiben stehen.
+          da = (voll ? da.filter(function(k){ return k.id < neu[0].id; }) : []).concat(neu);
+          malen();
+        }).catch(function(e){
+          merkeFehler(e);
+          if (gemalt !== null || !liste.isConnected) return;
+          clear(teil);
+          teil.appendChild(ladeKasten(t("komFehler"), anfangen));
+        });
+      }
+      function malen(){
+        var stand = da.map(function(k){ return k.id; }).join();
+        aeltere.hidden = !mehrDa;
+        if (!liste.isConnected || stand === gemalt) return;
+        gemalt = stand;
+        clear(liste);
+        if (!da.length) liste.appendChild(make("p","muted-line", t("komKeine")));
+        da.forEach(function(k){ liste.appendChild(zeile(k)); });
+      }
+
+      function zeile(k){
+        var z = make("div","kommentar");
+        z.appendChild(avatarVon(k));
+        var text = make("div","posttext");
+        var satz = make("p");
+        var name = make("button","postname", k.anzeigename || "\u2014");
+        name.type = "button";
+        name.addEventListener("click", function(){ openModal(spielerPanel(k.user_id, null)); });
+        satz.appendChild(name);
+        satz.appendChild(document.createTextNode(" " + k.text));
+        text.appendChild(satz);
+        var unten = make("div","komfuss");
+        unten.appendChild(make("span","postzeit", neuesWann(new Date(k.erstellt_am).getTime())));
+        function link(wort, tun){
+          var l = make("button","tinylink", wort);
+          l.type = "button";
+          l.setAttribute("aria-label", wort + ": " + (k.anzeigename || "") + ", " + k.text.slice(0, 60));
+          l.addEventListener("click", tun);
+          unten.appendChild(l);
+        }
+        if (k.darf_weg) link(t("komWeg"), async function(){
+          if (!(await fragen(t("komWegFrage"), t("komWegJa"), true))) return;
+          sb.rpc("beitrag_kommentar_loeschen", { p_id: k.id }).then(function(res){
+            if (res.error){ toast(res.error.message, true); return; }
+            da = da.filter(function(x){ return x.id !== k.id; });
+            malen();
+            fuesseAuffrischen();
+          });
+        });
+        if (k.user_id !== session.user.id) link(t("reportBtn"), function(){
+          openModal(reportPanel("kommentar", k.id, selbst));
+        });
+        text.appendChild(unten);
+        z.appendChild(text);
+        return z;
+      }
+
+      function aufbauen(){
+        gemalt = null;
+        teil.appendChild(make("h3","section-label", t("komTitel")));
+        aeltere = make("button","quiet-link", t("komAeltere"));
+        aeltere.type = "button";
+        aeltere.hidden = true;
+        aeltere.addEventListener("click", function(){
+          aeltere.disabled = true;
+          holen(da[0].id).then(function(alt){
+            mehrDa = alt.length === 50;
+            da = alt.concat(da);
+            malen();
+          }).catch(function(e){ merkeFehler(e); toast(t("komFehler"), true); })
+            .then(function(){ aeltere.disabled = false; });
+        });
+        teil.appendChild(aeltere);
+        liste = make("div");
+        liste.appendChild(skelette(1));
+        teil.appendChild(liste);
+
+        var form = make("div","chatform");
+        var feld = input("kom-input","text", t("komFeld"));
+        feld.maxLength = 500;
+        feld.autocomplete = "off";
+        feld.setAttribute("aria-label", t("komFeld"));
+        var senden = make("button", null, t("send"));
+        senden.type = "button";
+        function abschicken(){
+          var text = feld.value.trim();
+          if (!text || senden.disabled) return;
+          senden.disabled = true;
+          sb.rpc("beitrag_kommentieren", { p_beitrag: kennung, p_text: text }).then(function(res){
+            if (res.error) throw res.error;
+            feld.value = "";
+            fuesseAuffrischen();
+            return frisch().then(function(){ form.scrollIntoView({ block: "nearest" }); });
+          }).catch(function(e){
+            merkeFehler(e);
+            toast((e && e.message) || String(e), true);
+          }).then(function(){ senden.disabled = false; });
+        }
+        senden.addEventListener("click", abschicken);
+        feld.addEventListener("keydown", function(e){ if (e.key === "Enter") abschicken(); });
+        form.appendChild(feld);
+        form.appendChild(senden);
+        teil.appendChild(form);
+
+        // Solange das Fenster offen ist, kommen neue Kommentare von selbst.
+        var takt = setInterval(function(){
+          if (!form.isConnected){ clearInterval(takt); return; }
+          if (!document.hidden) frisch();
+        }, 6000);
+      }
+
+      anfangen();
+    };
+  }
+
+  // Geschickt wird wie eine Einladung: eine Nachricht mit Link, aus der im Chat
+  // ein Knopf wird. Einen Link nach aussen gibt es hier bewusst nicht.
+  function zielBeitrag(p){
+    var satz = beitragSatz(p);
+    return {
+      art: "beitrag", name: satz, ohne: p.art === "gespielt" ? null : p.wer[0].partner_id,
+      link: APP_URL + "?beitrag=" + beitragKennung(p), text: t("beitragText") + satz.slice(0, 600)
+    };
+  }
+
+  // Holt einen Beitrag zu seiner Kennung. Liefert null, wenn es ihn nicht mehr
+  // gibt oder man ihn nicht sehen darf.
+  function beitragLaden(kennung){
+    var teile = /^(foto|dabei|gespielt)-(\d{1,15})(?:-([0-9A-Za-z-]{1,36}))?$/.exec(kennung || "");
+    if (!teile || !session) return Promise.resolve(null);
+    var art = teile[1], id = Number(teile[2]);
+
+    function person(wer){
+      if (wer === session.user.id) return Promise.resolve({ partner_id: wer, anzeigename: profile && profile.anzeigename, bild_url: profile && profile.bild_url });
+      var freund = neuesFreunde().filter(function(f){ return f.partner_id === wer; })[0];
+      if (freund) return Promise.resolve(freund);
+      return sb.rpc("spieler_profil", { p_user: wer }).then(function(res){
+        if (res.error) throw res.error;
+        var d = (res.data || [])[0];
+        return d ? { partner_id: wer, anzeigename: d.anzeigename, bild_url: d.bild_url } : null;
+      });
+    }
+
+    if (art === "foto") return fotosHolen(function(spalten){
+      return sb.from("profil_fotos").select(spalten).eq("id", id);
+    }).then(function(res){
+      if (res.error) throw res.error;
+      var f = (res.data || [])[0];
+      if (!f) return null;
+      return Promise.all([person(f.user_id), fotoUrlsHolen([f.pfad])]).then(function(r){
+        if (!r[0] || !neuesUrls[f.pfad]) return null;
+        f.url = neuesUrls[f.pfad].url;
+        return { art: "foto", id: f.id, zeit: new Date(f.erstellt_am).getTime(), wer: [r[0]], foto: f };
+      });
+    });
+
+    if (art === "dabei") return Promise.all([person(teile[3]), ladeFreundeSpiele([teile[3]])]).then(function(r){
+      var je = r[1][teile[3]];
+      function passt(x){ return x.spiel.id === id && !x.warteliste; }
+      var kommt = je.kommend.filter(passt)[0], war = je.vorbei.filter(passt)[0];
+      if (!r[0] || !(kommt || war)) return null;
+      return { art: "dabei", id: id + "-" + teile[3], zeit: null, wer: [r[0]], spiel: (kommt || war).spiel, vorbei: !kommt };
+    });
+
+    // Gespielt: Namen nur von Freunden und mir. Kenne ich niemanden, steht nur
+    // das Spiel da.
+    var ids = neuesFreunde().map(function(f){ return f.partner_id; }).concat([session.user.id]);
+    return ladeFreundeSpiele(ids).then(function(je){
+      var spiel = null;
+      var wer = ids.filter(function(x){
+        return je[x].vorbei.some(function(y){ if (y.spiel.id === id) spiel = y.spiel; return y.spiel.id === id; });
+      });
+      var holen = spiel ? Promise.resolve(spiel) : sb.from("matches_public")
+        .select("id,modus,venue_id,platz,bezirk,beginn,dauer_min,format,status,heim_team,gast_team").in("id", [id])
+        .then(function(res){
+          if (res.error) throw res.error;
+          var g = (res.data || []).filter(function(x){ return x.id === id; })[0];
+          var vorbei = g && new Date(g.beginn).getTime() + (g.dauer_min || 90) * 60000 < Date.now();
+          return vorbei && g.status !== "abgesagt" ? g : null;
+        });
+      return holen.then(function(g){
+        if (!g) return null;
+        return Promise.all([ergebnisHolen(id), Promise.all(wer.map(person))]).then(function(r){
+          return { art: "gespielt", id: id, zeit: null, wer: r[1].filter(Boolean), spiel: g, stand: r[0] };
+        });
+      });
+    });
+  }
+
+  function beitragOeffnen(kennung, zurueck, knopf){
+    if (knopf) knopf.disabled = true;
+    return beitragLaden(kennung).then(function(p){
+      if (knopf && !knopf.isConnected) return;
+      if (!p){ toast(t("beitragFehlt"), true); return; }
+      stopDm();
+      openModal(beitragPanel(p, zurueck));
+    }).catch(function(e){
+      merkeFehler(e);
+      toast(t("beitragLadefehler"), true);
+    }).then(function(){ if (knopf) knopf.disabled = false; });
   }
 
   // Wird nach jeder Aenderung an den Freunden gerufen und zeichnet nur neu,
@@ -4277,7 +4713,7 @@
             { hour:"2-digit", minute:"2-digit", timeZone:"Europe/Vienna" }).format(new Date());
         } catch(e){}
         wrap.appendChild(make("div","meta", t("profile") + ", " + wann));
-        wrap.appendChild(dmBlase(text));
+        wrap.appendChild(dmBlase(text, dmPanel(freund)));
         box.appendChild(wrap);
         box.scrollTop = box.scrollHeight;
         wartend.push({ text: text, el: wrap });
@@ -4306,7 +4742,7 @@
             { hour:"2-digit", minute:"2-digit", timeZone:"Europe/Vienna" }).format(new Date(m.gesendet_am));
         } catch(e){}
         wrap.appendChild(make("div","meta", (eigen ? t("profile") : (freund.anzeigename || "")) + ", " + wann));
-        wrap.appendChild(dmBlase(m.text));
+        wrap.appendChild(dmBlase(m.text, dmPanel(freund)));
         box.appendChild(wrap);
         box.scrollTop = box.scrollHeight;
       }
@@ -4451,6 +4887,7 @@
 
   // Eine Zeile: links wer oder was, rechts der Knopf oder der Stand.
   function einladeZeile(bild, titel, unter, ziel, an){
+    var schicken = ziel.art === "beitrag";
     var zeile = make("div","person");
     if (bild) zeile.appendChild(bild);
     var wer = make("div","wer");
@@ -4462,20 +4899,21 @@
     zeile.zeige = function(stand, eben){
       clear(tuen);
       if (stand){
-        var fertig = make("span","einstand", t(stand === "eingeladen" ? "eingeladen"
+        var fertig = make("span","einstand", t(stand === "eingeladen" ? (schicken ? "geschickt" : "eingeladen")
           : ziel.art === "team" ? "leuteImTeam" : "leuteDabei"));
         tuen.appendChild(fertig);
         // Der gedrueckte Knopf ist weg, der Fokus soll in der Zeile bleiben.
         if (eben){ fertig.tabIndex = -1; fertig.focus({ preventScroll: true }); }
         return;
       }
-      var k = make("button","minibtn", t("einladen"));
+      var wort = t(schicken ? "postSchicken" : "einladen");
+      var k = make("button","minibtn", wort);
       k.type = "button";
-      k.setAttribute("aria-label", t("einladen") + ": " + titel);
+      k.setAttribute("aria-label", wort + ": " + titel);
       k.addEventListener("click", function(){
         k.disabled = true;
         einladungSenden(ziel, an).then(function(){
-          toast(t("einladungGesendet"));
+          toast(t(schicken ? "geschickt" : "einladungGesendet"));
           zeile.zeige("eingeladen", true);
         }).catch(function(e){
           merkeFehler(e);
@@ -4500,7 +4938,8 @@
   function leuteEinladenPanel(ziel, zurueck, teams){
     return function(panel){
       clear(panel);
-      panel.appendChild(make("h2", null, t("leuteTitel")));
+      var schicken = ziel.art === "beitrag";
+      panel.appendChild(make("h2", null, t(schicken ? "schickenTitel" : "leuteTitel")));
       if (teams && teams.length > 1){
         var wahl = select("ein-team", teams.map(function(x){ return { value: String(x.id), label: x.name }; }), String(ziel.id));
         wahl.addEventListener("change", function(){
@@ -4527,10 +4966,11 @@
       }
 
       function leuteZeigen(){
-        var leute = neuesFreunde();
+        // Niemand bekommt den eigenen Beitrag geschickt.
+        var leute = neuesFreunde().filter(function(f){ return f.partner_id !== ziel.ohne; });
         clear(liste);
         if (!leute.length){
-          liste.appendChild(make("p","muted-line", t("leuteKeine")));
+          liste.appendChild(make("p","muted-line", t(schicken ? "schickenKeine" : "leuteKeine")));
           var finden = make("button","btn", t("freundeFinden"));
           finden.type = "button";
           finden.addEventListener("click", function(){
@@ -4586,6 +5026,7 @@
       }
       if (stand.freunde === "laedt") nochmal();
 
+      if (schicken){ einladenZu(panel, zurueck); return; }
       // Der Link bleibt als Zusatz fuer alle, die hier keine Freunde sind.
       panel.appendChild(make("h3","section-label", t("leuteLinkTitel")));
       panel.appendChild(make("p","muted-line", t("leuteLinkText")));
@@ -4643,18 +5084,20 @@
 
   // ---------- Einladung in einer Nachricht ----------
   // Nur Links dieser App werden zum Knopf. Alles andere bleibt reiner Text.
-  var EINLADUNGSLINK = new RegExp(APP_URL.replace(/[.\/]/g, "\\$&") + "\\?(?:team=([A-Za-z0-9]{4,8})|spiel=(\\d{1,15}))(?![A-Za-z0-9])");
+  var EINLADUNGSLINK = new RegExp(APP_URL.replace(/[.\/]/g, "\\$&") + "\\?(?:team=([A-Za-z0-9]{4,8})|spiel=(\\d{1,15})|beitrag=((?:foto|gespielt)-\\d{1,15}|dabei-\\d{1,15}-[0-9A-Za-z-]{1,36}))(?![A-Za-z0-9])");
 
-  function dmBlase(text){
+  // "zurueck" ist der Chat, in den man aus einem Beitrag zurueckkommt.
+  function dmBlase(text, zurueck){
     var fund = EINLADUNGSLINK.exec(text || "");
     if (!fund) return make("div","bubble", text);
     var blase = make("div","bubble");
     var rest = text.replace(fund[0], "").trim();
     if (rest) blase.appendChild(make("span", null, rest));
-    var auf = make("button","minibtn", t(fund[1] ? "tvtTeamAnsehen" : "einladungSpielAnsehen"));
+    var auf = make("button","minibtn", t(fund[1] ? "tvtTeamAnsehen" : fund[3] ? "beitragAnsehen" : "einladungSpielAnsehen"));
     auf.type = "button";
     auf.addEventListener("click", function(){
       if (fund[1]) einladungTeamOeffnen(fund[1].toUpperCase());
+      else if (fund[3]) beitragOeffnen(fund[3], zurueck || null, auf);
       else einladungSpielOeffnen(Number(fund[2]), auf);
     });
     blase.appendChild(auf);
@@ -6145,7 +6588,7 @@
 
   function modTypName(typ){
     var schluessel = { nachricht:"typNachricht", foto:"typFoto", profil:"typProfil",
-                       spiel:"typSpiel", platz:"typPlatz", team:"typTeam" }[typ];
+                       spiel:"typSpiel", platz:"typPlatz", team:"typTeam", kommentar:"typKommentar" }[typ];
     return schluessel ? t(schluessel) : typ;
   }
 
@@ -7399,6 +7842,12 @@
 
         var ort = ortKnopf(f.venue_id);
         if (ort) fuss.appendChild(ort);
+        if (session){
+          fuss.appendChild(beitragFuss({ art: "foto", id: f.id, zeit: new Date(f.erstellt_am).getTime(), foto: f,
+            wer: [{ partner_id: f.user_id, anzeigename: daten.anzeigename, bild_url: daten.bild_url }] },
+            profilGaleriePanel(daten, fotos, pos, zurueck)));
+          fuesseAuffrischen();
+        }
 
         var eigenes = !!(session && f.user_id === session.user.id);
         if (eigenes){
@@ -10404,6 +10853,16 @@
     openModal(teamBeitretenPanel(treffer[1].toUpperCase()));
   }
 
+  var beitragLinkErledigt = false;
+  function beitragAusLink(){
+    if (beitragLinkErledigt) return;
+    var treffer = /[?&]beitrag=([a-z]+-[0-9A-Za-z-]{1,60})/.exec(location.search || "");
+    if (!treffer) return;
+    beitragLinkErledigt = true;
+    if (!session){ openModal(authPanel("login")); return; }
+    beitragOeffnen(treffer[1], null, null);
+  }
+
   var spielLinkErledigt = false;
   function spielAusLink(){
     if (spielLinkErledigt) return;
@@ -10439,7 +10898,7 @@
         session = res.data.session;
         loadProfile().then(loadMyPart).then(loadBlocked).then(loadFreunde).then(loadEinladungen)
           .then(ladeVergangene).then(ladeTeams).then(ladeTeamKram).then(loadGames)
-          .then(punkteSetzen).then(spielAusLink).then(teamAusLink);
+          .then(punkteSetzen).then(spielAusLink).then(teamAusLink).then(beitragAusLink);
       });
       sb.auth.onAuthStateChange(function(evt, s){
         session = s;
